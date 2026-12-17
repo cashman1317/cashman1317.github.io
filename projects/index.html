@@ -3,72 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects · Connor Cashman</title>
-<meta name="description" content="Every project Connor Cashman has on GitHub, in one place.">
+<title>Projects · Connor Ashman</title>
+<meta name="description" content="Projects by Connor Ashman: event builds, engineering work and code.">
 <link rel="canonical" href="https://cashman.dev/projects/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  :root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#2dabf9;--accent2:#0688fa;}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  header{max-width:1100px;margin:0 auto;padding:40px 20px 10px}
-  nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-bottom:28px}
-  nav a{color:var(--muted)} nav a.on{color:var(--text);font-weight:600}
-  h1{margin:0 0 6px;font-size:34px}
-  .sub{color:var(--muted);margin:0}
-  .stats{display:flex;gap:28px;margin:22px 0 4px;flex-wrap:wrap}
-  .stat b{display:block;font-size:24px} .stat span{color:var(--muted);font-size:13px}
-  .controls{max-width:1100px;margin:0 auto;padding:16px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  input,select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;font-size:14px}
-  input[type=search]{flex:1;min-width:200px}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 18px}
+  .controls input,.controls select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}
+  .controls input[type=search]{flex:1;min-width:200px}
   label.tog{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px;cursor:pointer}
-  main{max-width:1100px;margin:0 auto;padding:6px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
-  .card.feat{border-color:var(--accent2)}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+  #grid .card.feat{border-color:#5eb0ff66}
   .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-  .card h2{margin:0;font-size:18px}
+  .card h2{margin:0;font-size:19px}
   .badge{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);white-space:nowrap}
-  .badge.f{border-color:var(--accent2);color:var(--accent)}
-  .card p{margin:0;color:#c9d1d9;font-size:14px;flex:1}
-  .tags{display:flex;gap:6px;flex-wrap:wrap}
-  .tag{font-size:12px;background:#1f6feb22;color:#79c0ff;border-radius:6px;padding:2px 8px}
-  .meta{display:flex;gap:14px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+  .badge.f{border-color:#5eb0ff66;color:var(--accent)}
+  .card p{flex:1}
+  .meta{display:flex;gap:14px;color:var(--dim);font-size:13px;flex-wrap:wrap}
   .links{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:var(--text)}
-  .btn.p{background:linear-gradient(var(--accent),var(--accent2));border-color:transparent;color:#fff}
-  .btn:hover{text-decoration:none;border-color:var(--accent)}
+  .links .btn{padding:7px 13px;font-size:13px}
   .empty,.note{grid-column:1/-1;color:var(--muted);text-align:center;padding:30px}
-  footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+  #foot{color:var(--dim);font-size:13px;margin-top:20px}
+  #stats .stat b{font-size:24px}
 </style>
 </head>
 <body>
-<header>
-  <nav>
-    <a href="/my_website/">Home</a>
-    <a href="/projects/" class="on">Projects</a>
-    <a href="/my_website/aboutme.html">About Me</a>
-    <a href="/my_website/qualifications.html">Qualifications</a>
-    <a href="https://github.com/cashman1317" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
-  <h1>Projects</h1>
-  <p class="sub">Everything I build on GitHub, in one place. This page updates itself whenever I push to a public repo.</p>
-  <div class="stats" id="stats"></div>
-</header>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Projects</span>
+      <h1>Things I've built</h1>
+      <p class="lead">From a 120-bottle champagne sabering rig to code on GitHub. Professional work first, then
+        software, and my high school projects at the end.</p>
+    </div>
+  </section>
 
-<div class="controls">
-  <input id="q" type="search" placeholder="Search projects, languages, tags…" aria-label="Search projects">
-  <select id="lang" aria-label="Filter by language"><option value="">All languages</option></select>
-  <select id="sort" aria-label="Sort">
-    <option value="featured">Featured first</option>
-    <option value="updated">Recently updated</option>
-    <option value="name">Name A–Z</option>
-    <option value="stars">Most stars</option>
-  </select>
-  <label class="tog"><input type="checkbox" id="forks"> Show forks</label>
-</div>
+  <section id="featured" class="reveal" style="padding-top:16px">
+    <div class="wrap">
+      <h2>Professional work</h2>
+      <div class="grid two" style="margin-top:20px">
+        <a class="card" href="/projects/grand-sabrage/" style="background:radial-gradient(500px 260px at 100% 0,#e5c07b22,transparent 70%),linear-gradient(180deg,var(--panel),var(--bg2))">
+          <div class="tags"><span class="tag gold">Featured</span><span class="tag">St. Regis Aspen</span><span class="tag">Apr – Jun 2025</span></div>
+          <h3>The Grand Sabrage</h3>
+          <p>Designed and built 10 trough-style champagne holders so chefs and sommeliers could saber 120 bottles in 120 seconds
+            for the St. Regis 120th anniversary and the 2025 FOOD &amp; WINE Classic. They did it in under 50.</p>
+          <span class="more">Story, press &amp; photos →</span>
+        </a>
+        <div class="card">
+          <div class="tags"><span class="tag">St. Regis Aspen</span><span class="tag">Feb 2025</span></div>
+          <h3>Security Infrastructure Deployment</h3>
+          <p>Project Assistant Lead for a new hardwired security camera network across the resort. Managed a 6-person
+            technician team and shift scheduling, split the property into priority zones for a phased rollout, interpreted
+            security schematics and architectural plans for camera placement, and kept the install on deadline without
+            disrupting guests.</p>
+          <div class="tags"><span class="tag">Project management</span><span class="tag">Team leadership</span><span class="tag">Blueprint analysis</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<main id="grid"><div class="note">Loading projects…</div></main>
-<footer id="foot"></footer>
+  <section id="code" style="padding-top:24px">
+    <div class="wrap">
+      <h2>Code on GitHub</h2>
+      <p class="muted" style="margin:0">Pulled live from GitHub, so this list updates itself whenever I push to a public repo.</p>
+      <div class="stats" id="stats"></div>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search projects, languages, tags…" aria-label="Search projects">
+        <select id="lang" aria-label="Filter by language"><option value="">All languages</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="featured">Featured first</option>
+          <option value="updated">Recently updated</option>
+          <option value="name">Name A–Z</option>
+          <option value="stars">Most stars</option>
+        </select>
+        <label class="tog"><input type="checkbox" id="forks"> Show forks</label>
+      </div>
+      <div id="grid"><div class="note">Loading projects…</div></div>
+      <div id="foot"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <a class="card" href="/projects/highschool/" style="flex-direction:row;align-items:center;gap:18px">
+        <div class="icon">🎓</div>
+        <div><h3 style="margin:0">High School archive</h3>
+          <p>Scratch games, an Android app and my original website from Coronado High School, 2014–2018.</p></div>
+        <span class="more" style="margin:0 0 0 auto;padding:0">Open →</span>
+      </a>
+    </div>
+  </section>
+</main>
 
 <script>
 (async function () {
@@ -143,7 +171,7 @@
         <p>${esc(p.summary) || "<em>No description yet.</em>"}</p>
         ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
         <div class="meta">${p.updated ? `<span>Updated ${ago(p.updated)}</span>` : ""}${p.stars ? `<span>★ ${p.stars}</span>` : ""}</div>
-        <div class="links">${live ? `<a class="btn p" href="${esc(live)}" target="_blank" rel="noopener">${esc(p.liveLabel || "Live site")} ↗</a>` : ""}
+        <div class="links">${live ? `<a class="btn primary" href="${esc(live)}" target="_blank" rel="noopener">${esc(p.liveLabel || "Live site")} ↗</a>` : ""}
           ${repo ? `<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">Code</a>` : ""}</div>
       </article>`;
     }).join("") : `<div class="empty">No projects match that search.</div>`;
@@ -155,5 +183,6 @@
     : `Couldn't reach GitHub just now, so only curated projects are shown. See all at <a href="https://github.com/${esc(user)}">github.com/${esc(user)}</a>.`;
 })();
 </script>
+<script src="/assets/site.js"></script>
 </body>
 </html>

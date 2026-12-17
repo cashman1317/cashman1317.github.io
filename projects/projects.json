@@ -4,7 +4,7 @@
   "projects": {
     "cashman1317.github.io": {
       "title": "cashman.dev",
-      "summary": "This website: my personal site and project hub, served by GitHub Pages at cashman.dev.",
+      "summary": "This website: my personal site, about page and project hub, built with plain HTML, CSS and JavaScript and served by GitHub Pages at cashman.dev.",
       "live": "https://cashman.dev",
       "tags": [
         "HTML",

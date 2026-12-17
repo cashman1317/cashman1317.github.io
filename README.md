@@ -1,26 +1,32 @@
-     ,-----.,--.                  ,--. ,---.   ,--.,------.  ,------.
-    '  .--./|  | ,---. ,--.,--. ,-|  || o   \  |  ||  .-.  \ |  .---'
-    |  |    |  || .-. ||  ||  |' .-. |`..'  |  |  ||  |  \  :|  `--, 
-    '  '--'\|  |' '-' ''  ''  '\ `-' | .'  /   |  ||  '--'  /|  `---.
-     `-----'`--' `---'  `----'  `---'  `--'    `--'`-------' `------'
-    ----------------------------------------------------------------- 
+# cashman.dev
 
+Personal website of **Connor Ashman**, built with plain HTML, CSS and JavaScript (no build step) and served by GitHub Pages.
 
-Hi there! Welcome to Cloud9 IDE!
+## Layout
 
-To get you started, we included a small hello world application.
+| Path | What it is |
+| --- | --- |
+| `index.html` | Home page |
+| `about/` | About me: my story and a bit about me |
+| `qualifications/` | Qualifications: summary, experience, education, skills |
+| `projects/` | Projects hub. The GitHub list is pulled live and curated in `projects/projects.json` |
+| `projects/grand-sabrage/` | The St. Regis Aspen Grand Sabrage project |
+| `projects/highschool/` | High school projects, with the original site preserved in `original/` |
+| `mentors/` | Military Mentors demo |
+| `my_website/` | Redirects from the old URLs to their new pages |
+| `assets/` | Shared styles (`site.css`), header/footer/menu (`site.js`) and icon |
+| `404.html` | Page-not-found page |
 
-1) Open the hello-world.html file
+## Editing
 
-2) Click on the Preview button to open a live preview pane
+- **Menu, header or footer:** edit `assets/site.js` once and every page updates.
+- **Colors and fonts:** the variables at the top of `assets/site.css`.
+- **Projects list:** add titles, summaries, tags or live links in `projects/projects.json`.
+- **New page:** copy any page's `<head>`, keep the `<script src="/assets/site.js">` line at the end of `<body>`.
 
-3) Make some changes to the file, save, watch the preview, and have fun!
+## Preview locally
 
-Happy coding!
-The Cloud9 IDE team
-
-
-## Support & Documentation
-
-Visit http://docs.c9.io for documentation, or http://support.c9.io for support.
-To watch some training videos, visit http://www.youtube.com/user/c9ide
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
