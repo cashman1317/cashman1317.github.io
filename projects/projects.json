@@ -1,0 +1,32 @@
+{
+  "_readme": "Curated details for the Projects page. Public repos on github.com/cashman1317 show up automatically; use this file to add a nicer title, summary, tags, a live link, to feature a repo, or to hide one. Private repos only appear if listed here with \"show\": true (their code link is not shown).",
+  "user": "cashman1317",
+  "projects": {
+    "cashman1317.github.io": {
+      "title": "cashman.dev",
+      "summary": "This website: my personal site and project hub, served by GitHub Pages at cashman.dev.",
+      "live": "https://cashman.dev",
+      "tags": ["HTML", "CSS", "GitHub Pages"],
+      "featured": true
+    },
+    "military-mentors-master-website": {
+      "title": "Military Mentors",
+      "summary": "Prototype website connecting transitioning service members with mentors, with four mentor-matching proposals.",
+      "private": true,
+      "show": false,
+      "tags": ["HTML", "Prototype"]
+    },
+    "job-search-tools": {
+      "title": "Job Search Tools",
+      "summary": "Job search hub, a daily job-finding agent, and a resume tool.",
+      "private": true,
+      "show": false,
+      "tags": ["Python", "Automation"]
+    },
+    "Legion-Expansion": {
+      "title": "Legion Expansion (fork)",
+      "summary": "Fork of the Legion Expansion mod.",
+      "hidden": true
+    }
+  }
+}
