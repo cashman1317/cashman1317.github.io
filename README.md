@@ -7,7 +7,8 @@ Personal website of **Connor Ashman**, built with plain HTML, CSS and JavaScript
 | Path | What it is |
 | --- | --- |
 | `index.html` | Home page |
-| `about/` | About me: story, experience, education, skills |
+| `about/` | About me: my story and a bit about me |
+| `qualifications/` | Qualifications: summary, experience, education, skills |
 | `projects/` | Projects hub. The GitHub list is pulled live and curated in `projects/projects.json` |
 | `projects/grand-sabrage/` | The St. Regis Aspen Grand Sabrage project |
 | `projects/highschool/` | High school projects, with the original site preserved in `original/` |

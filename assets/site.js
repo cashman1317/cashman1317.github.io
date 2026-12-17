@@ -12,7 +12,8 @@
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="nav" aria-label="Main">
         <a href="/" class="${is("/") ? "on" : ""}">Home</a>
-        <a href="/about/" class="${under("/about") ? "on" : ""}">About</a>
+        <a href="/about/" class="${under("/about") ? "on" : ""}">About Me</a>
+        <a href="/qualifications/" class="${under("/qualifications") ? "on" : ""}">Qualifications</a>
         <div class="dd ${under("/projects") ? "on" : ""}">
           <button aria-haspopup="true">Projects</button>
           <div class="dd-menu">
