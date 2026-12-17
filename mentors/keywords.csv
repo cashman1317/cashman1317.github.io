@@ -1,0 +1,1001 @@
+#,Keyword,Category
+1,Aerospace,Industry
+2,Agriculture,Industry
+3,Automotive,Industry
+4,Aviation,Industry
+5,Banking,Industry
+6,Biotechnology,Industry
+7,Construction,Industry
+8,Consulting,Industry
+9,Cybersecurity,Industry
+10,Defense,Industry
+11,Education,Industry
+12,Energy,Industry
+13,Engineering,Industry
+14,Entertainment,Industry
+15,Environmental,Industry
+16,Fashion,Industry
+17,Finance,Industry
+18,Fitness,Industry
+19,Food Service,Industry
+20,Government,Industry
+21,Healthcare,Industry
+22,Hospitality,Industry
+23,Human Services,Industry
+24,Insurance,Industry
+25,Information Technology,Industry
+26,Law Enforcement,Industry
+27,Legal,Industry
+28,Logistics,Industry
+29,Manufacturing,Industry
+30,Maritime,Industry
+31,Media,Industry
+32,Medical Devices,Industry
+33,Mining,Industry
+34,Nonprofit,Industry
+35,Oil and Gas,Industry
+36,Pharmaceuticals,Industry
+37,Public Safety,Industry
+38,Publishing,Industry
+39,Real Estate,Industry
+40,Renewable Energy,Industry
+41,Retail,Industry
+42,Shipping,Industry
+43,Software,Industry
+44,Sports,Industry
+45,Telecommunications,Industry
+46,Transportation,Industry
+47,Travel,Industry
+48,Utilities,Industry
+49,Veterinary,Industry
+50,Wholesale,Industry
+51,Emergency Services,Industry
+52,Fire Service,Industry
+53,Corrections,Industry
+54,Higher Education,Industry
+55,K-12 Education,Industry
+56,Public Health,Industry
+57,Mental Health,Industry
+58,Social Services,Industry
+59,Hospitality Management,Industry
+60,Event Planning,Industry
+61,Architecture,Industry
+62,Interior Design,Industry
+63,Advertising,Industry
+64,Marketing,Industry
+65,Public Relations,Industry
+66,Journalism,Industry
+67,Broadcasting,Industry
+68,Film Production,Industry
+69,Gaming,Industry
+70,E-commerce,Industry
+71,Fintech,Industry
+72,Healthtech,Industry
+73,Edtech,Industry
+74,Startups,Industry
+75,Venture Capital,Industry
+76,Private Equity,Industry
+77,Investment Banking,Industry
+78,Accounting,Industry
+79,Supply Chain,Industry
+80,Warehousing,Industry
+81,Trucking,Industry
+82,Railroads,Industry
+83,Space,Industry
+84,Nuclear,Industry
+85,Shipbuilding,Industry
+86,Federal Contracting,Industry
+87,State Government,Industry
+88,Local Government,Industry
+89,Homeland Security,Industry
+90,Intelligence Community,Industry
+91,Veterans Affairs,Industry
+92,Religious Organizations,Industry
+93,Trades,Industry
+94,Skilled Trades,Industry
+95,Facilities,Industry
+96,Security Services,Industry
+97,Staffing,Industry
+98,Recruiting,Industry
+99,Research,Industry
+100,Laboratory,Industry
+101,Clinical Research,Industry
+102,Dental,Industry
+103,Nursing,Industry
+104,Pharmacy,Industry
+105,Rehabilitation,Industry
+106,Home Health,Industry
+107,Senior Care,Industry
+108,Childcare,Industry
+109,Hospitality and Tourism,Industry
+110,Accountant,Job Title / Role
+111,Administrator,Job Title / Role
+112,Analyst,Job Title / Role
+113,Architect,Job Title / Role
+114,Assistant,Job Title / Role
+115,Associate,Job Title / Role
+116,Auditor,Job Title / Role
+117,Barber,Job Title / Role
+118,Bartender,Job Title / Role
+119,Biologist,Job Title / Role
+120,Bookkeeper,Job Title / Role
+121,Business Analyst,Job Title / Role
+122,Buyer,Job Title / Role
+123,Carpenter,Job Title / Role
+124,Cashier,Job Title / Role
+125,Chef,Job Title / Role
+126,Chemist,Job Title / Role
+127,Chief Executive Officer,Job Title / Role
+128,Chief Operating Officer,Job Title / Role
+129,Chief Financial Officer,Job Title / Role
+130,Chief Technology Officer,Job Title / Role
+131,Chief Information Officer,Job Title / Role
+132,Claims Adjuster,Job Title / Role
+133,Coach,Job Title / Role
+134,Consultant,Job Title / Role
+135,Contractor,Job Title / Role
+136,Coordinator,Job Title / Role
+137,Counselor,Job Title / Role
+138,Data Analyst,Job Title / Role
+139,Data Engineer,Job Title / Role
+140,Data Scientist,Job Title / Role
+141,Dental Hygienist,Job Title / Role
+142,Designer,Job Title / Role
+143,Developer,Job Title / Role
+144,Dispatcher,Job Title / Role
+145,Director,Job Title / Role
+146,Driver,Job Title / Role
+147,Economist,Job Title / Role
+148,Editor,Job Title / Role
+149,Electrician,Job Title / Role
+150,Emergency Medical Technician,Job Title / Role
+151,Engineer,Job Title / Role
+152,Entrepreneur,Job Title / Role
+153,Estimator,Job Title / Role
+154,Executive,Job Title / Role
+155,Facilities Manager,Job Title / Role
+156,Financial Advisor,Job Title / Role
+157,Firefighter,Job Title / Role
+158,Foreman,Job Title / Role
+159,Founder,Job Title / Role
+160,General Manager,Job Title / Role
+161,Graphic Designer,Job Title / Role
+162,Heavy Equipment Operator,Job Title / Role
+163,HVAC Technician,Job Title / Role
+164,Inspector,Job Title / Role
+165,Instructor,Job Title / Role
+166,Intern,Job Title / Role
+167,Investigator,Job Title / Role
+168,IT Specialist,Job Title / Role
+169,Journeyman,Job Title / Role
+170,Lab Technician,Job Title / Role
+171,Lawyer,Job Title / Role
+172,Lineman,Job Title / Role
+173,Loan Officer,Job Title / Role
+174,Logistician,Job Title / Role
+175,Machinist,Job Title / Role
+176,Maintenance Technician,Job Title / Role
+177,Manager,Job Title / Role
+178,Mechanic,Job Title / Role
+179,Medical Assistant,Job Title / Role
+180,Nurse,Job Title / Role
+181,Nurse Practitioner,Job Title / Role
+182,Occupational Therapist,Job Title / Role
+183,Officer,Job Title / Role
+184,Operations Manager,Job Title / Role
+185,Paralegal,Job Title / Role
+186,Paramedic,Job Title / Role
+187,Pharmacist,Job Title / Role
+188,Photographer,Job Title / Role
+189,Physical Therapist,Job Title / Role
+190,Physician,Job Title / Role
+191,Physician Assistant,Job Title / Role
+192,Pilot,Job Title / Role
+193,Plumber,Job Title / Role
+194,Police Officer,Job Title / Role
+195,Principal,Job Title / Role
+196,Producer,Job Title / Role
+197,Product Manager,Job Title / Role
+198,Professor,Job Title / Role
+199,Program Manager,Job Title / Role
+200,Programmer,Job Title / Role
+201,Project Manager,Job Title / Role
+202,Psychologist,Job Title / Role
+203,Purchasing Agent,Job Title / Role
+204,Quality Inspector,Job Title / Role
+205,Real Estate Agent,Job Title / Role
+206,Receptionist,Job Title / Role
+207,Recruiter,Job Title / Role
+208,Registered Nurse,Job Title / Role
+209,Researcher,Job Title / Role
+210,Sales Representative,Job Title / Role
+211,Scientist,Job Title / Role
+212,Scrum Master,Job Title / Role
+213,Security Guard,Job Title / Role
+214,Server,Job Title / Role
+215,Social Worker,Job Title / Role
+216,Software Engineer,Job Title / Role
+217,Solutions Architect,Job Title / Role
+218,Specialist,Job Title / Role
+219,Superintendent,Job Title / Role
+220,Supervisor,Job Title / Role
+221,Surveyor,Job Title / Role
+222,Systems Administrator,Job Title / Role
+223,Teacher,Job Title / Role
+224,Team Lead,Job Title / Role
+225,Technician,Job Title / Role
+226,Therapist,Job Title / Role
+227,Trainer,Job Title / Role
+228,Translator,Job Title / Role
+229,Truck Driver,Job Title / Role
+230,Underwriter,Job Title / Role
+231,Vice President,Job Title / Role
+232,Web Developer,Job Title / Role
+233,Welder,Job Title / Role
+234,Writer,Job Title / Role
+235,Account Executive,Job Title / Role
+236,Account Manager,Job Title / Role
+237,Business Development Manager,Job Title / Role
+238,Customer Success Manager,Job Title / Role
+239,Chief of Staff,Job Title / Role
+240,Executive Assistant,Job Title / Role
+241,Office Manager,Job Title / Role
+242,HR Generalist,Job Title / Role
+243,HR Business Partner,Job Title / Role
+244,Talent Acquisition Specialist,Job Title / Role
+245,Compensation Analyst,Job Title / Role
+246,Benefits Coordinator,Job Title / Role
+247,Payroll Specialist,Job Title / Role
+248,Controller,Job Title / Role
+249,Treasurer,Job Title / Role
+250,Financial Analyst,Job Title / Role
+251,Budget Analyst,Job Title / Role
+252,Contract Specialist,Job Title / Role
+253,Contracting Officer,Job Title / Role
+254,Procurement Specialist,Job Title / Role
+255,Supply Chain Analyst,Job Title / Role
+256,Warehouse Associate,Job Title / Role
+257,Forklift Operator,Job Title / Role
+258,Fleet Manager,Job Title / Role
+259,Safety Manager,Job Title / Role
+260,Environmental Health and Safety Specialist,Job Title / Role
+261,Compliance Officer,Job Title / Role
+262,Risk Analyst,Job Title / Role
+263,Policy Analyst,Job Title / Role
+264,Intelligence Analyst,Job Title / Role
+265,Cyber Analyst,Job Title / Role
+266,Penetration Tester,Job Title / Role
+267,Network Engineer,Job Title / Role
+268,Cloud Engineer,Job Title / Role
+269,DevOps Engineer,Job Title / Role
+270,Site Reliability Engineer,Job Title / Role
+271,Database Administrator,Job Title / Role
+272,Help Desk Technician,Job Title / Role
+273,Systems Engineer,Job Title / Role
+274,Mechanical Engineer,Job Title / Role
+275,Electrical Engineer,Job Title / Role
+276,Civil Engineer,Job Title / Role
+277,Industrial Engineer,Job Title / Role
+278,Aerospace Engineer,Job Title / Role
+279,Chemical Engineer,Job Title / Role
+280,Field Service Engineer,Job Title / Role
+281,Test Engineer,Job Title / Role
+282,Quality Engineer,Job Title / Role
+283,Manufacturing Engineer,Job Title / Role
+284,UX Designer,Job Title / Role
+285,UI Designer,Job Title / Role
+286,Content Strategist,Job Title / Role
+287,Copywriter,Job Title / Role
+288,Social Media Manager,Job Title / Role
+289,Marketing Manager,Job Title / Role
+290,Brand Manager,Job Title / Role
+291,Communications Specialist,Job Title / Role
+292,Public Affairs Officer,Job Title / Role
+293,Event Coordinator,Job Title / Role
+294,Store Manager,Job Title / Role
+295,District Manager,Job Title / Role
+296,Regional Manager,Job Title / Role
+297,Plant Manager,Job Title / Role
+298,Production Supervisor,Job Title / Role
+299,Shift Lead,Job Title / Role
+300,Crew Chief,Job Title / Role
+301,Line Cook,Job Title / Role
+302,Sous Chef,Job Title / Role
+303,Flight Attendant,Job Title / Role
+304,Air Traffic Controller,Job Title / Role
+305,Aircraft Mechanic,Job Title / Role
+306,Avionics Technician,Job Title / Role
+307,Corrections Officer,Job Title / Role
+308,Active Duty,Military Role / Term
+309,Reservist,Military Role / Term
+310,National Guard,Military Role / Term
+311,Veteran,Military Role / Term
+312,Service Member,Military Role / Term
+313,Military Spouse,Military Role / Term
+314,Enlisted,Military Role / Term
+315,Commissioned Officer,Military Role / Term
+316,Warrant Officer,Military Role / Term
+317,Noncommissioned Officer,Military Role / Term
+318,Senior Enlisted Advisor,Military Role / Term
+319,Command Sergeant Major,Military Role / Term
+320,First Sergeant,Military Role / Term
+321,Platoon Sergeant,Military Role / Term
+322,Squad Leader,Military Role / Term
+323,Fire Team Leader,Military Role / Term
+324,Platoon Leader,Military Role / Term
+325,Company Commander,Military Role / Term
+326,Battalion Commander,Military Role / Term
+327,Executive Officer,Military Role / Term
+328,Operations Officer,Military Role / Term
+329,S1,Military Role / Term
+330,S2,Military Role / Term
+331,S3,Military Role / Term
+332,S4,Military Role / Term
+333,S6,Military Role / Term
+334,J-Staff,Military Role / Term
+335,Staff Officer,Military Role / Term
+336,Drill Sergeant,Military Role / Term
+337,Drill Instructor,Military Role / Term
+338,Infantry,Military Role / Term
+339,Armor,Military Role / Term
+340,Artillery,Military Role / Term
+341,Field Artillery,Military Role / Term
+342,Air Defense,Military Role / Term
+343,Special Forces,Military Role / Term
+344,Special Operations,Military Role / Term
+345,Ranger,Military Role / Term
+346,Navy SEAL,Military Role / Term
+347,Marine Raider,Military Role / Term
+348,Pararescue,Military Role / Term
+349,Combat Controller,Military Role / Term
+350,Tactical Air Control Party,Military Role / Term
+351,Explosive Ordnance Disposal,Military Role / Term
+352,Combat Engineer,Military Role / Term
+353,Sapper,Military Role / Term
+354,Military Police,Military Role / Term
+355,Military Intelligence,Military Role / Term
+356,Signals Intelligence,Military Role / Term
+357,Human Intelligence,Military Role / Term
+358,Counterintelligence,Military Role / Term
+359,Geospatial Intelligence,Military Role / Term
+360,Psychological Operations,Military Role / Term
+361,Civil Affairs,Military Role / Term
+362,Information Operations,Military Role / Term
+363,Cyber Operations,Military Role / Term
+364,Electronic Warfare,Military Role / Term
+365,Quartermaster,Military Role / Term
+366,Supply Sergeant,Military Role / Term
+367,Motor Transport,Military Role / Term
+368,Ordnance,Military Role / Term
+369,Combat Medic,Military Role / Term
+370,Corpsman,Military Role / Term
+371,Flight Medic,Military Role / Term
+372,Aircrew,Military Role / Term
+373,Loadmaster,Military Role / Term
+374,Boom Operator,Military Role / Term
+375,Air Battle Manager,Military Role / Term
+376,Navigator,Military Role / Term
+377,Weapons Officer,Military Role / Term
+378,Sonar Technician,Military Role / Term
+379,Submariner,Military Role / Term
+380,Surface Warfare,Military Role / Term
+381,Boatswain's Mate,Military Role / Term
+382,Gunner's Mate,Military Role / Term
+383,Machinist's Mate,Military Role / Term
+384,Hull Technician,Military Role / Term
+385,Damage Controlman,Military Role / Term
+386,Yeoman,Military Role / Term
+387,Personnel Specialist,Military Role / Term
+388,Judge Advocate General,Military Role / Term
+389,Chaplain's Assistant,Military Role / Term
+390,Public Affairs,Military Role / Term
+391,Combat Camera,Military Role / Term
+392,Fire Support,Military Role / Term
+393,Forward Observer,Military Role / Term
+394,Sniper,Military Role / Term
+395,Scout,Military Role / Term
+396,Cavalry Scout,Military Role / Term
+397,Reconnaissance,Military Role / Term
+398,Mortarman,Military Role / Term
+399,Rifleman,Military Role / Term
+400,Machine Gunner,Military Role / Term
+401,Tanker,Military Role / Term
+402,Paratrooper,Military Role / Term
+403,Airborne,Military Role / Term
+404,Air Assault,Military Role / Term
+405,Pathfinder,Military Role / Term
+406,Jumpmaster,Military Role / Term
+407,Dive Supervisor,Military Role / Term
+408,Security Forces,Military Role / Term
+409,Force Protection,Military Role / Term
+410,Antiterrorism,Military Role / Term
+411,CBRN Specialist,Military Role / Term
+412,Maintenance Control,Military Role / Term
+413,Hazmat,Military Role / Term
+414,Armorer,Military Role / Term
+415,MOS,Military Role / Term
+416,AFSC,Military Role / Term
+417,Rating,Military Role / Term
+418,NEC,Military Role / Term
+419,Rank,Military Role / Term
+420,Chain of Command,Military Role / Term
+421,Deployment,Military Role / Term
+422,Combat Deployment,Military Role / Term
+423,Overseas Tour,Military Role / Term
+424,PCS,Military Role / Term
+425,TDY,Military Role / Term
+426,ETS,Military Role / Term
+427,Separation,Military Role / Term
+428,Transition Assistance Program,Military Role / Term
+429,SkillBridge,Military Role / Term
+430,DD-214,Military Role / Term
+431,GI Bill,Military Role / Term
+432,Mission Planning,Military Role / Term
+433,Operations Order,Military Role / Term
+434,After Action Review,Military Role / Term
+435,Readiness,Military Role / Term
+436,Battle Rhythm,Military Role / Term
+437,Command and Control,Military Role / Term
+438,Joint Operations,Military Role / Term
+439,Coalition Operations,Military Role / Term
+440,Humanitarian Assistance,Military Role / Term
+441,Disaster Relief,Military Role / Term
+442,Peacekeeping,Military Role / Term
+443,Force Readiness,Military Role / Term
+444,Unit Training,Military Role / Term
+445,Range Safety Officer,Military Role / Term
+446,Master Resiliency Trainer,Military Role / Term
+447,Equal Opportunity Advisor,Military Role / Term
+448,SHARP Representative,Military Role / Term
+449,Unit Movement Officer,Military Role / Term
+450,Training NCO,Military Role / Term
+451,Operations NCO,Military Role / Term
+452,Chief Petty Officer,Military Role / Term
+453,Master Chief,Military Role / Term
+454,Gunnery Sergeant,Military Role / Term
+455,Master Sergeant,Military Role / Term
+456,Administration,Function / Department
+457,Business Development,Function / Department
+458,Business Operations,Function / Department
+459,Client Services,Function / Department
+460,Communications,Function / Department
+461,Compliance,Function / Department
+462,Corporate Strategy,Function / Department
+463,Customer Service,Function / Department
+464,Customer Success,Function / Department
+465,Data and Analytics,Function / Department
+466,Design,Function / Department
+467,Facilities Management,Function / Department
+468,Fleet Management,Function / Department
+469,Government Relations,Function / Department
+470,Human Resources,Function / Department
+471,Information Security,Function / Department
+472,Internal Audit,Function / Department
+473,Investor Relations,Function / Department
+474,Legal Affairs,Function / Department
+475,Maintenance,Function / Department
+476,Medical Affairs,Function / Department
+477,Operations,Function / Department
+478,Partnerships,Function / Department
+479,Payroll,Function / Department
+480,Procurement,Function / Department
+481,Product Development,Function / Department
+482,Product Management,Function / Department
+483,Production,Function / Department
+484,Program Management,Function / Department
+485,Project Management,Function / Department
+486,Purchasing,Function / Department
+487,Quality Assurance,Function / Department
+488,Quality Control,Function / Department
+489,Research and Development,Function / Department
+490,Risk Management,Function / Department
+491,Sales,Function / Department
+492,Security,Function / Department
+493,Supply Chain Management,Function / Department
+494,Talent Acquisition,Function / Department
+495,Training and Development,Function / Department
+496,Learning and Development,Function / Department
+497,Treasury,Function / Department
+498,Underwriting,Function / Department
+499,Warehouse Operations,Function / Department
+500,Inventory Management,Function / Department
+501,Contracts,Function / Department
+502,Acquisition,Function / Department
+503,Asset Management,Function / Department
+504,Emergency Management,Function / Department
+505,Environmental Health and Safety,Function / Department
+506,Occupational Safety,Function / Department
+507,Field Operations,Function / Department
+508,Technical Support,Function / Department
+509,Help Desk,Function / Department
+510,Network Operations,Function / Department
+511,Security Operations Center,Function / Department
+512,Infrastructure,Function / Department
+513,Cloud Operations,Function / Department
+514,Software Development,Function / Department
+515,Systems Engineering,Function / Department
+516,Test and Evaluation,Function / Department
+517,Manufacturing Operations,Function / Department
+518,Plant Operations,Function / Department
+519,Patient Care,Function / Department
+520,Clinical Operations,Function / Department
+521,Revenue Cycle,Function / Department
+522,Fundraising,Function / Department
+523,Grant Management,Function / Department
+524,Volunteer Management,Function / Department
+525,Community Outreach,Function / Department
+526,Agile,Hard Skill
+527,Scrum,Hard Skill
+528,Kanban,Hard Skill
+529,Lean,Hard Skill
+530,Six Sigma,Hard Skill
+531,Lean Six Sigma,Hard Skill
+532,Root Cause Analysis,Hard Skill
+533,Process Improvement,Hard Skill
+534,Continuous Improvement,Hard Skill
+535,Data Analysis,Hard Skill
+536,Data Visualization,Hard Skill
+537,Statistical Analysis,Hard Skill
+538,Predictive Modeling,Hard Skill
+539,Machine Learning,Hard Skill
+540,Natural Language Processing,Hard Skill
+541,Computer Vision,Hard Skill
+542,Python,Hard Skill
+543,Java,Hard Skill
+544,JavaScript,Hard Skill
+545,TypeScript,Hard Skill
+546,C++,Hard Skill
+547,C#,Hard Skill
+548,SQL,Hard Skill
+549,R,Hard Skill
+550,Go,Hard Skill
+551,Rust,Hard Skill
+552,HTML,Hard Skill
+553,CSS,Hard Skill
+554,React,Hard Skill
+555,Node.js,Hard Skill
+556,Excel,Hard Skill
+557,PowerPoint,Hard Skill
+558,Microsoft Office,Hard Skill
+559,Google Workspace,Hard Skill
+560,Tableau,Hard Skill
+561,Power BI,Hard Skill
+562,SAP,Hard Skill
+563,Oracle,Hard Skill
+564,Salesforce,Hard Skill
+565,ServiceNow,Hard Skill
+566,Workday,Hard Skill
+567,QuickBooks,Hard Skill
+568,Jira,Hard Skill
+569,Confluence,Hard Skill
+570,SharePoint,Hard Skill
+571,AWS,Hard Skill
+572,Microsoft Azure,Hard Skill
+573,Google Cloud,Hard Skill
+574,Linux,Hard Skill
+575,Windows Server,Hard Skill
+576,Active Directory,Hard Skill
+577,Networking,Hard Skill
+578,TCP/IP,Hard Skill
+579,Firewalls,Hard Skill
+580,Routing and Switching,Hard Skill
+581,Virtualization,Hard Skill
+582,Docker,Hard Skill
+583,Kubernetes,Hard Skill
+584,Terraform,Hard Skill
+585,CI/CD,Hard Skill
+586,Git,Hard Skill
+587,DevSecOps,Hard Skill
+588,API Development,Hard Skill
+589,Database Design,Hard Skill
+590,Data Warehousing,Hard Skill
+591,ETL,Hard Skill
+592,Big Data,Hard Skill
+593,Threat Intelligence,Hard Skill
+594,Vulnerability Assessment,Hard Skill
+595,Incident Response,Hard Skill
+596,Digital Forensics,Hard Skill
+597,Risk Management Framework,Hard Skill
+598,NIST,Hard Skill
+599,Zero Trust,Hard Skill
+600,Identity and Access Management,Hard Skill
+601,Encryption,Hard Skill
+602,SIEM,Hard Skill
+603,Penetration Testing,Hard Skill
+604,Network Security,Hard Skill
+605,Cloud Security,Hard Skill
+606,Systems Administration,Hard Skill
+607,Technical Writing,Hard Skill
+608,Budgeting,Hard Skill
+609,Forecasting,Hard Skill
+610,Financial Modeling,Hard Skill
+611,Financial Reporting,Hard Skill
+612,Cost Analysis,Hard Skill
+613,Variance Analysis,Hard Skill
+614,Accounts Payable,Hard Skill
+615,Accounts Receivable,Hard Skill
+616,General Ledger,Hard Skill
+617,Audit,Hard Skill
+618,Tax Preparation,Hard Skill
+619,GAAP,Hard Skill
+620,Contract Negotiation,Hard Skill
+621,Contract Administration,Hard Skill
+622,Federal Acquisition Regulation,Hard Skill
+623,Source Selection,Hard Skill
+624,Vendor Management,Hard Skill
+625,Strategic Sourcing,Hard Skill
+626,Inventory Control,Hard Skill
+627,Demand Planning,Hard Skill
+628,Distribution,Hard Skill
+629,Fleet Maintenance,Hard Skill
+630,Preventive Maintenance,Hard Skill
+631,Blueprint Reading,Hard Skill
+632,CAD,Hard Skill
+633,AutoCAD,Hard Skill
+634,SolidWorks,Hard Skill
+635,Machining,Hard Skill
+636,CNC Programming,Hard Skill
+637,Electrical Wiring,Hard Skill
+638,Troubleshooting,Hard Skill
+639,Diagnostics,Hard Skill
+640,Calibration,Hard Skill
+641,Hydraulics,Hard Skill
+642,Pneumatics,Hard Skill
+643,Electronics Repair,Hard Skill
+644,HVAC,Hard Skill
+645,Carpentry,Hard Skill
+646,Heavy Equipment Operation,Hard Skill
+647,Commercial Driving,Hard Skill
+648,Forklift Operation,Hard Skill
+649,OSHA Compliance,Hard Skill
+650,Hazardous Materials Handling,Hard Skill
+651,First Aid,Hard Skill
+652,CPR,Hard Skill
+653,Patient Assessment,Hard Skill
+654,Triage,Hard Skill
+655,Trauma Care,Hard Skill
+656,Medication Administration,Hard Skill
+657,Electronic Health Records,Hard Skill
+658,HIPAA,Hard Skill
+659,Medical Terminology,Hard Skill
+660,Clinical Documentation,Hard Skill
+661,Case Management,Hard Skill
+662,Crisis Intervention,Hard Skill
+663,Curriculum Design,Hard Skill
+664,Lesson Planning,Hard Skill
+665,Classroom Management,Hard Skill
+666,E-Learning,Hard Skill
+667,Public Speaking,Hard Skill
+668,Presentation Skills,Hard Skill
+669,Copywriting,Hard Skill
+670,Content Creation,Hard Skill
+671,Search Engine Optimization,Hard Skill
+672,Social Media Marketing,Hard Skill
+673,Email Marketing,Hard Skill
+674,Digital Marketing,Hard Skill
+675,Market Research,Hard Skill
+676,Brand Strategy,Hard Skill
+677,Adobe Creative Suite,Hard Skill
+678,Video Editing,Hard Skill
+679,User Research,Hard Skill
+680,Wireframing,Hard Skill
+681,Prototyping,Hard Skill
+682,Usability Testing,Hard Skill
+683,Customer Relationship Management,Hard Skill
+684,Lead Generation,Hard Skill
+685,Cold Calling,Hard Skill
+686,B2B Sales,Hard Skill
+687,B2C Sales,Hard Skill
+688,Solution Selling,Hard Skill
+689,Pipeline Management,Hard Skill
+690,Interviewing,Hard Skill
+691,Onboarding,Hard Skill
+692,Performance Management,Hard Skill
+693,Succession Planning,Hard Skill
+694,Workforce Planning,Hard Skill
+695,Policy Development,Hard Skill
+696,Regulatory Compliance,Hard Skill
+697,Legal Research,Hard Skill
+698,Investigations,Hard Skill
+699,Report Writing,Hard Skill
+700,Intelligence Analysis,Hard Skill
+701,All-Source Analysis,Hard Skill
+702,Open Source Intelligence,Hard Skill
+703,Geospatial Analysis,Hard Skill
+704,GIS,Hard Skill
+705,Mapping,Hard Skill
+706,Land Navigation,Hard Skill
+707,Radio Communications,Hard Skill
+708,Satellite Communications,Hard Skill
+709,Signal Processing,Hard Skill
+710,Radar Systems,Hard Skill
+711,Avionics,Hard Skill
+712,Aircraft Maintenance,Hard Skill
+713,Flight Operations,Hard Skill
+714,Marksmanship,Hard Skill
+715,Small Arms,Hard Skill
+716,Tactical Planning,Hard Skill
+717,Leadership,Soft Skill / Trait
+718,Teamwork,Soft Skill / Trait
+719,Communication,Soft Skill / Trait
+720,Problem Solving,Soft Skill / Trait
+721,Critical Thinking,Soft Skill / Trait
+722,Decision Making,Soft Skill / Trait
+723,Adaptability,Soft Skill / Trait
+724,Flexibility,Soft Skill / Trait
+725,Resilience,Soft Skill / Trait
+726,Integrity,Soft Skill / Trait
+727,Accountability,Soft Skill / Trait
+728,Reliability,Soft Skill / Trait
+729,Dependability,Soft Skill / Trait
+730,Discipline,Soft Skill / Trait
+731,Attention to Detail,Soft Skill / Trait
+732,Time Management,Soft Skill / Trait
+733,Organization,Soft Skill / Trait
+734,Prioritization,Soft Skill / Trait
+735,Multitasking,Soft Skill / Trait
+736,Work Ethic,Soft Skill / Trait
+737,Initiative,Soft Skill / Trait
+738,Self-Motivated,Soft Skill / Trait
+739,Self-Starter,Soft Skill / Trait
+740,Collaboration,Soft Skill / Trait
+741,Interpersonal Skills,Soft Skill / Trait
+742,Emotional Intelligence,Soft Skill / Trait
+743,Empathy,Soft Skill / Trait
+744,Active Listening,Soft Skill / Trait
+745,Conflict Resolution,Soft Skill / Trait
+746,Negotiation,Soft Skill / Trait
+747,Persuasion,Soft Skill / Trait
+748,Influence,Soft Skill / Trait
+749,Mentorship,Soft Skill / Trait
+750,Team Building,Soft Skill / Trait
+751,Delegation,Soft Skill / Trait
+752,Motivation,Soft Skill / Trait
+753,Creativity,Soft Skill / Trait
+754,Innovation,Soft Skill / Trait
+755,Strategic Thinking,Soft Skill / Trait
+756,Analytical Thinking,Soft Skill / Trait
+757,Resourcefulness,Soft Skill / Trait
+758,Composure Under Pressure,Soft Skill / Trait
+759,Stress Management,Soft Skill / Trait
+760,Customer Focus,Soft Skill / Trait
+761,Cultural Awareness,Soft Skill / Trait
+762,Cross-Cultural Communication,Soft Skill / Trait
+763,Diplomacy,Soft Skill / Trait
+764,Professionalism,Soft Skill / Trait
+765,Punctuality,Soft Skill / Trait
+766,Courage,Soft Skill / Trait
+767,Loyalty,Soft Skill / Trait
+768,Selfless Service,Soft Skill / Trait
+769,Honor,Soft Skill / Trait
+770,Respect,Soft Skill / Trait
+771,Mission Focused,Soft Skill / Trait
+772,Results Driven,Soft Skill / Trait
+773,Goal Oriented,Soft Skill / Trait
+774,Detail Oriented,Soft Skill / Trait
+775,People Oriented,Soft Skill / Trait
+776,Servant Leadership,Soft Skill / Trait
+777,Situational Awareness,Soft Skill / Trait
+778,Sound Judgment,Soft Skill / Trait
+779,Ownership,Soft Skill / Trait
+780,Humility,Soft Skill / Trait
+781,Grit,Soft Skill / Trait
+782,Perseverance,Soft Skill / Trait
+783,Positive Attitude,Soft Skill / Trait
+784,Curiosity,Soft Skill / Trait
+785,Continuous Learning,Soft Skill / Trait
+786,Open-Mindedness,Soft Skill / Trait
+787,Patience,Soft Skill / Trait
+788,Tact,Soft Skill / Trait
+789,Confidentiality,Soft Skill / Trait
+790,Discretion,Soft Skill / Trait
+791,Ethical Judgment,Soft Skill / Trait
+792,Written Communication,Soft Skill / Trait
+793,Verbal Communication,Soft Skill / Trait
+794,Relationship Building,Soft Skill / Trait
+795,Stakeholder Management,Soft Skill / Trait
+796,Cross-Functional Collaboration,Soft Skill / Trait
+797,Facilitation,Soft Skill / Trait
+798,Managed,Responsibility / Action
+799,Led,Responsibility / Action
+800,Supervised,Responsibility / Action
+801,Directed,Responsibility / Action
+802,Coordinated,Responsibility / Action
+803,Organized,Responsibility / Action
+804,Planned,Responsibility / Action
+805,Executed,Responsibility / Action
+806,Implemented,Responsibility / Action
+807,Developed,Responsibility / Action
+808,Designed,Responsibility / Action
+809,Built,Responsibility / Action
+810,Created,Responsibility / Action
+811,Launched,Responsibility / Action
+812,Established,Responsibility / Action
+813,Founded,Responsibility / Action
+814,Initiated,Responsibility / Action
+815,Improved,Responsibility / Action
+816,Optimized,Responsibility / Action
+817,Streamlined,Responsibility / Action
+818,Transformed,Responsibility / Action
+819,Modernized,Responsibility / Action
+820,Automated,Responsibility / Action
+821,Reduced Costs,Responsibility / Action
+822,Increased Revenue,Responsibility / Action
+823,Grew,Responsibility / Action
+824,Expanded,Responsibility / Action
+825,Scaled,Responsibility / Action
+826,Trained,Responsibility / Action
+827,Mentored,Responsibility / Action
+828,Coached,Responsibility / Action
+829,Taught,Responsibility / Action
+830,Advised,Responsibility / Action
+831,Counseled,Responsibility / Action
+832,Guided,Responsibility / Action
+833,Recruited,Responsibility / Action
+834,Hired,Responsibility / Action
+835,Onboarded,Responsibility / Action
+836,Evaluated,Responsibility / Action
+837,Assessed,Responsibility / Action
+838,Analyzed,Responsibility / Action
+839,Researched,Responsibility / Action
+840,Investigated,Responsibility / Action
+841,Audited,Responsibility / Action
+842,Inspected,Responsibility / Action
+843,Monitored,Responsibility / Action
+844,Tracked,Responsibility / Action
+845,Reported,Responsibility / Action
+846,Documented,Responsibility / Action
+847,Briefed,Responsibility / Action
+848,Presented,Responsibility / Action
+849,Wrote,Responsibility / Action
+850,Edited,Responsibility / Action
+851,Negotiated,Responsibility / Action
+852,Sold,Responsibility / Action
+853,Purchased,Responsibility / Action
+854,Procured,Responsibility / Action
+855,Budgeted,Responsibility / Action
+856,Forecasted,Responsibility / Action
+857,Allocated,Responsibility / Action
+858,Administered,Responsibility / Action
+859,Maintained,Responsibility / Action
+860,Repaired,Responsibility / Action
+861,Installed,Responsibility / Action
+862,Configured,Responsibility / Action
+863,Deployed,Responsibility / Action
+864,Operated,Responsibility / Action
+865,Tested,Responsibility / Action
+866,Troubleshot,Responsibility / Action
+867,Resolved,Responsibility / Action
+868,Supported,Responsibility / Action
+869,Assisted,Responsibility / Action
+870,Served,Responsibility / Action
+871,Delivered,Responsibility / Action
+872,Shipped,Responsibility / Action
+873,Dispatched,Responsibility / Action
+874,Scheduled,Responsibility / Action
+875,Prioritized,Responsibility / Action
+876,Collaborated,Responsibility / Action
+877,Partnered,Responsibility / Action
+878,Liaised,Responsibility / Action
+879,Facilitated,Responsibility / Action
+880,Represented,Responsibility / Action
+881,Advocated,Responsibility / Action
+882,Enforced,Responsibility / Action
+883,Secured,Responsibility / Action
+884,Protected,Responsibility / Action
+885,Defended,Responsibility / Action
+886,Responded,Responsibility / Action
+887,Rescued,Responsibility / Action
+888,Treated,Responsibility / Action
+889,Diagnosed,Responsibility / Action
+890,Cared For,Responsibility / Action
+891,Ensured Compliance,Responsibility / Action
+892,Standardized,Responsibility / Action
+893,Accounted For,Responsibility / Action
+894,Safeguarded,Responsibility / Action
+895,Oversaw,Responsibility / Action
+896,Spearheaded,Responsibility / Action
+897,Championed,Responsibility / Action
+898,Entry Level,Seniority / Work Arrangement
+899,Junior,Seniority / Work Arrangement
+900,Mid-Level,Seniority / Work Arrangement
+901,Senior,Seniority / Work Arrangement
+902,Lead,Seniority / Work Arrangement
+903,Head Of,Seniority / Work Arrangement
+904,Chief,Seniority / Work Arrangement
+905,Executive Level,Seniority / Work Arrangement
+906,C-Suite,Seniority / Work Arrangement
+907,Management Level,Seniority / Work Arrangement
+908,Individual Contributor,Seniority / Work Arrangement
+909,Apprentice,Seniority / Work Arrangement
+910,Trainee,Seniority / Work Arrangement
+911,Fellow,Seniority / Work Arrangement
+912,Full-Time,Seniority / Work Arrangement
+913,Part-Time,Seniority / Work Arrangement
+914,Contract,Seniority / Work Arrangement
+915,Contract-to-Hire,Seniority / Work Arrangement
+916,Temporary,Seniority / Work Arrangement
+917,Seasonal,Seniority / Work Arrangement
+918,Freelance,Seniority / Work Arrangement
+919,Self-Employed,Seniority / Work Arrangement
+920,Gig Work,Seniority / Work Arrangement
+921,Remote,Seniority / Work Arrangement
+922,Hybrid,Seniority / Work Arrangement
+923,On-Site,Seniority / Work Arrangement
+924,Field-Based,Seniority / Work Arrangement
+925,Shift Work,Seniority / Work Arrangement
+926,Night Shift,Seniority / Work Arrangement
+927,Rotational,Seniority / Work Arrangement
+928,Travel Required,Seniority / Work Arrangement
+929,Overseas,Seniority / Work Arrangement
+930,CONUS,Seniority / Work Arrangement
+931,OCONUS,Seniority / Work Arrangement
+932,Union,Seniority / Work Arrangement
+933,Non-Union,Seniority / Work Arrangement
+934,Salaried,Seniority / Work Arrangement
+935,Hourly,Seniority / Work Arrangement
+936,Exempt,Seniority / Work Arrangement
+937,Non-Exempt,Seniority / Work Arrangement
+938,Commission-Based,Seniority / Work Arrangement
+939,Per Diem,Seniority / Work Arrangement
+940,Volunteer,Seniority / Work Arrangement
+941,Board Member,Seniority / Work Arrangement
+942,Advisory Role,Seniority / Work Arrangement
+943,PMP,Certification / Credential
+944,CAPM,Certification / Credential
+945,PgMP,Certification / Credential
+946,Certified ScrumMaster,Certification / Credential
+947,PMI-ACP,Certification / Credential
+948,ITIL,Certification / Credential
+949,CompTIA A+,Certification / Credential
+950,CompTIA Network+,Certification / Credential
+951,CompTIA Security+,Certification / Credential
+952,CompTIA CySA+,Certification / Credential
+953,CompTIA CASP+,Certification / Credential
+954,CISSP,Certification / Credential
+955,CISM,Certification / Credential
+956,CISA,Certification / Credential
+957,CEH,Certification / Credential
+958,OSCP,Certification / Credential
+959,GIAC,Certification / Credential
+960,CCNA,Certification / Credential
+961,CCNP,Certification / Credential
+962,AWS Certified Solutions Architect,Certification / Credential
+963,Azure Administrator,Certification / Credential
+964,Google Cloud Professional,Certification / Credential
+965,Certified Kubernetes Administrator,Certification / Credential
+966,CPA,Certification / Credential
+967,CMA,Certification / Credential
+968,CFA,Certification / Credential
+969,Certified Financial Planner,Certification / Credential
+970,Series 7,Certification / Credential
+971,Series 63,Certification / Credential
+972,Enrolled Agent,Certification / Credential
+973,SHRM-CP,Certification / Credential
+974,SHRM-SCP,Certification / Credential
+975,PHR,Certification / Credential
+976,SPHR,Certification / Credential
+977,Certified Supply Chain Professional,Certification / Credential
+978,APICS,Certification / Credential
+979,Six Sigma Green Belt,Certification / Credential
+980,Six Sigma Black Belt,Certification / Credential
+981,OSHA 30,Certification / Credential
+982,CDL Class A,Certification / Credential
+983,CDL Class B,Certification / Credential
+984,FAA A&P License,Certification / Credential
+985,Private Pilot License,Certification / Credential
+986,Commercial Pilot License,Certification / Credential
+987,Airline Transport Pilot,Certification / Credential
+988,EMT Certification,Certification / Credential
+989,Paramedic Certification,Certification / Credential
+990,RN License,Certification / Credential
+991,LPN License,Certification / Credential
+992,BLS Certification,Certification / Credential
+993,ACLS Certification,Certification / Credential
+994,Teaching Certificate,Certification / Credential
+995,Real Estate License,Certification / Credential
+996,Insurance License,Certification / Credential
+997,Journeyman License,Certification / Credential
+998,Master Electrician,Certification / Credential
+999,Master Plumber,Certification / Credential
+1000,Certified Welder,Certification / Credential

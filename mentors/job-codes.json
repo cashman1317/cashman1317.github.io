@@ -1,0 +1,1394 @@
+{
+ "about": "Sample crosswalk from military job codes to civilian jobs, skills and certifications. Edit or add codes here. For any code not listed, the O*NET Military Crosswalk is the official source.",
+ "codes": [
+  {
+   "code": "11B",
+   "branch": "Army",
+   "title": "Infantryman",
+   "family": "combat",
+   "jobs": [
+    "Operations Supervisor",
+    "Security Specialist",
+    "Law Enforcement Officer",
+    "Training Coordinator"
+   ],
+   "skills": [
+    "Team leadership",
+    "Risk assessment",
+    "Training",
+    "Crisis management",
+    "Logistics planning"
+   ],
+   "certs": [
+    "OSHA 30",
+    "Certified Protection Professional (CPP)",
+    "Project Management Professional (PMP) later in career"
+   ]
+  },
+  {
+   "code": "12B",
+   "branch": "Army",
+   "title": "Combat Engineer",
+   "family": "maint",
+   "jobs": [
+    "Construction Supervisor",
+    "Heavy Equipment Operator",
+    "Site Safety Officer",
+    "Demolition Technician"
+   ],
+   "skills": [
+    "Construction",
+    "Blueprint reading",
+    "Heavy equipment operation",
+    "Safety compliance",
+    "Explosives handling"
+   ],
+   "certs": [
+    "OSHA 30",
+    "NCCER credentials",
+    "Commercial Driver's License (CDL)"
+   ]
+  },
+  {
+   "code": "15T",
+   "branch": "Army",
+   "title": "UH-60 Helicopter Repairer",
+   "family": "aviation",
+   "jobs": [
+    "Aircraft Maintenance Technician",
+    "Aviation Mechanic",
+    "Quality Assurance Inspector"
+   ],
+   "skills": [
+    "Aircraft maintenance",
+    "Troubleshooting",
+    "Hydraulics",
+    "Technical manuals",
+    "Inspection"
+   ],
+   "certs": [
+    "FAA Airframe and Powerplant (A&P) certificate"
+   ]
+  },
+  {
+   "code": "17C",
+   "branch": "Army",
+   "title": "Cyber Operations Specialist",
+   "family": "comms",
+   "jobs": [
+    "Cybersecurity Analyst",
+    "Penetration Tester",
+    "Incident Responder",
+    "Security Engineer"
+   ],
+   "skills": [
+    "Network security",
+    "Incident response",
+    "Threat analysis",
+    "Linux",
+    "Scripting"
+   ],
+   "certs": [
+    "CompTIA Security+",
+    "Certified Ethical Hacker (CEH)",
+    "CISSP"
+   ]
+  },
+  {
+   "code": "25B",
+   "branch": "Army",
+   "title": "Information Technology Specialist",
+   "family": "comms",
+   "jobs": [
+    "Help Desk Technician",
+    "Systems Administrator",
+    "Network Technician",
+    "IT Support Specialist"
+   ],
+   "skills": [
+    "Troubleshooting",
+    "Network administration",
+    "Active Directory",
+    "Hardware support",
+    "Customer service"
+   ],
+   "certs": [
+    "CompTIA A+",
+    "CompTIA Network+",
+    "CompTIA Security+",
+    "Cisco CCNA"
+   ]
+  },
+  {
+   "code": "25U",
+   "branch": "Army",
+   "title": "Signal Support Systems Specialist",
+   "family": "comms",
+   "jobs": [
+    "Telecommunications Technician",
+    "Field Service Technician",
+    "Network Technician"
+   ],
+   "skills": [
+    "Radio systems",
+    "Network installation",
+    "Troubleshooting",
+    "Equipment maintenance"
+   ],
+   "certs": [
+    "CompTIA Network+",
+    "FCC General Radiotelephone Operator License"
+   ]
+  },
+  {
+   "code": "27D",
+   "branch": "Army",
+   "title": "Paralegal Specialist",
+   "family": "admin",
+   "jobs": [
+    "Paralegal",
+    "Legal Assistant",
+    "Contracts Administrator",
+    "Compliance Specialist"
+   ],
+   "skills": [
+    "Legal research",
+    "Document preparation",
+    "Records management",
+    "Compliance"
+   ],
+   "certs": [
+    "NALA Certified Paralegal (CP)"
+   ]
+  },
+  {
+   "code": "31B",
+   "branch": "Army",
+   "title": "Military Police",
+   "family": "police",
+   "jobs": [
+    "Police Officer",
+    "Corporate Security Manager",
+    "Loss Prevention Manager",
+    "Investigator"
+   ],
+   "skills": [
+    "Law enforcement",
+    "Investigations",
+    "Access control",
+    "Emergency response",
+    "Report writing"
+   ],
+   "certs": [
+    "State police officer certification (POST)",
+    "Certified Protection Professional (CPP)"
+   ]
+  },
+  {
+   "code": "35F",
+   "branch": "Army",
+   "title": "Intelligence Analyst",
+   "family": "intel",
+   "jobs": [
+    "Intelligence Analyst",
+    "Data Analyst",
+    "Risk Analyst",
+    "Threat Analyst"
+   ],
+   "skills": [
+    "Data analysis",
+    "Research",
+    "Briefing",
+    "Report writing",
+    "Security clearance"
+   ],
+   "certs": [
+    "CompTIA Security+",
+    "GIAC certifications"
+   ]
+  },
+  {
+   "code": "36B",
+   "branch": "Army",
+   "title": "Financial Management Technician",
+   "family": "admin",
+   "jobs": [
+    "Accounting Technician",
+    "Payroll Specialist",
+    "Budget Analyst",
+    "Bookkeeper"
+   ],
+   "skills": [
+    "Accounting",
+    "Budgeting",
+    "Payroll",
+    "Auditing",
+    "Reconciliation"
+   ],
+   "certs": [
+    "Certified Bookkeeper",
+    "Certified Payroll Professional (CPP)"
+   ]
+  },
+  {
+   "code": "42A",
+   "branch": "Army",
+   "title": "Human Resources Specialist",
+   "family": "admin",
+   "jobs": [
+    "HR Generalist",
+    "Recruiter",
+    "Benefits Specialist",
+    "HR Assistant"
+   ],
+   "skills": [
+    "Personnel management",
+    "Records management",
+    "Onboarding",
+    "Benefits administration"
+   ],
+   "certs": [
+    "SHRM-CP",
+    "PHR (HR Certification Institute)"
+   ]
+  },
+  {
+   "code": "68W",
+   "branch": "Army",
+   "title": "Combat Medic Specialist",
+   "family": "medical",
+   "jobs": [
+    "Paramedic",
+    "EMT",
+    "Emergency Room Technician",
+    "Medical Assistant"
+   ],
+   "skills": [
+    "Patient care",
+    "Triage",
+    "Emergency medicine",
+    "Medical records",
+    "CPR"
+   ],
+   "certs": [
+    "NREMT certification (EMT or Paramedic)",
+    "Basic Life Support (BLS)"
+   ]
+  },
+  {
+   "code": "88M",
+   "branch": "Army",
+   "title": "Motor Transport Operator",
+   "family": "logistics",
+   "jobs": [
+    "Truck Driver",
+    "Fleet Coordinator",
+    "Dispatcher",
+    "Delivery Supervisor"
+   ],
+   "skills": [
+    "Vehicle operation",
+    "Route planning",
+    "Cargo handling",
+    "Vehicle maintenance",
+    "Safety"
+   ],
+   "certs": [
+    "Commercial Driver's License (CDL Class A)",
+    "Hazmat endorsement"
+   ]
+  },
+  {
+   "code": "91B",
+   "branch": "Army",
+   "title": "Wheeled Vehicle Mechanic",
+   "family": "maint",
+   "jobs": [
+    "Diesel Mechanic",
+    "Fleet Maintenance Technician",
+    "Automotive Technician"
+   ],
+   "skills": [
+    "Diesel engines",
+    "Diagnostics",
+    "Preventive maintenance",
+    "Hydraulics"
+   ],
+   "certs": [
+    "ASE certifications",
+    "EPA Section 609"
+   ]
+  },
+  {
+   "code": "92A",
+   "branch": "Army",
+   "title": "Automated Logistical Specialist",
+   "family": "logistics",
+   "jobs": [
+    "Inventory Specialist",
+    "Warehouse Supervisor",
+    "Supply Chain Analyst",
+    "Purchasing Agent"
+   ],
+   "skills": [
+    "Inventory control",
+    "ERP systems",
+    "Warehouse operations",
+    "Procurement"
+   ],
+   "certs": [
+    "APICS CPIM",
+    "Certified Logistics Technician (CLT)"
+   ]
+  },
+  {
+   "code": "92Y",
+   "branch": "Army",
+   "title": "Unit Supply Specialist",
+   "family": "logistics",
+   "jobs": [
+    "Supply Chain Coordinator",
+    "Inventory Manager",
+    "Procurement Specialist",
+    "Warehouse Manager"
+   ],
+   "skills": [
+    "Inventory control",
+    "Asset accountability",
+    "Procurement",
+    "Budgeting"
+   ],
+   "certs": [
+    "APICS CPIM or CSCP",
+    "Certified Logistics Associate (CLA)"
+   ]
+  },
+  {
+   "code": "HM",
+   "branch": "Navy",
+   "title": "Hospital Corpsman",
+   "family": "medical",
+   "jobs": [
+    "Medical Assistant",
+    "EMT",
+    "Surgical Technologist",
+    "Healthcare Administrator"
+   ],
+   "skills": [
+    "Patient care",
+    "Clinical procedures",
+    "Medical records",
+    "Emergency care"
+   ],
+   "certs": [
+    "NREMT certification",
+    "Certified Medical Assistant (CMA)",
+    "Certified Surgical Technologist (CST)"
+   ]
+  },
+  {
+   "code": "IT",
+   "branch": "Navy",
+   "title": "Information Systems Technician",
+   "family": "comms",
+   "jobs": [
+    "Systems Administrator",
+    "Network Administrator",
+    "IT Support Specialist"
+   ],
+   "skills": [
+    "Network administration",
+    "Cybersecurity",
+    "Troubleshooting",
+    "System maintenance"
+   ],
+   "certs": [
+    "CompTIA Security+",
+    "CompTIA Network+",
+    "Cisco CCNA"
+   ]
+  },
+  {
+   "code": "LS",
+   "branch": "Navy",
+   "title": "Logistics Specialist",
+   "family": "logistics",
+   "jobs": [
+    "Logistics Coordinator",
+    "Inventory Manager",
+    "Purchasing Agent",
+    "Postal Clerk"
+   ],
+   "skills": [
+    "Inventory control",
+    "Procurement",
+    "Shipping and receiving",
+    "Financial records"
+   ],
+   "certs": [
+    "APICS CPIM",
+    "Certified Logistics Technician (CLT)"
+   ]
+  },
+  {
+   "code": "MA",
+   "branch": "Navy",
+   "title": "Master-at-Arms",
+   "family": "police",
+   "jobs": [
+    "Police Officer",
+    "Security Manager",
+    "Corrections Officer",
+    "Investigator"
+   ],
+   "skills": [
+    "Law enforcement",
+    "Force protection",
+    "Investigations",
+    "Access control"
+   ],
+   "certs": [
+    "State police officer certification (POST)",
+    "Certified Protection Professional (CPP)"
+   ]
+  },
+  {
+   "code": "ET",
+   "branch": "Navy",
+   "title": "Electronics Technician",
+   "family": "maint",
+   "jobs": [
+    "Electronics Technician",
+    "Field Service Engineer",
+    "Telecommunications Technician"
+   ],
+   "skills": [
+    "Electronics repair",
+    "Radar and communications systems",
+    "Troubleshooting",
+    "Schematics"
+   ],
+   "certs": [
+    "FCC General Radiotelephone Operator License",
+    "ETA Certified Electronics Technician"
+   ]
+  },
+  {
+   "code": "AD",
+   "branch": "Navy",
+   "title": "Aviation Machinist's Mate",
+   "family": "aviation",
+   "jobs": [
+    "Aircraft Mechanic",
+    "Powerplant Technician",
+    "Aviation Maintenance Inspector"
+   ],
+   "skills": [
+    "Jet engines",
+    "Aircraft maintenance",
+    "Inspection",
+    "Technical documentation"
+   ],
+   "certs": [
+    "FAA Airframe and Powerplant (A&P) certificate"
+   ]
+  },
+  {
+   "code": "YN",
+   "branch": "Navy",
+   "title": "Yeoman",
+   "family": "admin",
+   "jobs": [
+    "Administrative Officer",
+    "Executive Assistant",
+    "HR Assistant",
+    "Office Manager"
+   ],
+   "skills": [
+    "Administration",
+    "Correspondence",
+    "Records management",
+    "Scheduling"
+   ],
+   "certs": [
+    "Certified Administrative Professional (CAP)",
+    "SHRM-CP"
+   ]
+  },
+  {
+   "code": "CS",
+   "branch": "Navy",
+   "title": "Culinary Specialist",
+   "family": "logistics",
+   "jobs": [
+    "Chef",
+    "Food Service Manager",
+    "Catering Manager"
+   ],
+   "skills": [
+    "Food preparation",
+    "Menu planning",
+    "Inventory control",
+    "Food safety"
+   ],
+   "certs": [
+    "ServSafe Manager"
+   ]
+  },
+  {
+   "code": "1D7X1",
+   "branch": "Air Force",
+   "title": "Cyber Defense Operations",
+   "family": "comms",
+   "jobs": [
+    "Network Engineer",
+    "Cybersecurity Analyst",
+    "Systems Administrator"
+   ],
+   "skills": [
+    "Network defense",
+    "System administration",
+    "Incident response",
+    "Cloud"
+   ],
+   "certs": [
+    "CompTIA Security+",
+    "CISSP",
+    "Cisco CCNA"
+   ]
+  },
+  {
+   "code": "1N0X1",
+   "branch": "Air Force",
+   "title": "All Source Intelligence Analyst",
+   "family": "intel",
+   "jobs": [
+    "Intelligence Analyst",
+    "Business Intelligence Analyst",
+    "Risk Analyst"
+   ],
+   "skills": [
+    "Analysis",
+    "Briefing",
+    "Research",
+    "Data visualization"
+   ],
+   "certs": [
+    "CompTIA Security+"
+   ]
+  },
+  {
+   "code": "1C1X1",
+   "branch": "Air Force",
+   "title": "Air Traffic Control",
+   "family": "aviation",
+   "jobs": [
+    "Air Traffic Controller",
+    "Airport Operations Specialist",
+    "Flight Dispatcher"
+   ],
+   "skills": [
+    "Air traffic control",
+    "Communication under pressure",
+    "Situational awareness"
+   ],
+   "certs": [
+    "FAA Control Tower Operator certificate",
+    "FAA Aircraft Dispatcher certificate"
+   ]
+  },
+  {
+   "code": "2A3X3",
+   "branch": "Air Force",
+   "title": "Tactical Aircraft Maintenance",
+   "family": "aviation",
+   "jobs": [
+    "Aircraft Mechanic",
+    "Maintenance Supervisor",
+    "Quality Assurance Inspector"
+   ],
+   "skills": [
+    "Aircraft maintenance",
+    "Troubleshooting",
+    "Inspection",
+    "Team leadership"
+   ],
+   "certs": [
+    "FAA Airframe and Powerplant (A&P) certificate"
+   ]
+  },
+  {
+   "code": "2S0X1",
+   "branch": "Air Force",
+   "title": "Materiel Management",
+   "family": "logistics",
+   "jobs": [
+    "Supply Chain Analyst",
+    "Inventory Manager",
+    "Procurement Specialist"
+   ],
+   "skills": [
+    "Inventory control",
+    "Supply chain",
+    "ERP systems",
+    "Procurement"
+   ],
+   "certs": [
+    "APICS CPIM or CSCP"
+   ]
+  },
+  {
+   "code": "2T2X1",
+   "branch": "Air Force",
+   "title": "Air Transportation",
+   "family": "logistics",
+   "jobs": [
+    "Logistics Coordinator",
+    "Freight Agent",
+    "Cargo Supervisor"
+   ],
+   "skills": [
+    "Cargo handling",
+    "Load planning",
+    "Shipping",
+    "Hazardous materials"
+   ],
+   "certs": [
+    "IATA Dangerous Goods certification",
+    "Certified Logistics Technician (CLT)"
+   ]
+  },
+  {
+   "code": "3F0X1",
+   "branch": "Air Force",
+   "title": "Personnel",
+   "family": "admin",
+   "jobs": [
+    "HR Generalist",
+    "HR Specialist",
+    "Payroll Specialist"
+   ],
+   "skills": [
+    "Personnel records",
+    "Customer service",
+    "Benefits",
+    "Onboarding"
+   ],
+   "certs": [
+    "SHRM-CP",
+    "PHR (HR Certification Institute)"
+   ]
+  },
+  {
+   "code": "3P0X1",
+   "branch": "Air Force",
+   "title": "Security Forces",
+   "family": "police",
+   "jobs": [
+    "Police Officer",
+    "Security Manager",
+    "Corrections Officer"
+   ],
+   "skills": [
+    "Law enforcement",
+    "Security operations",
+    "Emergency response",
+    "Training"
+   ],
+   "certs": [
+    "State police officer certification (POST)",
+    "Certified Protection Professional (CPP)"
+   ]
+  },
+  {
+   "code": "4N0X1",
+   "branch": "Air Force",
+   "title": "Aerospace Medical Service",
+   "family": "medical",
+   "jobs": [
+    "EMT",
+    "Licensed Practical Nurse",
+    "Medical Assistant",
+    "Clinical Technician"
+   ],
+   "skills": [
+    "Patient care",
+    "Clinical procedures",
+    "Medical records"
+   ],
+   "certs": [
+    "NREMT certification",
+    "Licensed Practical Nurse (LPN) license"
+   ]
+  },
+  {
+   "code": "0311",
+   "branch": "Marine Corps",
+   "title": "Rifleman",
+   "family": "combat",
+   "jobs": [
+    "Security Supervisor",
+    "Operations Coordinator",
+    "Law Enforcement Officer"
+   ],
+   "skills": [
+    "Team leadership",
+    "Risk assessment",
+    "Training",
+    "Discipline under pressure"
+   ],
+   "certs": [
+    "OSHA 30",
+    "Certified Protection Professional (CPP)"
+   ]
+  },
+  {
+   "code": "0111",
+   "branch": "Marine Corps",
+   "title": "Administrative Specialist",
+   "family": "admin",
+   "jobs": [
+    "Administrative Assistant",
+    "HR Assistant",
+    "Office Manager"
+   ],
+   "skills": [
+    "Administration",
+    "Records management",
+    "Correspondence",
+    "Customer service"
+   ],
+   "certs": [
+    "Certified Administrative Professional (CAP)"
+   ]
+  },
+  {
+   "code": "0231",
+   "branch": "Marine Corps",
+   "title": "Intelligence Specialist",
+   "family": "intel",
+   "jobs": [
+    "Intelligence Analyst",
+    "Research Analyst",
+    "Risk Analyst"
+   ],
+   "skills": [
+    "Analysis",
+    "Briefing",
+    "Research",
+    "Report writing"
+   ],
+   "certs": [
+    "CompTIA Security+"
+   ]
+  },
+  {
+   "code": "3043",
+   "branch": "Marine Corps",
+   "title": "Supply Chain and Materiel Management Specialist",
+   "family": "logistics",
+   "jobs": [
+    "Supply Chain Coordinator",
+    "Inventory Manager",
+    "Purchasing Agent"
+   ],
+   "skills": [
+    "Inventory control",
+    "Procurement",
+    "Asset accountability",
+    "ERP systems"
+   ],
+   "certs": [
+    "APICS CPIM or CSCP"
+   ]
+  },
+  {
+   "code": "3531",
+   "branch": "Marine Corps",
+   "title": "Motor Vehicle Operator",
+   "family": "logistics",
+   "jobs": [
+    "Truck Driver",
+    "Dispatcher",
+    "Fleet Coordinator"
+   ],
+   "skills": [
+    "Vehicle operation",
+    "Route planning",
+    "Cargo handling",
+    "Safety"
+   ],
+   "certs": [
+    "Commercial Driver's License (CDL Class A)"
+   ]
+  },
+  {
+   "code": "5811",
+   "branch": "Marine Corps",
+   "title": "Military Police",
+   "family": "police",
+   "jobs": [
+    "Police Officer",
+    "Security Manager",
+    "Investigator"
+   ],
+   "skills": [
+    "Law enforcement",
+    "Investigations",
+    "Access control",
+    "Report writing"
+   ],
+   "certs": [
+    "State police officer certification (POST)"
+   ]
+  },
+  {
+   "code": "BM",
+   "branch": "Coast Guard",
+   "title": "Boatswain's Mate",
+   "family": "maint",
+   "jobs": [
+    "Marine Operations Supervisor",
+    "Vessel Operator",
+    "Port Operations Manager"
+   ],
+   "skills": [
+    "Seamanship",
+    "Navigation",
+    "Crew supervision",
+    "Safety"
+   ],
+   "certs": [
+    "USCG Merchant Mariner Credential",
+    "USCG Captain's license (OUPV)"
+   ]
+  },
+  {
+   "code": "ME",
+   "branch": "Coast Guard",
+   "title": "Maritime Enforcement Specialist",
+   "family": "police",
+   "jobs": [
+    "Police Officer",
+    "Port Security Officer",
+    "Federal Law Enforcement"
+   ],
+   "skills": [
+    "Law enforcement",
+    "Boarding operations",
+    "Investigations"
+   ],
+   "certs": [
+    "State police officer certification (POST)"
+   ]
+  },
+  {
+   "code": "HS",
+   "branch": "Coast Guard",
+   "title": "Health Services Technician",
+   "family": "medical",
+   "jobs": [
+    "Medical Assistant",
+    "EMT",
+    "Pharmacy Technician"
+   ],
+   "skills": [
+    "Patient care",
+    "Medical records",
+    "Emergency care"
+   ],
+   "certs": [
+    "NREMT certification",
+    "Pharmacy Technician Certification (CPhT)"
+   ]
+  },
+  {
+   "code": "EM",
+   "branch": "Navy",
+   "title": "Electrician's Mate",
+   "family": "maint",
+   "jobs": [
+    "Industrial Electrician",
+    "Electrical Maintenance Technician",
+    "Power Plant Operator",
+    "Facilities Electrician"
+   ],
+   "skills": [
+    "Electrical troubleshooting",
+    "Power distribution",
+    "Preventive maintenance",
+    "Safety compliance"
+   ],
+   "certs": [
+    "Journeyman Electrician license (state)",
+    "OSHA 10 or 30"
+   ]
+  },
+  {
+   "code": "MM",
+   "branch": "Navy",
+   "title": "Machinist's Mate",
+   "family": "maint",
+   "jobs": [
+    "HVAC Technician",
+    "Mechanical Maintenance Technician",
+    "Stationary Engineer",
+    "Plant Operator"
+   ],
+   "skills": [
+    "Mechanical systems",
+    "Refrigeration and air conditioning",
+    "Pumps and compressors",
+    "Equipment repair"
+   ],
+   "certs": [
+    "EPA Section 608",
+    "Stationary Engineer license (state)"
+   ]
+  },
+  {
+   "code": "OS",
+   "branch": "Navy",
+   "title": "Operations Specialist",
+   "family": "intel",
+   "jobs": [
+    "Dispatcher",
+    "Air Traffic Control Assistant",
+    "Logistics Analyst",
+    "Emergency Operations Coordinator"
+   ],
+   "skills": [
+    "Radar and tracking",
+    "Situational awareness",
+    "Communications",
+    "Data analysis"
+   ],
+   "certs": [
+    "Emergency Number Professional (ENP)",
+    "FEMA Professional Development Series"
+   ]
+  },
+  {
+   "code": "BM",
+   "branch": "Navy",
+   "title": "Boatswain's Mate",
+   "family": "combat",
+   "jobs": [
+    "Port Operations Supervisor",
+    "Marine Deckhand or Mate",
+    "Rigging Supervisor",
+    "Crane Operator"
+   ],
+   "skills": [
+    "Crew supervision",
+    "Rigging and cargo handling",
+    "Small boat operations",
+    "Safety training"
+   ],
+   "certs": [
+    "USCG Merchant Mariner Credential",
+    "NCCCO Rigger"
+   ]
+  },
+  {
+   "code": "AM",
+   "branch": "Navy",
+   "title": "Aviation Structural Mechanic",
+   "family": "aviation",
+   "jobs": [
+    "Aircraft Structures Technician",
+    "Airframe Mechanic",
+    "Hydraulics Technician",
+    "Quality Inspector"
+   ],
+   "skills": [
+    "Airframe repair",
+    "Hydraulic systems",
+    "Corrosion control",
+    "Technical manuals"
+   ],
+   "certs": [
+    "FAA Airframe and Powerplant (A&P)",
+    "NDT Level II"
+   ]
+  },
+  {
+   "code": "PS",
+   "branch": "Navy",
+   "title": "Personnel Specialist",
+   "family": "admin",
+   "jobs": [
+    "Human Resources Specialist",
+    "Payroll Specialist",
+    "Benefits Coordinator",
+    "Records Manager"
+   ],
+   "skills": [
+    "Personnel records",
+    "Payroll and travel claims",
+    "Customer service",
+    "Policy interpretation"
+   ],
+   "certs": [
+    "SHRM-CP",
+    "Certified Payroll Professional (CPP)"
+   ]
+  },
+  {
+   "code": "CTN",
+   "branch": "Navy",
+   "title": "Cryptologic Technician (Networks)",
+   "family": "comms",
+   "jobs": [
+    "Cyber Security Analyst",
+    "Network Defense Analyst",
+    "Penetration Tester",
+    "SOC Analyst"
+   ],
+   "skills": [
+    "Network analysis",
+    "Cyber defense",
+    "Threat hunting",
+    "Incident response"
+   ],
+   "certs": [
+    "CompTIA Security+",
+    "CEH",
+    "GIAC GCIH"
+   ]
+  },
+  {
+   "code": "MC",
+   "branch": "Navy",
+   "title": "Mass Communication Specialist",
+   "family": "admin",
+   "jobs": [
+    "Public Relations Specialist",
+    "Photographer or Videographer",
+    "Communications Coordinator",
+    "Social Media Manager"
+   ],
+   "skills": [
+    "Writing and editing",
+    "Photo and video production",
+    "Media relations",
+    "Graphic design"
+   ],
+   "certs": [
+    "Adobe Certified Professional",
+    "PRSA Accreditation (APR)"
+   ]
+  },
+  {
+   "code": "1B4X1",
+   "branch": "Air Force",
+   "title": "Cyber Warfare Operations",
+   "family": "comms",
+   "jobs": [
+    "Cyber Operations Specialist",
+    "Security Engineer",
+    "Threat Analyst",
+    "Red Team Operator"
+   ],
+   "skills": [
+    "Offensive and defensive cyber",
+    "Network exploitation analysis",
+    "Mission planning",
+    "Risk assessment"
+   ],
+   "certs": [
+    "CompTIA Security+",
+    "OSCP",
+    "CISSP later in career"
+   ]
+  },
+  {
+   "code": "3D1X2",
+   "branch": "Air Force",
+   "title": "Cyber Transport Systems",
+   "family": "comms",
+   "jobs": [
+    "Network Engineer",
+    "Network Administrator",
+    "Telecommunications Technician",
+    "Systems Integrator"
+   ],
+   "skills": [
+    "Routing and switching",
+    "Fiber and copper networks",
+    "Network troubleshooting",
+    "Encryption devices"
+   ],
+   "certs": [
+    "Cisco CCNA",
+    "CompTIA Network+"
+   ]
+  },
+  {
+   "code": "3E7X1",
+   "branch": "Air Force",
+   "title": "Fire Protection",
+   "family": "police",
+   "jobs": [
+    "Firefighter",
+    "Fire Inspector",
+    "Emergency Medical Technician",
+    "Safety Officer"
+   ],
+   "skills": [
+    "Firefighting",
+    "Emergency response",
+    "Hazardous materials",
+    "Fire prevention inspection"
+   ],
+   "certs": [
+    "Firefighter I and II (IFSAC or Pro Board)",
+    "NREMT EMT",
+    "Hazmat Technician"
+   ]
+  },
+  {
+   "code": "4A0X1",
+   "branch": "Air Force",
+   "title": "Health Services Management",
+   "family": "medical",
+   "jobs": [
+    "Medical Office Manager",
+    "Patient Access Specialist",
+    "Medical Records Specialist",
+    "Healthcare Administrator"
+   ],
+   "skills": [
+    "Patient administration",
+    "Medical records",
+    "Scheduling and billing",
+    "HIPAA compliance"
+   ],
+   "certs": [
+    "Certified Medical Manager (CMM)",
+    "Registered Health Information Technician (RHIT)"
+   ]
+  },
+  {
+   "code": "6C0X1",
+   "branch": "Air Force",
+   "title": "Contracting",
+   "family": "logistics",
+   "jobs": [
+    "Contract Specialist",
+    "Procurement Analyst",
+    "Purchasing Agent",
+    "Contracts Administrator"
+   ],
+   "skills": [
+    "Federal acquisition rules",
+    "Negotiation",
+    "Contract administration",
+    "Cost analysis"
+   ],
+   "certs": [
+    "NCMA Certified Federal Contracts Manager (CFCM)",
+    "CPSM"
+   ]
+  },
+  {
+   "code": "2F0X1",
+   "branch": "Air Force",
+   "title": "Fuels",
+   "family": "logistics",
+   "jobs": [
+    "Fuel Systems Technician",
+    "Petroleum Inspector",
+    "Terminal Operator",
+    "Quality Control Technician"
+   ],
+   "skills": [
+    "Fuel quality control",
+    "Hazardous material handling",
+    "Inventory accountability",
+    "Equipment operation"
+   ],
+   "certs": [
+    "API certifications",
+    "HAZWOPER 40-hour"
+   ]
+  },
+  {
+   "code": "0411",
+   "branch": "Marine Corps",
+   "title": "Maintenance Management Specialist",
+   "family": "maint",
+   "jobs": [
+    "Maintenance Planner",
+    "Fleet Coordinator",
+    "Reliability Analyst",
+    "Operations Analyst"
+   ],
+   "skills": [
+    "Maintenance scheduling",
+    "Readiness reporting",
+    "Records and databases",
+    "Process improvement"
+   ],
+   "certs": [
+    "Certified Maintenance and Reliability Professional (CMRP)",
+    "Lean Six Sigma Green Belt"
+   ]
+  },
+  {
+   "code": "0431",
+   "branch": "Marine Corps",
+   "title": "Logistics/Embarkation Specialist",
+   "family": "logistics",
+   "jobs": [
+    "Logistics Coordinator",
+    "Freight Forwarder",
+    "Shipping Supervisor",
+    "Transportation Planner"
+   ],
+   "skills": [
+    "Load planning",
+    "Movement control",
+    "Hazmat shipping",
+    "Inventory accountability"
+   ],
+   "certs": [
+    "Certified Logistics Technician (CLT)",
+    "DOT Hazmat"
+   ]
+  },
+  {
+   "code": "1371",
+   "branch": "Marine Corps",
+   "title": "Combat Engineer",
+   "family": "maint",
+   "jobs": [
+    "Construction Supervisor",
+    "Heavy Equipment Operator",
+    "Carpenter",
+    "Demolition Technician"
+   ],
+   "skills": [
+    "Construction",
+    "Demolition",
+    "Site preparation",
+    "Team leadership"
+   ],
+   "certs": [
+    "OSHA 30",
+    "NCCER Construction credentials"
+   ]
+  },
+  {
+   "code": "3051",
+   "branch": "Marine Corps",
+   "title": "Warehouse Clerk",
+   "family": "logistics",
+   "jobs": [
+    "Warehouse Supervisor",
+    "Inventory Specialist",
+    "Materials Handler",
+    "Distribution Center Lead"
+   ],
+   "skills": [
+    "Receiving and storage",
+    "Inventory control",
+    "Forklift operation",
+    "Supply systems"
+   ],
+   "certs": [
+    "Certified Logistics Associate (CLA)",
+    "OSHA forklift operator"
+   ]
+  },
+  {
+   "code": "6531",
+   "branch": "Marine Corps",
+   "title": "Aircraft Ordnance Technician",
+   "family": "aviation",
+   "jobs": [
+    "Munitions Technician",
+    "Explosives Handler",
+    "Aerospace Assembler",
+    "Quality Inspector"
+   ],
+   "skills": [
+    "Explosives safety",
+    "Weapons loading",
+    "Inspection",
+    "Technical publications"
+   ],
+   "certs": [
+    "ATF and OSHA explosives safety training",
+    "NDT Level I"
+   ]
+  },
+  {
+   "code": "MK",
+   "branch": "Coast Guard",
+   "title": "Machinery Technician",
+   "family": "maint",
+   "jobs": [
+    "Marine Engineer",
+    "Diesel Mechanic",
+    "HVAC Technician",
+    "Facilities Maintenance Technician"
+   ],
+   "skills": [
+    "Diesel engines",
+    "Refrigeration",
+    "Hydraulics",
+    "Preventive maintenance"
+   ],
+   "certs": [
+    "USCG Merchant Mariner Credential (engineering)",
+    "ASE Diesel",
+    "EPA Section 608"
+   ]
+  },
+  {
+   "code": "MST",
+   "branch": "Coast Guard",
+   "title": "Marine Science Technician",
+   "family": "police",
+   "jobs": [
+    "Environmental Compliance Specialist",
+    "Marine Safety Inspector",
+    "Emergency Response Coordinator",
+    "Hazmat Specialist"
+   ],
+   "skills": [
+    "Pollution response",
+    "Port facility inspections",
+    "Environmental regulations",
+    "Incident command"
+   ],
+   "certs": [
+    "HAZWOPER 40-hour",
+    "Certified Hazardous Materials Manager (CHMM)"
+   ]
+  },
+  {
+   "code": "ET",
+   "branch": "Coast Guard",
+   "title": "Electronics Technician",
+   "family": "comms",
+   "jobs": [
+    "Electronics Technician",
+    "Field Service Engineer",
+    "Radar Technician",
+    "Communications Technician"
+   ],
+   "skills": [
+    "Electronics repair",
+    "Radar and radio systems",
+    "Troubleshooting",
+    "Calibration"
+   ],
+   "certs": [
+    "ETA Certified Electronics Technician",
+    "FCC General Radiotelephone Operator License"
+   ]
+  }
+ ]
+}

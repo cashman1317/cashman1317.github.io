@@ -1,5 +1,5 @@
 {
-  "_readme": "Curated details for the Projects page. Public repos on github.com/cashman1317 show up automatically; use this file to add a nicer title, summary, tags, a live link, to feature a repo, or to hide one. Private repos only appear if listed here with \"show\": true (their code link is not shown).",
+  "_readme": "Curated details for the Projects page. Public repos on github.com/cashman1317 show up automatically; use this file to add a nicer title, summary, tags, a live link, to feature a repo, or to hide one. Private repos only appear if listed here with \"show\": true (their code link is not shown). Optional \"liveLabel\" changes the text of the live-link button.",
   "user": "cashman1317",
   "projects": {
     "cashman1317.github.io": {
@@ -21,7 +21,10 @@
       "tags": [
         "HTML",
         "Prototype"
-      ]
+      ],
+      "live": "/mentors/",
+      "liveLabel": "Master page",
+      "featured": true
     },
     "job-search-tools": {
       "title": "Job Search Tools",

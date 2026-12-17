@@ -101,7 +101,7 @@
 (async function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+  const safeUrl = u => /^(https?:\/\/|\/(?!\/))/i.test(u || "") ? u : "";
   const ago = d => {
     const s = (Date.now() - new Date(d)) / 1000;
     for (const [n, u] of [[31536000,"year"],[2592000,"month"],[86400,"day"],[3600,"hour"],[60,"minute"]])
@@ -170,7 +170,7 @@
         <p>${esc(p.summary) || "<em>No description yet.</em>"}</p>
         ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
         <div class="meta">${p.updated ? `<span>Updated ${ago(p.updated)}</span>` : ""}${p.stars ? `<span>★ ${p.stars}</span>` : ""}</div>
-        <div class="links">${live ? `<a class="btn primary" href="${esc(live)}" target="_blank" rel="noopener">Live site ↗</a>` : ""}
+        <div class="links">${live ? `<a class="btn primary" href="${esc(live)}" target="_blank" rel="noopener">${esc(p.liveLabel || "Live site")} ↗</a>` : ""}
           ${repo ? `<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">Code</a>` : ""}</div>
       </article>`;
     }).join("") : `<div class="empty">No projects match that search.</div>`;

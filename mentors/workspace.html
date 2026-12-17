@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mentor workspace</title>
+<meta name="claude:search" content="A shared workspace for a matched mentor and mentee in a veteran mentoring program. It has a private chat and the mentee resume, where the mentor selects text and suggests edits that the mentee accepts or rejects, like tracked changes. Admins can see and hide messages.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html" aria-current="page">Workspace</a></nav>
+<style>
+#rv{white-space:pre-wrap;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--card);max-height:460px;overflow:auto}
+#rv mark{background:light-dark(#fff0b8,#4a3f10);color:inherit;border-bottom:2px solid var(--red)}
+.msg{max-width:85%;padding:8px 12px;border-radius:10px;background:var(--sand2);border:1px solid var(--line);font-size:15px}
+.msg.me{margin-left:auto;background:var(--bb);color:var(--bf);border-color:var(--bb)}
+.msg.staff{background:transparent;border-style:dashed}
+.msg .meta{font-size:13px}
+.msg.me .meta{color:inherit;opacity:.8}
+.vac{margin-top:14px;padding:12px}.vac summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}.vac label.chk{display:flex;align-items:center;gap:8px;font-weight:400;margin:8px 0}.vac label.chk input{width:auto;min-height:0;margin:0}.vacmode{border:1px solid var(--line);border-radius:8px;margin:12px 0 0;padding:4px 12px}.vacban{border-left:4px solid var(--olive2);background:var(--sand2);padding:8px 12px;border-radius:6px;margin:0 0 8px}.vmail{border:1px dashed var(--line);border-radius:8px;padding:10px;margin-top:10px}
+#chat{display:flex;flex-direction:column;gap:8px;height:420px;overflow:auto;padding:4px}
+</style>
+<header class="hero band"><div class="wrap"><h1>Mentor and mentee workspace</h1><p>Once a match is made, the mentee and mentor share one space: a private chat, and the mentee's resume, where the mentor can suggest changes that the mentee accepts or rejects.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this demo</span>
+<h2 id="how">Sam R. (mentee) and Dana Whitfield (mentor) were just matched</h2>
+<ol>
+<li>Use <b>Viewing as</b> at the top to pick a side. As a <b>Mentee</b> you write as Sam. As a <b>Mentor</b> you write as Dana. As an <b>Admin</b> you see everything and can hide a message that breaks the rules.</li>
+<li>Type in the chat box and press <b>Send</b>. In this demo the other side answers with a sample reply a moment later.</li>
+<li>In <b>Mentor</b> view, select some words in the resume, or type them, then write your suggested wording and a short reason and press <b>Suggest this change</b>.</li>
+<li>Switch to <b>Mentee</b> view to <b>Accept</b> or <b>Reject</b> each suggestion. Accepting changes the resume. Mentees can bring in their own resume from the <a href="resume.html">resume check</a> with <b>Share with my mentor</b>.</li>
+<li>Under <b>Sam's profile</b>, as a Mentor, suggest keywords or a target job. As the Mentee, add them to the profile or dismiss them. Added keywords count in the resume check.</li>
+<li>Going away? As the <b>Mentee</b>, open <b>Vacation mode</b> under the chat. Write an auto reply, pick your dates, and choose to get every message by email when you're back, or keep getting notified with a vacation status. Then switch to <b>Mentor</b> and send Sam a message to see it work.</li>
+<li>Press <b>Start over</b> to reset the chat, the resume and vacation mode.</li>
+</ol>
+<p class="sample" style="margin-top:10px">Sam and Dana are fictional. In this prototype, messages stay in your browser. A live site would send them between real accounts.</p>
+</div></section>
+<main class="band"><div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start;gap:24px">
+<section class="card" aria-labelledby="ch"><div class="row" style="justify-content:space-between"><h2 id="ch" style="font-size:26px;margin:0">Chat</h2><button id="reset" class="ghost">Start over</button></div>
+<p id="who" class="meta"></p>
+<div id="vacBanner" role="status"></div>
+<div id="chat" aria-live="polite"></div>
+<div id="crisis"></div>
+<label for="msg">Message</label><div class="row"><textarea id="msg" style="flex:1 1 240px;min-height:60px" placeholder="Write a message"></textarea><button id="send">Send</button></div>
+<p class="meta">Keep contact details in the chat until you both feel ready. Staff can see flagged messages, never ordinary ones.</p>
+<!-- Mentee vacation mode (change log C50). Stored under 'mm-vac'. -->
+<details id="vacBox" class="card vac" data-v="mentee"><summary><b>Vacation mode</b> <span id="vacState" class="chip"></span></summary>
+<p class="meta" style="margin-top:8px">Going away? Everyone who messages you gets your auto reply while you're gone.</p>
+<label class="chk"><input type="checkbox" id="vacOn"> Turn on vacation mode</label>
+<div class="row" style="gap:12px"><div style="flex:1 1 150px"><label for="vacFrom">First day away</label><input type="date" id="vacFrom"></div><div style="flex:1 1 150px"><label for="vacTo">Last day away</label><input type="date" id="vacTo"></div></div>
+<label for="vacMsg">Auto reply <small>(sent to anyone who messages you. {back} becomes the day you're back)</small></label><textarea id="vacMsg" rows="3"></textarea>
+<fieldset class="vacmode"><legend>While I'm away</legend>
+<label class="chk"><input type="radio" name="vacMode" value="forward"> Pause notifications. Email me every message when my vacation ends.</label>
+<label class="chk"><input type="radio" name="vacMode" value="notify"> Keep notifying me as usual, and show that I'm on vacation.</label></fieldset>
+<div id="vacEmailRow"><label for="vacEmail">Email to send my messages to</label><input type="email" id="vacEmail" autocomplete="email"></div>
+<div class="row" style="margin-top:10px"><button type="button" id="vacSave">Save</button><button type="button" id="vacEnd" class="ghost">End vacation now</button></div>
+<p id="vacOut" class="meta" aria-live="polite"></p>
+<div id="vacQueue"></div>
+</details>
+</section>
+<section class="card" aria-labelledby="rh"><h2 id="rh" style="font-size:26px">Sam's resume</h2>
+<p class="meta"><span data-v="mentor staff">Select text below to suggest a change. </span>Yellow marks text with a suggestion waiting.</p>
+<div id="rv" tabindex="0"></div>
+<div data-v="mentor" style="margin-top:12px"><span class="vtag">Mentor</span>
+<label for="sOld">Text to change</label><input id="sOld" placeholder="Select it in the resume above, or type it">
+<label for="sNew">Suggested wording</label><input id="sNew">
+<label for="sWhy">Why <small>(the mentee sees this)</small></label><input id="sWhy" placeholder="For example: civilians won't know this term">
+<div class="row" style="margin-top:10px"><button id="sAdd">Suggest this change</button></div><p id="sMsg" class="meta" aria-live="polite"></p></div>
+<h3 style="margin-top:20px">Suggestions</h3><div id="sugs" class="inbox"></div>
+<p style="margin-top:12px"><a href="resume.html">Run the resume check on this resume</a></p>
+</section>
+</div>
+<div class="wrap"><section class="card" style="margin-top:24px" aria-labelledby="ph"><h2 id="ph" style="font-size:26px">Sam's profile: target jobs and keywords</h2>
+<p class="meta">Mentors suggest keywords and target jobs for the mentee's profile. The mentee accepts or dismisses each one. Accepted keywords are added to the keywords the <a href="resume.html">resume check</a> looks for.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;align-items:start;margin-top:12px">
+<div><h3>On Sam's profile now</h3><p class="meta" style="margin:4px 0">Keywords</p><div id="pkw" class="chips"></div><p class="meta" style="margin:12px 0 4px">Target jobs</p><div id="pjobs"></div></div>
+<div data-v="mentor"><span class="vtag">Mentor</span><h3 style="margin-top:6px">Suggest something</h3>
+<div class="row" role="group" aria-label="What to suggest" style="gap:6px"><button type="button" class="ghost sm" id="tkw" aria-pressed="true">Keywords</button><button type="button" class="ghost sm" id="tjob" aria-pressed="false">Target job</button></div>
+<div id="fkw"><label for="kwIn">Keywords, separated by commas</label><input id="kwIn" placeholder="For example: inventory control, vendor management">
+<p class="meta" style="margin:6px 0 0">Ideas from Sam's job code (92Y). Tap to add:</p><div id="kwIdeas" class="chips" style="margin-top:4px"></div></div>
+<div id="fjob" hidden><label for="jT">Job title</label><input id="jT" placeholder="For example: Distribution Center Operations Supervisor"><label for="jD">Short job description</label><textarea id="jD" rows="3" placeholder="What the job does and why it fits Sam"></textarea></div>
+<label for="pWhy">Why <small>(the mentee sees this)</small></label><input id="pWhy" placeholder="For example: these show up in most San Antonio postings">
+<div class="row" style="margin-top:10px"><button type="button" id="pAdd">Send suggestion</button></div><p id="pMsg" class="meta" aria-live="polite"></p></div>
+</div>
+<h3 style="margin-top:20px">Profile suggestions</h3><div id="psugs" class="inbox"></div>
+</section></div>
+</main>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = MM.esc;
+const BASE = `SAM RIVERA
+San Antonio, TX · (210) 555-0147 · sam.rivera@example.com
+
+EXPERIENCE
+Platoon Sergeant, 3rd Battalion, U.S. Army        2019 – 2025
+- Responsible for 38 Soldiers and $12M in equipment on the Property Book
+- NCOIC of the S4 shop during a 9-month Deployment
+- Reduced lost equipment by 30% in one year by rebuilding the inventory process
+
+EDUCATION
+Associate of Applied Science, Logistics Management
+
+SKILLS
+Inventory control, Microsoft Excel, team leadership, CDL Class A`;
+const fresh = () => {
+  const shared = MM.load('shared-resume');
+  return { resume: shared || BASE, sugs: shared ? [] : [
+    { id: 1, old: 'Responsible for 38 Soldiers', neu: 'Supervised 38 employees', why: 'Start with an action verb, and civilians say employees.', st: 'open' },
+    { id: 2, old: 'Property Book', neu: 'asset inventory', why: 'Property Book is an Army term. Asset inventory is what a hiring manager would search for.', st: 'open' }],
+    chat: [{ f: 'mentor', t: 'Hi Sam, I\'m Dana. Congratulations on retiring! I looked at your resume and left two suggestions. Want to talk Thursday evening?', at: Date.now() - 86400000 }, { f: 'mentee', t: 'Thanks Dana! Thursday works. I\'m aiming for supply chain jobs around San Antonio.', at: Date.now() - 80000000 }], n: 3 };
+};
+let S = MM.load('ws') || fresh();
+/* Mentee vacation mode (change log C50). Auto reply to every message; either hold messages and email them at the end, or keep notifying with a vacation status. */
+const today = () => MM.ymd(new Date()), plus = n => MM.ymd(new Date(Date.now() + n * 864e5));
+const nice = d => new Date(d + 'T12:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+const vfresh = () => ({ on: false, from: today(), to: plus(7), msg: "Hi, thanks for your message. I'm on vacation and back on {back}. I'll answer you then.", mode: 'forward', email: 'sam.rivera@example.com', queue: [], mail: null });
+let V = MM.load('vac') || vfresh();
+const backDay = () => nice(MM.ymd(new Date(new Date(V.to + 'T12:00').getTime() + 864e5)));
+const vacActive = () => V.on && today() >= V.from && today() <= V.to;
+function vacFinish(why) {
+  if (V.mode === 'forward' && V.queue.length) {
+    V.mail = { to: V.email, at: Date.now(), why, items: V.queue.slice() };
+    for (const m of S.chat) if (m.vac === 'held') m.vac = 'emailed';
+  }
+  V.queue = []; V.on = false; MM.save('vac', V);
+}
+function vacAuto(m) {
+  m.vac = V.mode === 'forward' ? 'held' : 'notified';
+  if (V.mode === 'forward') V.queue.push({ f: m.f, t: m.t, at: m.at });
+  MM.save('vac', V); draw();
+  setTimeout(() => { S.chat.push({ f: 'mentee', t: V.msg.replaceAll('{back}', backDay()), at: Date.now(), auto: true }); draw(); }, 800);
+}
+function drawVac() {
+  const r = me(), act = vacActive(), soon = V.on && today() < V.from;
+  $('vacState').textContent = act ? 'On' : soon ? 'Starts ' + nice(V.from) : 'Off';
+  const how = V.mode === 'forward' ? `Messages are held and emailed to Sam on ${backDay()}.` : 'Sam still gets notified.';
+  $('vacBanner').innerHTML = act ? `<p class="vacban">${r === 'mentee' ? `<b>You're on vacation</b> until ${esc(nice(V.to))}. Everyone who messages you gets your auto reply. ${V.mode === 'forward' ? `Notifications are paused, and ${V.queue.length} message${V.queue.length === 1 ? '' : 's'} will be emailed to ${esc(V.email)} when it ends.` : 'You still get notified.'}` : `<b>Sam is on vacation</b> until ${esc(nice(V.to))}. ${how}`}</p>` : '';
+  if (document.activeElement?.closest?.('#vacBox') == null) {
+    $('vacOn').checked = V.on; $('vacFrom').value = V.from; $('vacTo').value = V.to; $('vacMsg').value = V.msg; $('vacEmail').value = V.email;
+    for (const x of document.querySelectorAll('[name=vacMode]')) x.checked = x.value === V.mode;
+  }
+  $('vacEmailRow').hidden = V.mode !== 'forward';
+  $('vacEnd').hidden = !V.on;
+  const q = V.queue.length ? `<p class="meta">Waiting to be emailed: ${V.queue.length} message${V.queue.length === 1 ? '' : 's'}.</p>` : '';
+  const mail = V.mail ? `<div class="vmail"><div class="meta">Email sent ${esc(fmt(V.mail.at))} to ${esc(V.mail.to)} (sample, nothing really sent)</div><p style="margin:6px 0"><b>Subject: ${V.mail.items.length} message${V.mail.items.length === 1 ? '' : 's'} while you were away</b></p>${V.mail.items.map(i => `<p style="margin:4px 0"><span class="meta">${esc(names[i.f])} · ${esc(fmt(i.at))}</span><br>${esc(i.t)}</p>`).join('')}</div>` : '';
+  $('vacQueue').innerHTML = q + mail;
+}
+document.addEventListener('change', e => { if (e.target.name === 'vacMode') $('vacEmailRow').hidden = e.target.value !== 'forward'; });
+$('vacSave').onclick = () => {
+  const from = $('vacFrom').value, to = $('vacTo').value, email = $('vacEmail').value.trim(), msg = $('vacMsg').value.trim();
+  const mode = document.querySelector('[name=vacMode]:checked')?.value || 'forward', on = $('vacOn').checked;
+  if (!from || !to || to < from) { $('vacOut').textContent = 'Pick a first and last day, with the last day on or after the first.'; return; }
+  if (on && to < today()) { $('vacOut').textContent = 'The last day is already past. Pick a later date.'; return; }
+  if (!msg) { $('vacOut').textContent = 'Write an auto reply.'; return; }
+  if (mode === 'forward' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('vacOut').textContent = 'Type the email address to send your messages to.'; return; }
+  if (V.on && !on) { document.activeElement.blur(); vacFinish('ended early'); $('vacOut').textContent = 'Vacation mode is off.'; draw(); return; }
+  Object.assign(V, { on, from, to, msg, mode, email }); MM.save('vac', V); document.activeElement.blur();
+  $('vacOut').textContent = on ? (vacActive() ? 'Saved. Vacation mode is on. Switch to Mentor and send Sam a message to try it.' : `Saved. Vacation mode starts ${nice(from)}.`) : 'Saved. Vacation mode is off.';
+  draw();
+};
+$('vacEnd').onclick = () => { document.activeElement.blur(); vacFinish('ended early'); $('vacOut').textContent = V.mail && Date.now() - V.mail.at < 2000 ? 'Vacation over. Your held messages were emailed (see below).' : 'Vacation over.'; draw(); };
+if (V.on && today() > V.to) vacFinish('vacation ended');
+
+const names = { mentee: 'Sam R.', mentor: 'Dana Whitfield', staff: 'Staff' };
+const replies = { mentee: ['Thanks, that helps a lot.', 'Good idea. I\'ll update it tonight.', 'Could we go over interview questions next time?', 'I applied to two of the jobs you sent.'], mentor: ['Great question. In my first year I learned to lead with results, not titles.', 'Send me the job posting and I\'ll show you which keywords to mirror.', 'Nice work. Let\'s practice a mock interview on our next call.', 'I left another note on your resume.'] };
+const me = () => MM.role() === 'admin' ? 'staff' : MM.role();
+const fmt = t => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+function draw() {
+  const r = me();
+  $('who').textContent = r === 'staff' ? 'You are viewing as Admin. You see every message and can hide one that breaks the rules.' : `You are writing as ${names[r]}.`;
+  $('chat').innerHTML = S.chat.map((m, i) => m.hid && r !== 'staff' ? `<div class="msg staff"><span class="meta">A message was hidden by staff.</span></div>` : `<div class="msg ${m.f === r ? 'me' : ''} ${m.f === 'staff' ? 'staff' : ''}"><div class="meta">${esc(names[m.f])} · ${fmt(m.at)}${m.auto ? ' · auto reply' : ''}${m.vac ? (m.vac === 'held' ? ' · held, Sam gets it by email when back' : m.vac === 'emailed' ? ' · emailed to Sam' : ' · Sam notified, on vacation') : ''}${m.flag ? ' · flagged to staff' : ''}${m.hid ? ' · hidden' : ''}</div>${esc(m.t)}${r === 'staff' && m.f !== 'staff' ? `<div><button class="ghost" data-hide="${i}" style="min-height:32px;padding:2px 10px;font-size:14px;margin-top:6px">${m.hid ? 'Show' : 'Hide'}</button></div>` : ''}</div>`).join('');
+  $('chat').scrollTop = 1e6;
+  drawVac();
+  // resume with marks
+  let html = esc(S.resume);
+  for (const s of S.sugs.filter(s => s.st === 'open')) { const e = esc(s.old); if (e && html.includes(e)) html = html.replace(e, `<mark title="${esc(s.neu)}">${e}</mark>`); }
+  $('rv').innerHTML = html;
+  $('sugs').innerHTML = S.sugs.map(s => `<article class="card" style="padding:12px"><div class="meta">Dana suggests · ${s.st === 'open' ? 'waiting for Sam' : s.st === 'acc' ? 'accepted' : 'rejected'}</div><p style="margin:6px 0"><s>${esc(s.old)}</s> → <b>${esc(s.neu)}</b></p><p class="meta" style="margin:0 0 8px">${esc(s.why)}</p>${s.st === 'open' ? `<div class="row" data-v="mentee"><button data-acc="${s.id}">Accept</button><button class="ghost" data-rej="${s.id}">Reject</button></div>` : ''}</article>`).join('') || '<p class="meta">No suggestions yet.</p>';
+  MM.save('ws', S);
+}
+$('send').onclick = () => {
+  const t = $('msg').value.trim(); if (!t) return;
+  const r = me(), flag = MM.crisis(t);
+  S.chat.push({ f: r, t, at: Date.now(), flag }); $('msg').value = '';
+  $('crisis').innerHTML = flag && r === 'mentee' ? MM.crisisHTML : '';
+  draw();
+  if (r !== 'mentee' && vacActive()) { vacAuto(S.chat[S.chat.length - 1]); return; }
+  if (r !== 'staff') { const o = r === 'mentee' ? 'mentor' : 'mentee'; setTimeout(() => { S.chat.push({ f: o, t: flag ? 'I saw your message and I\'m glad you reached out. Please call 988 and press 1 if you need someone right now. Staff are also reaching out to you today.' : replies[o][S.n++ % replies[o].length], at: Date.now() }); draw(); }, 1200); }
+};
+$('msg').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('send').click(); } });
+document.addEventListener('mouseup', () => { if (me() === 'mentee') return; const s = getSelection(); if (s && s.rangeCount && $('rv').contains(s.anchorNode)) { const t = s.toString().trim(); if (t) { $('sOld').value = t; $('sNew').focus(); } } });
+$('sAdd').onclick = () => {
+  const old = $('sOld').value.trim(), neu = $('sNew').value.trim();
+  if (!old || !neu) { $('sMsg').textContent = 'Fill in the text to change and your suggested wording.'; return; }
+  if (!S.resume.includes(old)) { $('sMsg').textContent = 'That text isn\'t in the resume. Select it in the resume to copy it exactly.'; return; }
+  S.sugs.push({ id: Date.now(), old, neu, why: $('sWhy').value.trim() || 'Suggested by your mentor.', st: 'open' });
+  $('sOld').value = $('sNew').value = $('sWhy').value = ''; $('sMsg').textContent = 'Suggestion sent. Sam will see it next time they open the workspace.'; draw();
+};
+document.addEventListener('click', e => {
+  const d = e.target.dataset || {};
+  if (d.acc) { const s = S.sugs.find(x => x.id === +d.acc); S.resume = S.resume.replace(s.old, s.neu); s.st = 'acc'; }
+  else if (d.rej) S.sugs.find(x => x.id === +d.rej).st = 'rej';
+  else if (d.hide) { const m = S.chat[+d.hide]; m.hid = !m.hid; }
+  else return;
+  draw();
+});
+/* Mentor suggests keywords and target jobs for the mentee's profile (change log C38). Stored under 'mm-profile'. */
+const pfresh = () => ({ kw: ['Inventory control', 'Logistics'], jobs: [], sugs: [
+  { id: 1, type: 'kw', kw: ['Supply chain', 'Vendor management', 'Warehouse operations'], why: 'These show up in most San Antonio logistics postings.', st: 'open' },
+  { id: 2, type: 'job', title: 'Distribution Center Operations Supervisor', desc: 'Runs a shift of 40 to 80 people, sets daily targets and owns safety and inventory accuracy. Your platoon sergeant and supply work map straight onto it.', why: 'This is the job I had first after the Army.', st: 'open' }] });
+let P = MM.load('profile') || pfresh(), ptype = 'kw';
+function drawP() {
+  const r = me();
+  $('pkw').innerHTML = P.kw.map(k => `<span class="chip">${esc(k)}</span>`).join('') || '<span class="meta">None yet.</span>';
+  $('pjobs').innerHTML = P.jobs.map(j => `<div class="card" style="padding:10px;margin-bottom:8px"><b>${esc(j.title)}</b><p class="meta" style="margin:4px 0 0">${esc(j.desc)}</p></div>`).join('') || '<span class="meta">None yet.</span>';
+  $('psugs').innerHTML = P.sugs.slice().reverse().map(s => `<article class="card" style="padding:12px"><div class="meta">Dana suggests ${s.type === 'kw' ? 'keywords' : 'a target job'} · ${s.st === 'open' ? 'waiting for Sam' : s.st === 'acc' ? 'added to the profile' : 'dismissed'}</div>${s.type === 'kw' ? `<div class="chips" style="margin:6px 0">${s.kw.map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>` : `<p style="margin:6px 0"><b>${esc(s.title)}</b><br>${esc(s.desc)}</p>`}<p class="meta" style="margin:0 0 8px">${esc(s.why)}</p>${s.st === 'open' && r !== 'mentor' ? `<div class="row"><button type="button" data-pacc="${s.id}"${r === 'staff' ? ' disabled title="Only the mentee can accept"' : ''}>Add to my profile</button><button type="button" class="ghost" data-prej="${s.id}"${r === 'staff' ? ' disabled' : ''}>Dismiss</button></div>` : ''}</article>`).join('') || '<p class="meta">No suggestions yet.</p>';
+  MM.save('profile', P);
+}
+fetch('job-codes.json').then(x => x.json()).then(j => { const c = j.codes.find(x => x.code === '92Y'); if (!c) return; $('kwIdeas').innerHTML = c.skills.concat(c.jobs.slice(0, 2)).map(k => `<button type="button" class="chip" data-idea="${esc(k)}" style="cursor:pointer;min-height:32px">${esc(k)}</button>`).join(''); }).catch(() => {});
+const setType = t => { ptype = t; $('tkw').setAttribute('aria-pressed', t === 'kw'); $('tjob').setAttribute('aria-pressed', t === 'job'); $('fkw').hidden = t !== 'kw'; $('fjob').hidden = t !== 'job'; };
+$('tkw').onclick = () => setType('kw'); $('tjob').onclick = () => setType('job');
+$('pAdd').onclick = () => {
+  const why = $('pWhy').value.trim() || 'Suggested by your mentor.';
+  if (ptype === 'kw') { const kw = [...new Set($('kwIn').value.split(',').map(x => x.trim()).filter(Boolean))]; if (!kw.length) { $('pMsg').textContent = 'Type at least one keyword.'; return; } P.sugs.push({ id: Date.now(), type: 'kw', kw, why, st: 'open' }); $('kwIn').value = ''; }
+  else { const title = $('jT').value.trim(), desc = $('jD').value.trim(); if (!title) { $('pMsg').textContent = 'Type a job title.'; return; } P.sugs.push({ id: Date.now(), type: 'job', title, desc, why, st: 'open' }); $('jT').value = $('jD').value = ''; }
+  $('pWhy').value = ''; $('pMsg').textContent = 'Sent. Switch to Mentee view to accept it as Sam.'; drawP();
+};
+document.addEventListener('click', e => {
+  const d = e.target.dataset || {};
+  if (d.idea) { const cur = $('kwIn').value.split(',').map(x => x.trim()).filter(Boolean); if (!cur.includes(d.idea)) cur.push(d.idea); $('kwIn').value = cur.join(', '); return; }
+  if (d.pacc) { const s = P.sugs.find(x => x.id === +d.pacc); s.st = 'acc'; if (s.type === 'kw') for (const k of s.kw) { if (!P.kw.some(x => x.toLowerCase() === k.toLowerCase())) P.kw.push(k); } else P.jobs.push({ title: s.title, desc: s.desc }); drawP(); }
+  else if (d.prej) { P.sugs.find(x => x.id === +d.prej).st = 'rej'; drawP(); }
+});
+MM.onRole.push(() => drawP()); drawP();
+$('reset').onclick = () => { V = vfresh(); P = pfresh(); drawP(); S = fresh(); $('crisis').innerHTML = ''; draw(); };
+MM.onRole.push(() => draw());
+draw();
+}
+</script>
+</body></html>

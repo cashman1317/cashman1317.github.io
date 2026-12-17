@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mentor side demo</title>
+<meta name="claude:search" content="A clickable demo of the mentor side of a veteran mentoring site. Visitors apply as a fictional mentor, pass verification, then answer mentee requests with accept or a private decline reason, invite new members who fit, set capacity, pause, and opt in as an anchor mentor. Looks like a dashboard with an inbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html" aria-current="page">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<header class="hero band"><div class="wrap"><h1>For mentors: the other side</h1><p>Every proposal needs mentors who apply, get verified and answer requests. This demo shows what a mentor sees, including the new-mentor boost, private decline reasons and the anchor mentor option.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this demo</span>
+<h2 id="how">You are a veteran who wants to mentor someone who just retired</h2>
+<ol>
+<li>Look over the application. It is filled with a sample mentor, so you can press <b>Submit application</b> right away or change it first.</li>
+<li>Press <b>Finish verification</b>. In real life staff check your service or work history first, and only then can mentees see you.</li>
+<li>On your dashboard, answer the requests in your inbox. <b>Accept</b>, or pick a private reason and press <b>Decline</b>. The mentee never sees your reason.</li>
+<li>Under <b>People who fit you</b>, new members are listed first. Press <b>Invite</b> to reach out to one yourself.</li>
+<li>Press <b>Move ahead 1 week</b> to see new requests arrive and your new-mentor boost fade. Change your capacity, pause your profile, or sign up as an anchor mentor in Settings. Press <b>Start over</b> to reset.</li>
+<li>This page is the mentor's side. <b>Admin</b> view adds what staff see about this mentor.</li>
+</ol>
+<p class="sample" style="margin-top:10px">All mentees and mentors are fictional sample people. Nothing you type is sent anywhere.</p>
+</div></section>
+<div class="band" data-v="mentee noadmin" style="padding-bottom:0"><div class="wrap notice"><p style="margin:0">This page shows the mentor's side. Switch <b>Viewing as</b> at the top to <b>Mentor</b> for the full experience.</p></div></div>
+<main class="band"><div class="wrap">
+<section id="apply"><h2>Mentor application</h2>
+<form id="af" class="card" style="max-width:720px" onsubmit="return false">
+<label for="aname">Your name</label><input id="aname">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 16px">
+<div><label for="abranch">Branch</label><select id="abranch"></select></div>
+<div><label for="atier">Final rank</label><select id="atier"></select></div>
+<div><label for="ayrs">Years since you left the service</label><input id="ayrs" type="number" min="0" max="40"></div>
+<div><label for="aloc">State</label><input id="aloc"></div>
+<div><label for="aind">Industry you work in</label><select id="aind"></select></div>
+<div><label for="arole">Your civilian job title</label><input id="arole"></div>
+</div>
+<fieldset><legend>Moves you have made yourself</legend><div id="agoals"></div></fieldset>
+<fieldset><legend>What you can help with</legend><div id="ahelp" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 12px"></div></fieldset>
+<fieldset><legend>When you can meet</legend><div id="aavail"></div></fieldset>
+<fieldset><legend>How long you can commit</legend><div id="acommit"></div></fieldset>
+<label for="abio">Short bio mentees will see</label><textarea id="abio"></textarea>
+<div class="row" style="margin-top:16px"><button id="submit">Submit application</button></div>
+</form></section>
+<section id="verify" hidden><h2>Verification</h2><div class="card" style="max-width:720px"><p class="status">Application received. Staff are checking your service record and work history.</p><p>This usually takes 2 to 3 days. Your profile stays hidden from mentees until it is verified, so every mentor a mentee sees is real.</p><button id="ver">Finish verification</button></div></section>
+<section id="dash" hidden>
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">Your mentor dashboard</h2><div class="row"><button id="wk">Move ahead 1 week</button><button id="reset" class="ghost">Start over</button></div></div>
+<p id="dstat" class="meta" style="margin-top:8px"></p>
+<div class="card" style="margin:12px 0"><h3>New mentor boost</h3><p id="btxt" style="font-size:15px"></p><div class="bar" style="height:12px"><i id="bbar" style="background:var(--red)"></i></div></div>
+<div class="two" style="margin-top:16px">
+<aside>
+<div class="card"><h3>Settings</h3>
+<label for="cap">Mentees at a time</label><select id="cap"><option>1</option><option>2</option><option>3</option></select>
+<label style="font-weight:400"><input type="checkbox" id="pause" style="width:auto;min-height:0"> Pause my profile (travel or a busy season)</label>
+<label style="font-weight:400"><input type="checkbox" id="anchor" style="width:auto;min-height:0"> Be an anchor mentor: I agree to take 1 or 2 staff-referred mentees a year</label>
+</div>
+<div class="card" style="margin-top:16px"><h3>Activity</h3><div id="log" class="log" aria-live="polite"></div></div>
+</aside>
+<div>
+<h3>Requests waiting for you <span id="icount" class="meta"></span></h3>
+<p class="meta">Answer within 5 days. If you don't, the request moves to the mentee's next choice and counts against your response rate.</p>
+<div id="inbox" class="inbox"></div>
+<h3 style="margin-top:28px">Your mentees</h3><div id="mine" class="inbox"></div>
+<h3 style="margin-top:28px">People who fit you</h3><p class="meta">Members in their first 30 days are listed first, because the first 2 weeks decide whether they stay.</p><div id="fit" class="inbox"></div>
+</div></div>
+</section>
+</div></main>
+<section class="band" data-v="mentor staff" style="border-top:1px solid var(--line)" aria-labelledby="sth"><div class="wrap" style="max-width:760px;margin-inline:auto"><h2 id="sth">Messages from program staff</h2><p class="meta">A private line to the program team. Your mentees can't see it. Staff write to you here from the admin dashboard.</p><div id="stm"></div><h2 id="mnh" style="margin-top:32px">Your private notes on mentees</h2><p class="meta">Notes to help you remember goals, next steps and how things are going. Mentees never see them. Program staff can read them, so they can help if a mentee needs more support.</p>
+<label for="mnp">Mentee</label><select id="mnp" style="width:auto;max-width:100%"></select><ul id="mnl" class="nlist"></ul>
+<label for="mnt">New note</label><textarea id="mnt" rows="3" maxlength="600" placeholder="For example: Wants a logistics job near San Antonio. Next step: mock interview on Friday."></textarea>
+<div class="row" style="margin-top:8px"><button type="button" id="mna">Save note</button><span id="mns" class="meta" aria-live="polite"></span></div>
+<h2 id="bkh" style="margin-top:32px">Book time with program staff</h2><p class="meta">Pick a 20-minute phone call with the program team, for example about a mentee you are worried about. Staff see the booking on their dashboard.</p><div id="bk"></div></div></section>
+<section class="band" data-v="mentor staff" style="border-top:1px solid var(--line)"><div class="wrap" id="locp"></div></section>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), o = MM.opts;
+const checks = (id, arr) => $(id).innerHTML = arr.map((x, k) => `<label><input type="checkbox" id="${id}${k}" value="${MM.esc(x)}"> ${MM.esc(x)}</label>`).join('');
+$('abranch').innerHTML = o.branch.map(x => `<option>${x}</option>`).join('');
+$('atier').innerHTML = o.tier.map(x => `<option>${x}</option>`).join('');
+$('aind').innerHTML = o.industry.map(x => `<option>${x}</option>`).join('');
+checks('agoals', o.goal); checks('ahelp', o.help); checks('aavail', o.avail); checks('acommit', o.commit);
+const sample = { name: 'Jordan Ellis', branch: 'Army', tier: 'Senior enlisted', yrs: 3, loc: 'Texas', industry: 'Logistics and supply chain', role: 'Operations Manager', goals: ['New career'], help: ['Translating my experience', 'Resume', 'Interviews', 'Networking'], avail: ['Weekday evenings', 'Weekends'], commit: ['3 months', '1 year'], bio: 'Retired Sergeant First Class, transportation. Now runs a shift of 80 people at a distribution center.' };
+const blank = () => ({ stage: 'apply', p: sample, day: 0, cap: 2, pause: false, anchor: false, inbox: [102, 101], mine: [], declined: [], invited: [], log: [], nudged: false });
+let S = MM.load('mentor') || blank();
+const getChecks = id => [...$(id).querySelectorAll('input:checked')].map(i => i.value);
+const setChecks = (id, v) => $(id).querySelectorAll('input').forEach(i => i.checked = v.includes(i.value));
+function fill(p) { $('aname').value = p.name; $('abranch').value = p.branch; $('atier').value = p.tier; $('ayrs').value = p.yrs; $('aloc').value = p.loc; $('aind').value = p.industry; $('arole').value = p.role; $('abio').value = p.bio; setChecks('agoals', p.goals); setChecks('ahelp', p.help); setChecks('aavail', p.avail); setChecks('acommit', p.commit); }
+function read() { return { name: $('aname').value.trim() || 'You', branch: $('abranch').value, tier: $('atier').value, yrs: +$('ayrs').value || 0, loc: $('aloc').value.trim(), industry: $('aind').value, role: $('arole').value.trim() || 'Mentor', goals: getChecks('agoals'), help: getChecks('ahelp'), avail: getChecks('aavail'), commit: getChecks('acommit'), bio: $('abio').value.trim() }; }
+const me = () => ({ id: 99, ...S.p, fam: '', clear: false, style: '', days: S.day, matches: S.mine.length, resp: 100, cap: S.cap, load: S.mine.length, anchor: S.anchor });
+const say = (t, c = '') => S.log.unshift({ t, c, d: S.day });
+const mt = id => MM.mentees.find(x => x.id === id);
+const fitOf = id => { const x = mt(id); return MM.score(me(), { ...x, fam: MM.guessFam(x.term) }); };
+const boost = () => MM.isNew(me()) ? Math.round(20 * Math.max(0, Math.min(1 - S.day / 60, 1 - S.mine.length / 2))) : 0;
+function card(id, acts) {
+  const x = mt(id), f = fitOf(id);
+  return `<article class="card"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${MM.avatar({ id, name: x.name })}<div><h3>${MM.esc(x.name)}</h3><div class="meta">${MM.esc(x.branch)}, ${MM.esc(x.tier.toLowerCase())}, ${MM.esc(x.term)} · ${MM.esc(x.loc)}</div></div></div>
+  <div class="chips">${x.days <= 30 ? '<span class="chip new">New member</span>' : ''}<span class="chip">${MM.esc(x.goal)}</span><span class="chip">${MM.esc(x.industry)}</span><span class="chip">Needs: ${MM.esc(x.help.toLowerCase())}</span></div>
+  <p style="font-size:15px">“${MM.esc(x.note)}”</p>
+  ${f.reasons.length ? `<div class="meta">Why you fit</div><ul class="reasons">${f.reasons.slice(0, 3).map(r => `<li>${MM.esc(r)}</li>`).join('')}</ul>` : ''}
+  ${f.ok ? '' : `<p class="meta">Not a full fit: you ${MM.esc(f.fails.join('; '))}.</p>`}
+  <div class="row">${acts}</div></article>`;
+}
+function draw() {
+  $('apply').hidden = S.stage !== 'apply'; $('verify').hidden = S.stage !== 'verify'; $('dash').hidden = S.stage !== 'live';
+  if (S.stage !== 'live') { MM.save('mentor', S); return; }
+  const full = S.mine.length >= S.cap;
+  $('dstat').textContent = S.pause ? 'Your profile is paused. Mentees cannot see you, and no new requests will arrive.' : full ? 'You are at capacity, so you are hidden from new shortlists until a slot opens.' : `Live for ${S.day} days · ${S.cap - S.mine.length} of ${S.cap} slots open${S.anchor ? ' · Anchor mentor' : ''}`;
+  const b = boost();
+  $('btxt').textContent = b ? `You're new, so you get +${b} on your match score and a reserved spot on mentee shortlists. It fades to zero over your first 60 days or first 2 matches, whichever comes first.` : 'Your new-mentor boost has ended. Your place on shortlists now comes from fit, how quickly you reply, and your open slots.';
+  $('bbar').style.width = (b / 20 * 100) + '%';
+  $('icount').textContent = `(${S.inbox.length})`;
+  const sel = id => `<select id="r${id}" aria-label="Reason for declining" style="width:auto;flex:1 1 200px">${MM.declineReasons.map(r => `<option>${MM.esc(r)}</option>`).join('')}</select>`;
+  $('inbox').innerHTML = S.inbox.map(id => card(id, `<button data-acc="${id}" ${full ? 'disabled title="You are at capacity"' : ''}>Accept</button>${sel(id)}<button class="ghost" data-dec="${id}">Decline</button>`)).join('') || '<p class="meta">No requests waiting.</p>';
+  $('mine').innerHTML = S.mine.map(id => card(id, '<span class="meta">First call this week · check-ins at 30 and 90 days</span>')).join('') || '<p class="meta">None yet.</p>';
+  const others = MM.mentees.filter(x => !S.inbox.includes(x.id) && !S.mine.includes(x.id) && !S.declined.includes(x.id)).sort((a, b) => MM.prio(b.id) - MM.prio(a.id) || (a.days > 30) - (b.days > 30) || fitOf(b.id).total - fitOf(a.id).total);
+  $('fit').innerHTML = others.map(x => card(x.id, S.invited.includes(x.id) ? '<span class="status">Invitation sent</span>' : `<button class="ghost" data-inv="${x.id}" ${full || S.pause ? 'disabled' : ''}>Invite</button>`)).join('') || '<p class="meta">Everyone has been contacted.</p>';
+  $('log').innerHTML = S.log.map(l => `<div class="${l.c}"><span class="meta">Day ${l.d}</span><br>${MM.esc(l.t)}</div>`).join('') || '<div class="meta">Nothing yet.</div>';
+  $('cap').value = S.cap; $('pause').checked = S.pause; $('anchor').checked = S.anchor;
+  MM.save('mentor', S);
+}
+$('submit').onclick = () => { S.p = read(); if (!S.p.goals.length || !S.p.help.length || !S.p.avail.length || !S.p.commit.length) { alertBox(); return; } S.stage = 'verify'; draw(); scrollTo(0, $('verify').offsetTop - 60); };
+function alertBox() { let n = $('need'); if (!n) { n = document.createElement('p'); n.id = 'need'; n.className = 'status bad'; $('submit').before(n); } n.textContent = 'Tick at least one box in each group, so mentees can be matched to you.'; }
+$('ver').onclick = () => { S.stage = 'live'; S.day = 0; say('Verified. Your profile is live and you have two requests waiting.', 'good'); draw(); scrollTo(0, $('dash').offsetTop - 60); };
+document.addEventListener('click', e => {
+  const d = e.target.dataset || {};
+  if (d.acc) { const id = +d.acc; S.inbox = S.inbox.filter(x => x !== id); S.mine.push(id); say(`You accepted ${mt(id).name}. They've been told and can book a first call.`, 'good'); }
+  else if (d.dec) { const id = +d.dec, why = $('r' + id).value; S.inbox = S.inbox.filter(x => x !== id); S.declined.push(id);
+    if (why.startsWith('Conduct')) say(`You flagged a conduct concern about ${mt(id).name}. It went to staff, not to the next mentor, and staff will review it before more requests go out.`, 'bad');
+    else say(`You declined ${mt(id).name} (“${why}”, private). The request moved to their next choice, and they were only told that another mentor has been asked.`); }
+  else if (d.inv) { const id = +d.inv; S.invited.push(id); say(`You invited ${mt(id).name}. If they accept, you're matched.`); }
+  else return;
+  draw();
+});
+$('wk').onclick = () => {
+  S.day += 7;
+  for (const id of S.invited.filter(i => !S.mine.includes(i))) if (S.mine.length < S.cap) { S.mine.push(id); say(`${mt(id).name} accepted your invitation. You're matched.`, 'good'); }
+  S.invited = [];
+  if (!S.pause && S.mine.length < S.cap) { const n = MM.mentees.slice().sort((a, b) => MM.prio(b.id) - MM.prio(a.id)).find(x => !S.inbox.includes(x.id) && !S.mine.includes(x.id) && !S.declined.includes(x.id) && fitOf(x.id).ok); if (n) { S.inbox.push(n.id); say(`New request from ${n.name}.`); } }
+  if (S.day >= 21 && !S.mine.length && !S.nudged) { S.nudged = true; say('From staff: no match yet after 3 weeks. We suggest a new member who fits you, or co-leading the next cohort to build experience with backup.'); }
+  draw();
+};
+$('cap').onchange = () => { S.cap = +$('cap').value; say(`Capacity set to ${S.cap}.`); draw(); };
+$('pause').onchange = () => { S.pause = $('pause').checked; say(S.pause ? 'Profile paused.' : 'Profile live again.'); draw(); };
+$('anchor').onchange = () => { S.anchor = $('anchor').checked; say(S.anchor ? 'You are now an anchor mentor. Staff may refer 1 or 2 mentees a year who have struggled to find a match. You get the Anchor badge.' : 'Anchor sign-up removed.'); draw(); };
+$('reset').onclick = () => { S = blank(); fill(S.p); draw(); scrollTo(0, 0); };
+fill(S.p); draw();
+}
+const redrawStm = MM.smsgUI('stm', 99, 'mentor');
+MM.onSched = redrawStm; MM.bookUI('bk');
+{ /* Mentor's private notes on mentees (change log C36). Stored under 'mm-mnotes'. Staff see them on the admin dashboard. */
+  const g = i => document.getElementById(i), N = () => MM.load('mnotes') || {};
+  g('mnp').innerHTML = MM.mentees.map(x => `<option value="${x.id}">${MM.esc(x.name)}</option>`).join('');
+  const dr = () => { const L = N()[g('mnp').value] || []; g('mnl').innerHTML = L.length ? L.map((n, i) => `<li><span class="meta">${new Date(n.t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span><div>${MM.esc(n.text)}</div><button type="button" class="ghost nbtn" data-mdel="${i}" style="margin-top:4px">Delete</button></li>`).join('') : '<li class="meta" style="border-left-color:var(--line)">No notes yet.</li>'; };
+  g('mnp').onchange = dr;
+  g('mna').onclick = () => { const t = g('mnt').value.trim(); if (!t) { g('mns').textContent = 'Type a note first.'; return; } const A = N(), k = g('mnp').value; (A[k] = A[k] || []).unshift({ text: t, t: Date.now() }); MM.save('mnotes', A); g('mnt').value = ''; g('mns').textContent = 'Saved.'; dr(); };
+  g('mnl').onclick = e => { const b = e.target.closest('[data-mdel]'); if (!b) return; const A = N(), k = g('mnp').value; A[k].splice(+b.dataset.mdel, 1); MM.save('mnotes', A); dr(); };
+  dr();
+}
+MM.locPanel('locp', { key: 'men', mentor: 1, dest: 'Killeen, TX' });
+</script>
+</body></html>

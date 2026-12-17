@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin dashboard</title>
+<meta name="claude:search" content="A staff dashboard for a veteran mentoring program. It shows mentees waiting, alerts about declines and conduct flags, every mentor with load and reply rate, and declines by branch. Looks like an operations dashboard with tables and bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<header class="hero band"><div class="wrap"><h1>Admin dashboard</h1><p>What program staff see across all mentees and mentors: who is waiting, who needs help, how busy each mentor is, and the alerts from every demo you have tried.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this dashboard</span>
+<h2 id="how">Program staff start their day here</h2>
+<ol>
+<li>Switch <b>Viewing as</b> at the top to <b>Admin</b>. Mentees and mentors never see this page.</li>
+<li>Read the alerts first. They come from the sample members below and from anything you did in the demos, such as declines or conduct flags.</li>
+<li>Search the mentor list or sort it, and check each mentor's load, reply rate and anchor status.</li>
+<li>Use <b>Match a mentee by hand</b> for anyone waiting too long, and the <b>Staff actions</b> column to pause a mentor, change their slots or make them an anchor. Changes apply to every demo.</li>
+<li>Use <b>Message a mentor</b> to talk with a mentor privately, <b>Private staff notes</b> to keep notes on anyone (only Admin view sees them), and <b>Office hours</b> to open call times mentors can book, and <b>Boosts</b> to push a mentor up the rankings or put a mentee first in line.</li>
+<li>Check <b>Pairs that need a check-in</b> and close anything in <b>Safety reports</b>.</li>
+<li>Review <b>Mentor applications</b> and approve or turn them down. Post an <b>Announcement banner</b> to show a message on every page.</li>
+<li>Move the <b>Matching weights</b> sliders to change how mentors are ranked everywhere. Reset puts them back.</li>
+<li><b>Analytics export</b> downloads spreadsheets of program numbers, weekly trends, page views, mentors, mentees, matches and more, or everything in one file.</li>
+<li>The <b>Activity log</b> lists every change. <b>Export</b> downloads mentors, mentees or the log as a spreadsheet, and <b>Reset all staff changes</b> starts the demo fresh.</li>
+<li>Use the links on the right to change the resume scoring rules or review the mentor and mentee chat.</li>
+</ol>
+<p class="sample" style="margin-top:10px">All members are fictional sample people. Numbers marked sample are made up for the demo.</p>
+</div></section>
+<div class="band" data-v="mentee mentor noadmin"><div class="wrap notice"><h3>This page is for program staff</h3><p>Switch <b>Viewing as</b> at the top of the page to <b>Admin</b> to see the dashboard.</p></div></div>
+<main class="band" data-v="staff"><div class="wrap">
+<nav class="jump" aria-label="On this page"><a href="#alh">Alerts</a><a href="#mmh">Match by hand</a><a href="#prh">Pairs</a><a href="#sfh">Safety reports</a><a href="#dmh">Message a mentor</a><a href="#ofh">Office hours</a><a href="#nth">Private notes</a><a href="#bsh">Boosts</a><a href="#aph">Applications</a><a href="#anh">Banner</a><a href="#wh">Weights</a><a href="#mh">Mentors</a><a href="#axh">Analytics</a><a href="#lgh">Activity log</a><a href="#exh">Export</a></nav>
+<div id="kpi" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-top:24px;gap:24px">
+<section class="card"><h2 id="alh" style="font-size:26px">Alerts</h2><div id="alerts" class="log"></div></section>
+<section class="card"><h2 style="font-size:26px">Mentees waiting</h2><div class="scroll"><table class="stack"><thead><tr><th>Mentee</th><th>Joined</th><th>Goal</th><th>Status</th></tr></thead><tbody id="mq"></tbody></table></div></section>
+</div>
+<section class="card" style="margin-top:24px" aria-labelledby="mmh"><h2 id="mmh" style="font-size:26px">Match a mentee by hand</h2>
+<p class="meta">Use this when a mentee is past day 10 or every mentor passed. Pick the mentee to see the five best fits, with their score and open slots. Matching adds to the mentor's load on every demo.</p>
+<div class="row" style="align-items:flex-end"><div><label for="mpick" style="margin-top:0">Mentee</label><select id="mpick" style="width:auto"></select></div></div>
+<div id="mres" style="margin-top:12px"></div></section>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-top:24px;gap:24px">
+<section class="card" aria-labelledby="prh"><h2 id="prh" style="font-size:26px">Pairs that need a check-in</h2><p class="meta">Matched pairs sorted by days since they last met. Over 21 days is a warning, over 30 is red. Sample data plus any matches you made by hand.</p><div class="scroll"><table class="stack"><thead><tr><th>Pair</th><th>Last met</th><th>Meetings</th><th>Action</th></tr></thead><tbody id="prs"></tbody></table></div></section>
+<section class="card" aria-labelledby="sfh"><h2 id="sfh" style="font-size:26px">Safety reports</h2><p class="meta">Conduct concerns and crisis words from chat, plus anything flagged in the demos. Each one needs a staff decision, and the crisis line comes first.</p><div id="sf"></div></section>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-top:24px;gap:24px">
+<section class="card" aria-labelledby="dmh"><h2 id="dmh" style="font-size:26px">Message a mentor</h2><p class="meta">A private thread between program staff and one mentor. Mentees never see it. The mentor reads and answers it on their mentor page. Pick <b>You, from the mentor demo</b> to see it from the mentor's side on the <a href="mentor.html">mentor page</a>.</p>
+<label for="dmpick">Mentor</label><select id="dmpick" style="width:auto;max-width:100%"></select><div id="dm" style="margin-top:10px"></div></section>
+<section class="card" aria-labelledby="nth"><h2 id="nth" style="font-size:26px">Private staff notes</h2><p class="meta">Notes on any mentor or mentee. Only staff in Admin view can see them: they never show on mentor or mentee pages. Notes a mentor keeps on a mentee also show here, with a green edge.</p>
+<label for="ntpick">Person</label><select id="ntpick" style="width:auto;max-width:100%"></select>
+<ul id="ntl" class="nlist"></ul>
+<label for="nttx">New note</label><textarea id="nttx" rows="3" maxlength="600" placeholder="For example: Prefers phone calls. Spouse is also transitioning."></textarea>
+<div class="row" style="margin-top:8px"><button type="button" id="ntadd">Save note</button><span id="ntst" class="meta" aria-live="polite"></span></div></section>
+</div>
+<section class="card" style="margin-top:24px" aria-labelledby="ofh"><h2 id="ofh" style="font-size:26px">Office hours with mentors</h2><p class="meta">Open 20-minute call times. Mentors book them on their mentor page and pick a topic. Bookings show here and in the mentor's message thread.</p>
+<div class="row" style="align-items:flex-end"><div><label for="ofd" style="margin-top:0">Date</label><input id="ofd" type="date" style="width:auto"></div><div><label for="oft" style="margin-top:0">Time</label><input id="oft" type="time" value="11:00" step="900" style="width:auto"></div><button type="button" id="ofadd">Open this time</button></div>
+<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>When</th><th>Booked by</th><th>Topic</th><th></th></tr></thead><tbody id="ofl"></tbody></table></div></section>
+<section class="card" style="margin-top:24px" aria-labelledby="bsh"><h2 id="bsh" style="font-size:26px">Boosts</h2><p class="meta">Push specific people up. A mentor boost adds points to their match score on every demo until the end date, next to the automatic new-mentor boost. A priority mentee goes to the top of mentors' request lists.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start">
+<div><h3>Boost a mentor</h3><div class="row" style="align-items:flex-end"><div><label for="bm" style="margin-top:0">Mentor</label><select id="bm" style="width:auto;max-width:100%"></select></div><div><label for="bp" style="margin-top:0">Extra points</label><select id="bp" style="width:auto"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><div><label for="bu" style="margin-top:0">Until</label><input id="bu" type="date" style="width:auto"></div></div>
+<label for="bw">Why (for the log)</label><input id="bw" maxlength="120" placeholder="For example: new anchor in Texas, needs first mentees">
+<button type="button" id="badd" style="margin-top:10px">Add boost</button><ul id="bl" class="nlist"></ul></div>
+<div><h3>Priority mentees</h3><div class="row" style="align-items:flex-end"><div><label for="pm" style="margin-top:0">Mentee</label><select id="pm" style="width:auto;max-width:100%"></select></div><button type="button" id="padd">Mark as priority</button></div>
+<ul id="pl" class="nlist"></ul></div>
+</div></section>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-top:24px;gap:24px">
+<section class="card" aria-labelledby="aph"><h2 id="aph" style="font-size:26px">Mentor applications</h2><p class="meta">Every mentor needs a verified DD-214 (or a civilian sponsor), a clear background check, 2 references and the 1-hour training before they can take mentees. Approved mentors join every demo as new mentors.</p><div id="apps"></div></section>
+<section class="card" aria-labelledby="anh"><h2 id="anh" style="font-size:26px">Announcement banner</h2><p class="meta">Shows a yellow banner at the top of every page until each person dismisses it. Only one at a time.</p>
+<label for="antx">Message</label><textarea id="antx" rows="3" maxlength="240" placeholder="For example: Mentor training on Thursday at 6 PM Eastern. Sign up on the mentor page."></textarea>
+<label for="anau">Who sees it</label><select id="anau" style="width:auto"><option value="all">Everyone</option><option value="mentee">Mentees only</option><option value="mentor">Mentors only</option></select>
+<div class="row" style="margin-top:12px"><button type="button" id="anpost">Post banner</button><button type="button" id="anclr" class="ghost">Take it down</button></div><p id="anst" class="meta" aria-live="polite"></p></section>
+</div>
+<section class="card" style="margin-top:24px" aria-labelledby="wh"><h2 id="wh" style="font-size:26px">Matching weights</h2>
+<p class="meta">How many points each kind of match is worth when the site ranks mentors. Changes apply right away to every demo and to <b>Match a mentee by hand</b> above, so you can watch the ranking move. Must-match questions (goal, help, availability, commitment) always filter first.</p>
+<div id="wts" class="wts"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="wreset" class="ghost">Reset to the brief's defaults</button><span id="wst" class="meta" aria-live="polite"></span></div></section>
+<section style="margin-top:24px"><div class="row" style="justify-content:space-between"><h2 id="mh" style="font-size:26px;margin:0">Mentors</h2><div class="row"><label for="q" style="margin:0">Search</label><input id="q" style="width:220px" placeholder="Name, industry or branch"><label for="sort" style="margin:0">Sort by</label><select id="sort" style="width:auto"><option value="load">Busiest first</option><option value="resp">Slowest to reply first</option><option value="new">Newest first</option></select></div></div>
+<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Mentor</th><th>Service</th><th>Industry</th><th>Load</th><th>Replies</th><th>Status</th><th>Staff actions</th></tr></thead><tbody id="mt"></tbody></table></div></section>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-top:24px;gap:24px">
+<section class="card"><h2 style="font-size:26px">Declines by mentee branch</h2><p class="meta">Sample numbers. Checked monthly: a group that gets declined far more often points to a bias problem with mentors or the scoring, not with those mentees.</p><div id="dec"></div></section>
+<section class="card"><h2 style="font-size:26px">Staff tools</h2><ul style="padding-left:1.2em;display:grid;gap:8px"><li><a href="resume.html#adm">Change the resume scoring rules</a></li><li><a href="workspace.html">Review the mentor and mentee chat</a> and hide messages that break the rules</li><li><a href="shortlist.html">Watch a mentee's requests</a> with the staff panel</li><li><a href="cohorts.html">Check cohort seats and waitlists</a></li></ul></section>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-top:24px;gap:24px">
+<section class="card" style="grid-column:1/-1" aria-labelledby="axh"><h2 id="axh" style="font-size:26px">Analytics export</h2><p class="meta">Spreadsheet files (CSV) that open in Excel, Google Sheets or Looker Studio. Each has one row per item and plain column names, ready for a pivot table or chart. Files marked sample use made-up numbers; the rest come from what was done in this browser.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>File</th><th>What is in it</th><th></th></tr></thead><tbody id="axl"></tbody></table></div>
+<div class="row" style="margin-top:12px"><button type="button" id="axall">Download all as one file (JSON)</button></div><p id="axst" class="meta" aria-live="polite"></p></section>
+<section class="card" aria-labelledby="lgh"><h2 id="lgh" style="font-size:26px">Activity log</h2><p class="meta">Every change staff make on this page, newest first. Kept in this browser only.</p><div id="lg" class="log" style="max-height:320px;overflow:auto"></div></section>
+<section class="card" aria-labelledby="exh"><h2 id="exh" style="font-size:26px">Export and reset</h2><p class="meta">Download a spreadsheet (CSV) that opens in Excel or Google Sheets.</p>
+<div class="row"><button type="button" class="ghost" data-csv="mentors">Mentors</button><button type="button" class="ghost" data-csv="mentees">Mentees</button><button type="button" class="ghost" data-csv="log">Activity log</button></div>
+<h3 style="margin-top:20px">Undo every staff change</h3><p class="meta">Puts all mentors, applications, matches, weights and the banner back the way the demo started. The log is cleared too.</p><button type="button" id="admreset" class="ghost" style="color:var(--red);border-color:var(--red)">Reset all staff changes</button><p id="rsst" class="meta" aria-live="polite"></p></section>
+</div></div></main>
+<section class="band" data-v="staff" style="border-top:1px solid var(--line)"><div class="wrap" id="locp"></div></section>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = MM.esc;
+function draw() {
+  const hyb = MM.load('hyb'), dir = MM.load('dir'), men = MM.load('mentor'), ws = MM.load('ws'), asg = MM.load('asg');
+  const A = [];
+  for (const x of MM.mentees.filter(x => x.days >= 10 && x.days <= 30 && !MM.adm().matches.some(y => y.mentee === x.id))) A.push(['bad', `${x.name} has waited ${x.days} days without a match. The goal is 14.`]);
+  for (const m of MM.mentors.filter(m => MM.isNew(m) && m.matches === 0 && m.days >= 21)) A.push(['', `New mentor ${m.name} has had no request in ${m.days} days. Suggest a mentee or a cohort co-lead role.`]);
+  for (const m of MM.mentors.filter(m => m.resp < 75)) A.push(['', `${m.name} replies to only ${m.resp}% of requests. Ask them to update capacity or pause.`]);
+  if (hyb && hyb.stage >= 3) { if (hyb.dec >= 2 && !hyb.match) A.push(['bad', `Shortlist demo: Sam R. has ${hyb.dec} declines and no match yet.`]); if (hyb.flagged) A.push(['bad', 'Shortlist demo: a mentor flagged a conduct concern about Sam R. Review before more requests go out.']); if (hyb.match) A.push(['good', `Shortlist demo: Sam R. matched with ${MM.byId(hyb.match).name} on day ${hyb.day}.`]); }
+  if (dir && dir.reqs.length && !dir.reqs.some(r => r.st === 'accepted' || r.st === 'pending')) A.push(['bad', 'Directory demo: a mentee has been declined or ignored by every mentor they asked, and nobody is assigned to help.']);
+  if (men && men.log?.some(l => /conduct concern/.test(l.t))) A.push(['bad', 'Mentor demo: a mentor flagged a conduct concern about a mentee.']);
+  if (ws && ws.chat?.some(m => m.flag)) A.push(['bad', 'Workspace: a chat message mentioned a crisis. Reach out to the mentee today.']);
+  if (asg && asg.done) A.push(['bad', 'Assigned demo: every fitting mentor passed. Staff must hand-pick a mentor.']);
+  $('alerts').innerHTML = A.map(([c, t]) => `<div class="${c}">${esc(t)}</div>`).join('') || '<div>No alerts.</div>';
+  const AD = MM.adm(), staffM = id => AD.matches.find(x => x.mentee === id);
+  const waiting = MM.mentees.filter(x => x.days <= 30 && !staffM(x.id)).length, open = MM.mentors.reduce((a, m) => a + Math.max(0, m.cap - m.load), 0), idle = MM.mentors.filter(m => MM.isNew(m) && m.matches === 0).length, anchors = MM.mentors.filter(m => m.anchor).length;
+  $('kpi').innerHTML = [[waiting, 'mentees waiting'], [MM.mentors.length, 'active mentors'], [MM.allMentors.length - MM.mentors.length, 'paused by staff'], [open, 'open mentor slots'], [idle, 'new mentors with no match yet'], [anchors, 'anchor mentors']].map(([n, l]) => `<div class="card"><div style="font:700 44px/1 'Barlow Condensed',sans-serif;color:var(--olive2)">${n}</div><div class="meta">${l}</div></div>`).join('');
+  $('mq').innerHTML = MM.mentees.slice().sort((a, b) => MM.prio(b.id) - MM.prio(a.id) || b.days - a.days).map(x => `<tr><td>${esc(x.name)}${MM.prio(x.id) ? ' <span class="chip new">Priority</span>' : ''}<br><span class="meta">${esc(x.branch)}, ${esc(x.term)}</span><br><button type="button" class="ghost nbtn" data-note="e${x.id}">Notes (${(NOTES()['e' + x.id] || []).length})</button></td><td>${x.days} day${x.days > 1 ? 's' : ''} ago</td><td>${esc(x.goal)}, ${esc(x.industry.toLowerCase())}</td><td>${staffM(x.id) ? 'Matched by staff with ' + esc(MM.byId(staffM(x.id).mentor).name) : x.days > 30 ? 'Matched, on a 1-year plan' : x.days >= 10 ? '<b style="color:var(--red)">Past day 10, staff to call</b>' : 'Requests out'}</td></tr>`).join('');
+  const q = $('q').value.toLowerCase(), so = $('sort').value;
+  const L = MM.allMentors.filter(m => !q || (m.name + m.industry + (m.branch || 'civilian')).toLowerCase().includes(q)).sort((a, b) => so === 'resp' ? a.resp - b.resp : so === 'new' ? a.days - b.days : (b.load / b.cap) - (a.load / a.cap));
+  $('mt').innerHTML = L.map(m => `<tr><td>${esc(m.name)}${MM.boostOf(m.id) ? ' <span class="chip new">Boost +' + MM.boostOf(m.id).pts + '</span>' : ''}<br><button type="button" class="ghost nbtn" data-note="m${m.id}">Notes (${(NOTES()['m' + m.id] || []).length})</button></td><td>${esc(MM.svc(m))}</td><td>${esc(m.industry)}</td><td>${m.load} of ${m.cap}</td><td${m.resp < 75 ? ' style="color:var(--red)"' : ''}>${m.resp}%</td><td>${[m.paused ? '<b style="color:var(--red)">Paused</b>' : '', MM.isNew(m) ? 'New' : '', m.anchor ? 'Anchor' : '', m.load >= m.cap ? 'Full' : ''].filter(Boolean).join(', ') || 'Active'}</td><td><div class="row" style="gap:6px"><button type="button" class="ghost sm" data-act="pause" data-id="${m.id}">${m.paused ? 'Resume' : 'Pause'}</button><button type="button" class="ghost sm" data-act="anchor" data-id="${m.id}" aria-pressed="${!!m.anchor}">Anchor</button><label class="meta" style="margin:0;display:flex;gap:4px;align-items:center">Slots <select data-act="cap" data-id="${m.id}" style="width:auto;min-height:36px;padding:2px 6px">${[0,1,2,3,4,5].map(n => `<option${n === m.cap ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div></td></tr>`).join('');
+  drawMatch(); drawApps(); drawW(); drawPairs(); drawSafety(); drawNotes(); drawBoosts(); drawOffice();
+  const LG = MM.adm().log; $('lg').innerHTML = LG.length ? LG.map(l => `<div><span class="meta">${new Date(l.t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span> ${esc(l.msg)}</div>`).join('') : '<div>Nothing yet. Changes you make on this page show up here.</div>';
+  const dec = [['Army', 18], ['Navy', 15], ['Air Force', 14], ['Marine Corps', 21], ['Coast Guard', 12], ['Guard or Reserve', 31]];
+  $('dec').innerHTML = dec.map(([b, n]) => `<div class="cat" style="display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:2px 8px;font-size:15px;margin:8px 0"><span>${b}</span><b style="text-align:right">${n}%</b><div class="bar" style="grid-column:1/-1;height:10px"><i style="width:${n * 2.5}%;${n > 25 ? 'background:var(--red)' : ''}"></i></div></div>`).join('') + '<p class="meta">Guard and Reserve members are declined about twice as often as others in this sample. Worth a look at the scoring.</p>';
+}
+function drawMatch() {
+  const AD = MM.adm(), pick = $('mpick'), cur = pick.value;
+  pick.innerHTML = MM.mentees.map(x => { const sm = AD.matches.find(y => y.mentee === x.id); return `<option value="${x.id}">${esc(x.name)}: ${sm ? 'matched by staff' : x.days > 30 ? 'already matched' : 'waiting ' + x.days + ' days'}</option>`; }).join('');
+  pick.value = cur || String((MM.mentees.slice().filter(x => x.days <= 30).sort((a, b) => b.days - a.days)[0] || MM.mentees[0]).id);
+  const x = MM.mentees.find(y => y.id == pick.value), sm = AD.matches.find(y => y.mentee === x.id);
+  const p = { goal: x.goal, industry: x.industry, help: x.help, avail: x.avail, commit: x.commit, loc: x.loc, tier: x.tier, branch: x.branch, clear: x.clear };
+  const top = MM.rank(p).slice(0, 5);
+  $('mres').innerHTML = (sm ? `<p class="status ok">Matched with ${esc(MM.byId(sm.mentor).name)} on ${new Date(sm.t).toLocaleDateString()}. <button type="button" class="ghost sm" data-unmatch="${x.id}">Undo match</button></p>` : '') +
+    `<p class="meta">${esc(x.note)}</p><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Score</th><th>Why</th><th>Open slots</th><th></th></tr></thead><tbody>${top.map(r => `<tr><td>${esc(r.m.name)}<br><span class="meta">${esc(r.m.role)}</span></td><td>${r.total}${r.ok ? '' : '<br><span class="meta">misses: ' + esc(r.fails.join('; ')) + '</span>'}</td><td>${esc(r.reasons.slice(0, 3).join('. ')) || '<span class="meta">No strong overlap</span>'}</td><td>${Math.max(0, r.open)}</td><td><button type="button" class="sm" data-match="${r.m.id}" ${sm || r.open <= 0 ? 'disabled' : ''}>Match</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+$('mpick').onchange = drawMatch;
+const WL = [['industry', 'Same industry', 0, 20], ['yrs', 'Left the service 2 to 10 years ago', 0, 20], ['fam', 'Same military job field', 0, 20], ['tier', 'Similar rank', 0, 20], ['loc', 'Same state', 0, 20], ['clear', 'Cleared job, for cleared mentees', 0, 20], ['style', 'Mentoring style', 0, 20], ['branch', 'Same branch', 0, 20], ['boost', 'Most extra points for a new mentor', 0, 40], ['act', 'Reply rate boost (times)', 0, 3], ['full', 'Penalty when a mentor is full', 0, 60]];
+function drawW() {
+  const W = MM.W();
+  if (!$('wts').children.length) {
+    $('wts').innerHTML = WL.map(([k, l, lo, hi]) => `<div class="wrow"><label for="w_${k}">${l}</label><input type="range" id="w_${k}" min="${lo}" max="${hi}" step="${k === 'act' ? 0.5 : 1}" value="${W[k]}"><output id="o_${k}" for="w_${k}">${W[k]}</output></div>`).join('');
+    WL.forEach(([k, l]) => { const i = $('w_' + k); i.oninput = () => { $('o_' + k).textContent = i.value; }; i.onchange = () => { const a = MM.adm(); a.w = Object.assign({}, a.w || {}, { [k]: +i.value }); MM.admSave(a, `Changed matching weight "${l}" to ${i.value}.`); draw(); }; });
+  }
+  WL.forEach(([k]) => { $('w_' + k).value = W[k]; $('o_' + k).textContent = W[k]; $('o_' + k).style.color = W[k] !== MM.Wdef[k] ? 'var(--red)' : ''; });
+  const ch = WL.filter(([k]) => W[k] !== MM.Wdef[k]).length; $('wst').textContent = ch ? `${ch} weight${ch > 1 ? 's' : ''} changed from the defaults (shown in red).` : 'Using the defaults from the brief.';
+}
+const csv = rows => rows.map(r => r.map(v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\r\n');
+function dl(name, rows) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv(rows)], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+document.querySelectorAll('[data-csv]').forEach(b => b.onclick = () => {
+  const k = b.dataset.csv, A = MM.adm();
+  if (k === 'mentors') dl('mentors.csv', [['Name', 'Branch', 'Rank group', 'Years out', 'Industry', 'Job', 'State', 'Load', 'Slots', 'Reply rate', 'Anchor', 'Paused', 'New']].concat(MM.allMentors.map(m => [m.name, m.branch || 'Civilian', m.tier || '', m.yrs ?? '', m.industry, m.role, m.loc, m.load, m.cap, m.resp + '%', m.anchor ? 'Yes' : 'No', m.paused ? 'Yes' : 'No', MM.isNew(m) ? 'Yes' : 'No'])));
+  if (k === 'mentees') dl('mentees.csv', [['Name', 'Branch', 'Job', 'Goal', 'Industry', 'Help wanted', 'State', 'Days since joining', 'Status']].concat(MM.mentees.map(x => { const sm = A.matches.find(y => y.mentee === x.id); return [x.name, x.branch, x.term, x.goal, x.industry, x.help, x.loc, x.days, sm ? 'Matched by staff with ' + MM.byId(sm.mentor).name : x.days > 30 ? 'Matched' : 'Waiting']; })));
+  if (k === 'log') dl('activity-log.csv', [['When', 'What']].concat(A.log.map(l => [new Date(l.t).toISOString(), l.msg])));
+});
+const AX = [
+  ['summary', 'Program summary', 'Today\'s key numbers: mentees waiting, average wait, active and paused mentors, open slots, matches, open safety reports and more. One row per number.', () => { const A = MM.adm(), W = MM.mentees.filter(x => x.days <= 30 && !A.matches.some(y => y.mentee === x.id)), sf = A.safety || {}, d = MM.ymd(MM.today());
+    return [['date', 'metric', 'value']].concat([['mentees_total', MM.mentees.length], ['mentees_waiting', W.length], ['avg_days_waiting', W.length ? (W.reduce((a, x) => a + x.days, 0) / W.length).toFixed(1) : 0], ['mentors_active', MM.mentors.length], ['mentors_paused', MM.allMentors.length - MM.mentors.length], ['mentor_slots_open', MM.mentors.reduce((a, m) => a + Math.max(0, m.cap - m.load), 0)], ['mentor_avg_reply_rate_pct', Math.round(MM.mentors.reduce((a, m) => a + m.resp, 0) / MM.mentors.length)], ['matches_by_staff', A.matches.length], ['applications_pending', MM.applicants.filter(a => !A.apps[a.id]).length], ['applications_approved', MM.applicants.filter(a => A.apps[a.id] === 'ok').length], ['mentor_boosts_active', MM.allMentors.filter(m => MM.boostOf(m.id)).length], ['priority_mentees', Object.keys(A.prio || {}).length], ['safety_reports_closed', Object.keys(sf).length], ['office_hours_booked', MM.sched().slots.filter(x => x.by).length], ['staff_actions_logged', A.log.length]].map(r => [d, ...r])); }],
+  ['weekly', 'Weekly trends (sample)', '12 weeks of new mentees, new mentors, matches made, days to match, meetings logged and pairs that ended. Good for a line chart.', () => { const rows = [['week_starting', 'new_mentees', 'new_mentors', 'matches_made', 'median_days_to_match', 'meetings_logged', 'pairs_ended_early']]; for (let i = 11; i >= 0; i--) { const w = 12 - i; rows.push([MM.ymd(MM.addDays(MM.today(), -7 * i - MM.today().getDay())), 14 + w + (w * 7 % 5), 3 + (w * 3 % 4), 10 + w + (w * 5 % 4), Math.max(5, 16 - Math.round(w * 0.8)), 30 + w * 4 + (w * 11 % 7), 1 + (w * 2 % 3)]); } return rows; }],
+  ['pageviews', 'Page views', 'How many times each page was opened in this browser, split by mentee, mentor and admin view.', () => { const v = MM.load('views') || { pages: {} }; return [['page', 'mentee_views', 'mentor_views', 'admin_views', 'total']].concat(Object.entries(v.pages).map(([p, c]) => [p, c.mentee || 0, c.mentor || 0, c.admin || 0, (c.mentee || 0) + (c.mentor || 0) + (c.admin || 0)]).sort((a, b) => b[4] - a[4])); }],
+  ['visits', 'Visit events', 'Every page view in this browser with its time, page and view (last 500).', () => [['time', 'page', 'view']].concat((MM.load('views') || { ev: [] }).ev.map(e => [new Date(e.t).toISOString(), e.page, e.role]))],
+  ['mentors', 'Mentors', 'One row per mentor: service, industry, state, load, slots, reply rate, anchor, paused, boost.', () => [['name', 'branch', 'rank_group', 'years_out', 'industry', 'state', 'load', 'slots', 'reply_rate_pct', 'anchor', 'paused', 'new', 'boost_points', 'boost_until']].concat(MM.allMentors.map(m => { const b = MM.boostOf(m.id); return [m.name, m.branch || 'Civilian', m.tier || '', m.yrs ?? '', m.industry, m.loc, m.load, m.cap, m.resp, m.anchor ? 1 : 0, m.paused ? 1 : 0, MM.isNew(m) ? 1 : 0, b ? b.pts : 0, b ? b.until : '']; }))],
+  ['mentees', 'Mentees', 'One row per mentee: branch, goal, industry, help wanted, state, days waiting, status, priority.', () => { const A = MM.adm(); return [['name', 'branch', 'rank_group', 'goal', 'industry', 'help_wanted', 'state', 'days_since_joining', 'status', 'priority']].concat(MM.mentees.map(x => [x.name, x.branch, x.tier, x.goal, x.industry, x.help, x.loc, x.days, A.matches.some(y => y.mentee === x.id) ? 'matched_by_staff' : x.days > 30 ? 'matched' : 'waiting', MM.prio(x.id) ? 1 : 0])); }],
+  ['matches', 'Staff matches', 'Every match staff made by hand, with the date.', () => [['date', 'mentee', 'mentor']].concat(MM.adm().matches.map(x => [new Date(x.t).toISOString(), MM.mentees.find(y => y.id === x.mentee)?.name, MM.byId(x.mentor)?.name]))],
+  ['declines', 'Declines by branch (sample)', 'Decline rate for each mentee branch, to check for bias.', () => [['mentee_branch', 'decline_rate_pct'], ['Army', 18], ['Navy', 15], ['Air Force', 14], ['Marine Corps', 21], ['Coast Guard', 12], ['Guard or Reserve', 31]]],
+  ['office', 'Office hours', 'Every call time: when, booked or open, and the topic.', () => [['time', 'status', 'topic']].concat(MM.sched().slots.map(x => [new Date(x.t).toISOString(), x.by ? 'booked' : 'open', x.topic]))],
+  ['log', 'Activity log', 'Every staff change on this dashboard.', () => [['time', 'action']].concat(MM.adm().log.map(l => [new Date(l.t).toISOString(), l.msg]))]
+];
+$('axl').innerHTML = AX.map(([k, n, d]) => `<tr><td><b>${n}</b></td><td>${d}</td><td><button type="button" class="ghost sm" data-ax="${k}">Download</button></td></tr>`).join('');
+$('axl').onclick = e => { const b = e.target.closest('[data-ax]'); if (!b) return; const x = AX.find(y => y[0] === b.dataset.ax); dl(`military-mentors-${x[0]}-${MM.ymd(MM.today())}.csv`, x[3]()); $('axst').textContent = `Downloaded ${x[1]}.`; };
+$('axall').onclick = () => { const o = { exported: new Date().toISOString(), note: 'Demo data from one browser. Files marked sample use made-up numbers.' }; for (const [k, , , f] of AX) { const r = f(); o[k] = r.slice(1).map(row => Object.fromEntries(r[0].map((h, i) => [h, row[i]]))); } const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })); a.download = `military-mentors-analytics-${MM.ymd(MM.today())}.json`; document.body.appendChild(a); a.click(); a.remove(); $('axst').textContent = 'Downloaded every table in one JSON file.'; };
+$('admreset').onclick = () => { if ($('admreset').dataset.sure !== '1') { $('admreset').dataset.sure = '1'; $('admreset').textContent = 'Press again to confirm'; $('rsst').textContent = 'This cannot be undone.'; return; } MM.save('admin', null); MM.save('anndis', null); MM.save('notes', null); MM.save('mnotes', null); MM.save('staffmsg', null); MM.save('sched', null); MM.smsgUI('dm', +$('dmpick').value, 'staff'); for (const ap of MM.applicants) { const i = MM.allMentors.indexOf(ap); if (i >= 0) MM.allMentors.splice(i, 1); } MM.applyAdmin(); MM.drawAnn(); $('admreset').dataset.sure = ''; $('admreset').textContent = 'Reset all staff changes'; $('rsst').textContent = 'Everything is back to the starting demo.'; draw(); };
+$('wreset').onclick = () => { const a = MM.adm(); a.w = null; MM.admSave(a, 'Reset matching weights to the defaults.'); draw(); };
+const PAIRS = [[103, 4, 4, 6], [0, 7, 38, 3, 'Lena Ortiz (Army)'], [0, 1, 26, 5, 'Ray Dubois (Navy)'], [0, 9, 12, 8, 'Kim Tran (Air Force)'], [0, 12, 33, 1, 'Joe Ruiz (Marine Corps)'], [0, 5, 6, 10, 'Ana Pierce (Coast Guard)']];
+function drawPairs() {
+  const A = MM.adm(), st = A.pairs || {};
+  const rows = PAIRS.map(([mid, men, d, n, nm], i) => ({ k: 'p' + i, who: nm || MM.mentees.find(x => x.id === mid).name, m: MM.byId(men), d, n }))
+    .concat(A.matches.map(x => ({ k: 's' + x.mentee, who: MM.mentees.find(y => y.id === x.mentee).name, m: MM.byId(x.mentor), d: Math.floor((Date.now() - x.t) / 864e5), n: 0, staff: 1 })))
+    .filter(r => r.m).map(r => { const s2 = st[r.k] || {}; if (s2.met) { r.d = 0; r.n += 1; } return Object.assign(r, s2); }).sort((a, b) => !!a.closed - !!b.closed || b.d - a.d);
+  $('prs').innerHTML = rows.map(r => `<tr${r.closed ? ' style="color:var(--mute)"' : ''}><td>${esc(r.who)}<br><span class="meta">with ${esc(r.m.name)}${r.staff ? ', matched by staff' : ''}</span></td><td${r.d > 30 ? ' style="color:var(--red);font-weight:600"' : r.d > 21 ? ' style="font-weight:600"' : ''}>${r.n ? r.d + ' day' + (r.d === 1 ? '' : 's') + ' ago' : 'Not yet'}</td><td>${r.n}</td><td>${r.closed ? 'Closed' : `<div class="row" style="gap:6px">${r.nudged ? '<span class="meta">Nudge sent</span>' : `<button type="button" class="ghost sm" data-pair="${r.k}" data-do="nudge">Send nudge</button>`}<button type="button" class="ghost sm" data-pair="${r.k}" data-do="met">Log a meeting</button><button type="button" class="ghost sm" data-pair="${r.k}" data-do="close">Close pair</button></div>`}</td></tr>`).join('');
+  $('prs').dataset.names = JSON.stringify(Object.fromEntries(rows.map(r => [r.k, r.who + ' and ' + r.m.name])));
+}
+function drawSafety() {
+  const A = MM.adm(), st = A.safety || {}, hyb = MM.load('hyb'), men = MM.load('mentor'), ws = MM.load('ws');
+  const R = [['r1', 'bad', 'Crisis words in chat', 'Joe Ruiz wrote "I can\'t pay rent this month" in chat with his mentor.', 'Sample'], ['r2', '', 'Conduct concern', 'A mentee says Wes Holloway pushed his own business during sessions.', 'Sample']];
+  if (ws && ws.chat?.some(m => m.flag)) R.unshift(['ws', 'bad', 'Crisis words in chat', 'A message in the Workspace demo mentioned a crisis.', 'Workspace demo']);
+  if (hyb && hyb.flagged) R.unshift(['hyb', 'bad', 'Conduct concern', 'A mentor flagged a conduct concern about Sam R.', 'Shortlist demo']);
+  if (men && men.log?.some(l => /conduct concern/.test(l.t))) R.unshift(['men', 'bad', 'Conduct concern', 'A mentor flagged a conduct concern about a mentee.', 'Mentor demo']);
+  const open = R.filter(r => !st[r[0]]);
+  $('sf').innerHTML = (open.length ? '' : '<p class="status ok">No open reports.</p>') + R.map(([k, c, t, d, src]) => `<div class="card" style="margin-top:10px${st[k] ? ';background:var(--sand2)' : ''}"><div class="row" style="justify-content:space-between"><b${c && !st[k] ? ' style="color:var(--red)"' : ''}>${esc(t)}</b><span class="meta">${esc(src)}</span></div><p style="margin:6px 0">${esc(d)}</p>${st[k] ? `<p class="meta" style="margin:0">Closed: ${esc(st[k])}</p>` : `${/Crisis/.test(t) ? '<p class="meta" style="margin:0 0 6px">Call the mentee today. If they are in danger, give them the Veterans Crisis Line: 988, press 1.</p>' : ''}<div class="row" style="gap:6px"><button type="button" class="sm" data-sf="${k}" data-do="Called the member and logged the call">Called them</button><button type="button" class="ghost sm" data-sf="${k}" data-do="Referred to VA or a support service">Referred</button><button type="button" class="ghost sm" data-sf="${k}" data-do="Reviewed, no action needed">No action needed</button></div>`}</div>`).join('');
+}
+const NOTES = () => MM.load('notes') || {};
+const people = () => MM.allMentors.map(m => ['m' + m.id, m.name + ' (mentor)']).concat(MM.mentees.map(x => ['e' + x.id, x.name + ' (mentee)']));
+function drawNotes() {
+  const pk = $('ntpick'), cur = pk.value || 'm1';
+  pk.innerHTML = `<optgroup label="Mentors">${people().filter(p => p[0][0] === 'm').map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</optgroup><optgroup label="Mentees">${people().filter(p => p[0][0] === 'e').map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</optgroup>`;
+  pk.value = cur; const L = NOTES()[pk.value] || [], ML = pk.value[0] === 'e' ? ((MM.load('mnotes') || {})[pk.value.slice(1)] || []) : [];
+  $('ntl').innerHTML = L.length ? L.map((n, i) => `<li><span class="meta">${new Date(n.t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span><div>${esc(n.text)}</div><button type="button" class="ghost nbtn" data-delnote="${i}" style="margin-top:4px">Delete</button></li>`).join('') : '<li class="meta" style="border-left-color:var(--line)">No staff notes yet.</li>';
+  if (ML.length) $('ntl').innerHTML += ML.map(n => `<li style="border-left-color:var(--olive2)"><span class="meta">Mentor's note (from the mentor demo) · ${new Date(n.t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span><div>${esc(n.text)}</div></li>`).join('');
+}
+$('ntpick').onchange = drawNotes;
+$('ntadd').onclick = () => { const t = $('nttx').value.trim(); if (!t) { $('ntst').textContent = 'Type a note first.'; return; } const N = NOTES(), k = $('ntpick').value; (N[k] = N[k] || []).unshift({ text: t, t: Date.now() }); MM.save('notes', N); $('nttx').value = ''; $('ntst').textContent = 'Saved.'; const a = MM.adm(); MM.admSave(a, `Added a private note on ${people().find(p => p[0] === k)[1]}.`); draw(); };
+function drawBoosts() {
+  const A = MM.adm(), B = A.boost || {}, P = A.prio || {};
+  if (!$('bm').options.length) { $('bm').innerHTML = MM.allMentors.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join(''); $('bu').value = MM.ymd(MM.addDays(MM.today(), 30)); }
+  $('pm').innerHTML = MM.mentees.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  const bl = Object.entries(B);
+  $('bl').innerHTML = bl.length ? bl.map(([id, b]) => { const m = MM.byId(+id), on = MM.boostOf(+id); return m ? `<li><b>${esc(m.name)}</b>: +${b.pts} points ${on ? 'until ' + esc(MM.fmtDate(MM.parseYmd(b.until))) : '<span style="color:var(--red)">(ended)</span>'}${b.why ? '<br><span class="meta">' + esc(b.why) + '</span>' : ''}<br><button type="button" class="ghost nbtn" data-unboost="${id}" style="margin-top:4px">Remove</button></li>` : ''; }).join('') : '<li class="meta" style="border-left-color:var(--line)">No mentor boosts.</li>';
+  const pl = Object.keys(P);
+  $('pl').innerHTML = pl.length ? pl.map(id => `<li><b>${esc(MM.mentees.find(x => x.id == id).name)}</b> goes first in mentors' request lists<br><button type="button" class="ghost nbtn" data-unprio="${id}" style="margin-top:4px">Remove</button></li>`).join('') : '<li class="meta" style="border-left-color:var(--line)">No priority mentees.</li>';
+}
+$('badd').onclick = () => { const a = MM.adm(), id = +$('bm').value, m = MM.byId(id); a.boost = a.boost || {}; a.boost[id] = { pts: +$('bp').value, until: $('bu').value, why: $('bw').value.trim() }; $('bw').value = ''; MM.admSave(a, `Boosted ${m.name} by ${$('bp').value} points until ${$('bu').value || 'further notice'}.`); draw(); };
+$('padd').onclick = () => { const a = MM.adm(), id = +$('pm').value; a.prio = a.prio || {}; a.prio[id] = 1; MM.admSave(a, `Marked ${MM.mentees.find(x => x.id === id).name} as a priority mentee.`); draw(); };
+const DMO = () => [[99, 'You, from the mentor demo']].concat(MM.allMentors.map(m => [m.id, m.name]));
+$('dmpick').innerHTML = DMO().map(([id, n]) => `<option value="${id}">${esc(n)}${MM.smsg(id).length ? ' (' + MM.smsg(id).length + ')' : ''}</option>`).join('');
+$('dmpick').onchange = () => MM.smsgUI('dm', +$('dmpick').value, 'staff');
+MM.smsgUI('dm', 99, 'staff');
+function drawOffice() {
+  const S = MM.sched(), up = S.slots.filter(s => s.t > Date.now() - 36e5);
+  if (!$('ofd').value) $('ofd').value = MM.ymd(MM.addDays(MM.today(), 1));
+  $('ofl').innerHTML = up.map(s => `<tr><td>${MM.fmtSlot(s.t)}</td><td>${s.by ? (s.by === 99 ? 'You, from the mentor demo' : esc(MM.byId(s.by)?.name)) : '<span class="meta">Open</span>'}</td><td>${s.by ? esc(s.topic) : ''}</td><td>${s.by ? `<button type="button" class="ghost sm" data-ofx="${s.id}">Cancel booking</button>` : `<button type="button" class="ghost sm" data-ofdel="${s.id}">Remove</button>`}</td></tr>`).join('') || '<tr><td colspan="4">No times open. Add one above.</td></tr>';
+}
+$('ofadd').onclick = () => { const d = MM.parseYmd($('ofd').value), [h, mi] = ($('oft').value || '11:00').split(':').map(Number); if (!d) return; d.setHours(h, mi, 0, 0); const S = MM.sched(); S.slots.push({ id: 's' + Date.now(), t: d.getTime(), by: null, topic: '' }); MM.save('sched', S); MM.admSave(MM.adm(), `Opened an office hours call at ${MM.fmtSlot(d.getTime())}.`); draw(); };
+function drawApps() {
+  const A = MM.adm(), ck = (ok, t) => `<li style="color:${ok ? 'var(--ok)' : 'var(--red)'}">${ok ? '✓' : '✗'} ${t}</li>`;
+  $('apps').innerHTML = MM.applicants.map(ap => { const st = A.apps[ap.id], c = ap.checks, all = (c.dd214 || !ap.branch) && c.bg && c.refs >= 2 && c.training;
+    return `<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(ap.name)}</h3><span class="meta">applied ${ap.applied} day${ap.applied > 1 ? 's' : ''} ago</span></div><p class="meta" style="margin:4px 0">${esc(MM.svc(ap))}. ${esc(ap.role)}, ${esc(ap.loc)}.</p><p style="margin:4px 0">${esc(ap.bio)}</p>
+    <ul style="list-style:none;padding:0;margin:6px 0;font-size:15px">${ap.branch ? ck(c.dd214, 'DD-214 verified') : ck(false, 'Civilian: needs a veteran sponsor')}${ck(c.bg, 'Background check ' + (c.bg ? 'clear' : 'not back yet'))}${ck(c.refs >= 2, c.refs + ' of 2 references')}${ck(c.training, 'Mentor training ' + (c.training ? 'done' : 'not done'))}</ul>
+    ${st === 'ok' ? `<p class="status ok">Approved. Now a new mentor in every demo. <button type="button" class="ghost sm" data-app="${ap.id}" data-do="undo">Undo</button></p>` : st ? `<p class="status bad">Turned down: ${esc(st.no)}. <button type="button" class="ghost sm" data-app="${ap.id}" data-do="undo">Undo</button></p>` :
+    `<div class="row" style="gap:8px">${all ? '' : '<span class="meta" style="flex-basis:100%">Not every check has passed. Approve only if you have confirmed it another way.</span>'}<button type="button" class="sm" data-app="${ap.id}" data-do="ok">Approve</button><select aria-label="Reason for turning down ${esc(ap.name)}" id="rs${ap.id}" style="width:auto;min-height:36px;padding:2px 6px"><option>Checks not complete</option><option>Not a fit for our mentees</option><option>References did not support</option><option>Background check concern</option></select><button type="button" class="ghost sm" data-app="${ap.id}" data-do="no">Turn down</button></div>`}</div>`; }).join('');
+  const n = A.ann; $('anst').textContent = n ? `Showing now to ${n.aud === 'all' ? 'everyone' : n.aud + 's'}: "${n.text}"` : 'No banner is showing.';
+}
+$('anpost').onclick = () => { const t = $('antx').value.trim(); if (!t) { $('anst').textContent = 'Type a message first.'; return; } const a = MM.adm(); a.ann = { id: Date.now(), text: t, aud: $('anau').value }; MM.admSave(a, `Posted a banner to ${a.ann.aud === 'all' ? 'everyone' : a.ann.aud + 's'}: "${t}"`); MM.drawAnn(); draw(); };
+$('anclr').onclick = () => { const a = MM.adm(); if (!a.ann) return; a.ann = null; MM.admSave(a, 'Took down the announcement banner.'); MM.drawAnn(); draw(); };
+document.querySelector('main').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const a = MM.adm();
+  if (b.dataset.act === 'pause') { const m = MM.byId(+b.dataset.id); a.paused[m.id] = !m.paused; if (!a.paused[m.id]) delete a.paused[m.id]; MM.admSave(a, `${m.paused ? 'Resumed' : 'Paused'} mentor ${m.name}.`); draw(); }
+  else if (b.dataset.act === 'anchor') { const m = MM.byId(+b.dataset.id); a.anchor[m.id] = !m.anchor; MM.admSave(a, `${m.anchor ? 'Removed anchor status from' : 'Made anchor mentor:'} ${m.name}.`); draw(); }
+  else if (b.dataset.match) { const x = MM.mentees.find(y => y.id == $('mpick').value), m = MM.byId(+b.dataset.match); a.matches.push({ mentee: x.id, mentor: m.id, t: Date.now() }); MM.admSave(a, `Matched ${x.name} with ${m.name} by hand.`); draw(); }
+  else if (b.dataset.app) { const ap = MM.applicants.find(x => x.id == b.dataset.app);
+    if (b.dataset.do === 'ok') { a.apps[ap.id] = 'ok'; MM.admSave(a, `Approved mentor application from ${ap.name}.`); }
+    else if (b.dataset.do === 'no') { const why = $('rs' + ap.id).value; a.apps[ap.id] = { no: why }; MM.admSave(a, `Turned down ${ap.name}: ${why}.`); }
+    else { delete a.apps[ap.id]; a.matches = a.matches.filter(y => y.mentor !== ap.id); MM.admSave(a, `Reopened the application from ${ap.name}.`); const i = MM.allMentors.indexOf(ap); if (i >= 0) { MM.allMentors.splice(i, 1); MM.applyAdmin(); } }
+    draw(); }
+  else if (b.dataset.pair) { const k = b.dataset.pair, nm = JSON.parse($('prs').dataset.names)[k]; a.pairs = a.pairs || {}; const x = a.pairs[k] = a.pairs[k] || {};
+    if (b.dataset.do === 'nudge') { x.nudged = 1; MM.admSave(a, `Sent a check-in nudge to ${nm}.`); } else if (b.dataset.do === 'met') { x.met = 1; x.nudged = 0; MM.admSave(a, `Logged a meeting for ${nm}.`); } else { x.closed = 1; MM.admSave(a, `Closed the pair ${nm}.`); } draw(); }
+  else if (b.dataset.sf) { a.safety = a.safety || {}; a.safety[b.dataset.sf] = b.dataset.do; MM.admSave(a, `Safety report closed: ${b.dataset.do}.`); draw(); }
+  else if (b.dataset.note) { $('ntpick').value = b.dataset.note; drawNotes(); $('nth').scrollIntoView(); $('nttx').focus({ preventScroll: true }); }
+  else if (b.dataset.delnote) { const N = NOTES(), k = $('ntpick').value; N[k].splice(+b.dataset.delnote, 1); MM.save('notes', N); MM.admSave(a, `Deleted a private note on ${people().find(p => p[0] === k)[1]}.`); draw(); }
+  else if (b.dataset.unboost) { const m = MM.byId(+b.dataset.unboost); delete a.boost[b.dataset.unboost]; MM.admSave(a, `Removed the boost for ${m.name}.`); draw(); }
+  else if (b.dataset.unprio) { delete a.prio[b.dataset.unprio]; MM.admSave(a, `Removed priority for ${MM.mentees.find(x => x.id == b.dataset.unprio).name}.`); draw(); }
+  else if (b.dataset.ofx || b.dataset.ofdel) { const S = MM.sched(), sl = S.slots.find(x => x.id === (b.dataset.ofx || b.dataset.ofdel));
+    if (b.dataset.ofx) { MM.smsgAdd(sl.by, 'staff', `We had to cancel your call on ${MM.fmtSlot(sl.t)}. Please pick another time.`); sl.by = null; sl.topic = ''; MM.admSave(a, `Canceled a booked call on ${MM.fmtSlot(sl.t)}.`); }
+    else { S.slots = S.slots.filter(x => x !== sl); MM.admSave(a, `Removed the open call time ${MM.fmtSlot(sl.t)}.`); }
+    MM.save('sched', S); draw(); MM.smsgUI('dm', +$('dmpick').value, 'staff'); }
+  else if (b.dataset.unmatch) { const x = MM.mentees.find(y => y.id == b.dataset.unmatch); a.matches = a.matches.filter(y => y.mentee !== x.id); MM.admSave(a, `Undid the staff match for ${x.name}.`); draw(); }
+});
+document.querySelector('main').addEventListener('change', e => { const t = e.target; if (t.dataset.act !== 'cap') return; const a = MM.adm(), m = MM.byId(+t.dataset.id); a.cap[m.id] = +t.value; MM.admSave(a, `Set ${m.name} to ${t.value} mentee slot${t.value == 1 ? '' : 's'}.`); draw(); });
+$('q').oninput = draw; $('sort').onchange = draw;
+MM.onRole.push(() => draw());
+draw();
+}
+MM.locPanel('locp', { key: 'adm', mentor: 1, dest: 'San Antonio, TX' });
+</script>
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Change log</title>
+<meta name="claude:search" content="Change log for the Military Mentors demo site: every feature added, the files it touched, and how to remove it. Tick the ones to remove and copy a list.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<style>
+.cl{display:grid;gap:12px;margin-top:16px}
+.cl .card{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.cl .card.rm{outline:2px solid #b3122a}
+.cl h3{margin:0 0 4px}
+.cl .meta{font-size:14px;color:var(--mute)}
+.cl code{font-size:13px;background:var(--sand2);padding:1px 5px;border-radius:3px;word-break:break-word}
+.cl input{width:24px;height:24px;margin-top:4px}
+.cl .how{margin-top:6px;font-size:15px}
+#out{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace}
+</style>
+<header class="hero band"><div class="wrap">
+<h1>Change log: everything added, and how to take it out</h1>
+<p>Every feature and fix on this site is listed here, newest last. Tick anything you'd like removed, then copy the list and send it to Claude.</p>
+</div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this page</span>
+<h2 id="how">Tick what you want gone, then copy the list</h2>
+<ol>
+<li>Read each entry: what it does, which files it touched, and how to remove it.</li>
+<li>Tick the box on any entry you want removed. Your ticks are saved in this browser.</li>
+<li>Press <b>Copy removal list</b> and paste it into the chat with Claude.</li>
+</ol>
+</div></section>
+<main class="band"><div class="wrap">
+<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">All changes <span id="cnt" class="meta"></span></h2>
+<div class="row"><button id="copy" type="button">Copy removal list</button><button id="clear" type="button" style="background:transparent;color:var(--olive2);border-color:var(--olive2)">Clear ticks</button></div></div>
+<label for="out" class="meta" style="display:block;margin-top:12px">Your removal list</label>
+<textarea id="out" readonly placeholder="Nothing ticked yet"></textarea>
+<div id="cl" class="cl" aria-live="polite"></div>
+</div></main>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+(async () => {
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let items = [];
+try { items = await (await fetch('changelog.json')).json(); } catch (e) { document.getElementById('cl').textContent = 'Could not load the change log.'; return; }
+let picked = new Set(MM.load('rm') || []);
+const out = document.getElementById('out');
+function sync() {
+  MM.save('rm', [...picked]);
+  const sel = items.filter(i => picked.has(i.id));
+  out.value = sel.length ? 'Please remove these from the Military Mentors site:\n' + sel.map(i => `- ${i.id} ${i.title}`).join('\n') : '';
+  document.getElementById('cnt').textContent = `(${items.length} entries, ${sel.length} ticked)`;
+  document.querySelectorAll('.cl .card').forEach(c => c.classList.toggle('rm', picked.has(c.dataset.id)));
+}
+document.getElementById('cl').innerHTML = items.map(i => `<div class="card" data-id="${i.id}"><input type="checkbox" id="k${i.id}" ${picked.has(i.id) ? 'checked' : ''} aria-describedby="w${i.id}"><div><h3><label for="k${i.id}">${i.id}. ${esc(i.title)}</label></h3><div class="meta">${esc(i.round)}</div><p id="w${i.id}" style="margin:6px 0">${esc(i.what)}</p><div class="meta">Files: ${i.files.map(f => `<code>${esc(f)}</code>`).join(' ')}</div><p class="how"><b>To remove:</b> ${esc(i.remove)}</p></div></div>`).join('');
+document.querySelectorAll('.cl input').forEach(b => b.onchange = () => { const id = b.id.slice(1); b.checked ? picked.add(id) : picked.delete(id); sync(); });
+document.getElementById('copy').onclick = async e => { if (!out.value) { e.target.textContent = 'Tick something first'; setTimeout(() => e.target.textContent = 'Copy removal list', 1500); return; } try { await navigator.clipboard.writeText(out.value); e.target.textContent = 'Copied'; } catch { out.select(); e.target.textContent = 'Press Ctrl+C to copy'; } setTimeout(() => e.target.textContent = 'Copy removal list', 2000); };
+document.getElementById('clear').onclick = () => { picked.clear(); document.querySelectorAll('.cl input').forEach(b => b.checked = false); sync(); };
+sync();
+})();
+</script>
+</body></html>

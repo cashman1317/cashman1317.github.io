@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job code translator</title>
+<meta name="claude:search" content="A tool that translates a military job code (MOS, rating or AFSC) into civilian job titles, resume skills and certifications, with mentors who did similar work. Type a code like 92Y or a word like medic. Similar to a military skills translator or crosswalk.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<header class="hero band"><div class="wrap"><h1>Translate your job code</h1><p>Enter your MOS, rating or AFSC to see civilian job titles that use the same experience, the skills to put on a resume, and certifications worth getting.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this tool</span>
+<h2 id="how">Type a code or a job name</h2>
+<ol>
+<li>Type your military job code, such as <b>92Y</b>, <b>HM</b>, <b>3P0X1</b>, <b>0311</b> or <b>5C0X1</b>, or words such as <b>supply</b> or <b>medic</b>. Matches appear as you type. Air Force and Space Force codes work with or without the skill level (3D152 or 3D1X2).</li>
+<li>Pick a match to see civilian job titles, resume skills and certifications.</li>
+<li>Press <b>Use these skills on my resume</b> to open the resume check, or find mentors who did similar work.</li>
+<li>Codes that were retired since 2000 are included and marked, so older veterans can find theirs too.</li>
+</ol>
+<p class="sample" style="margin-top:10px">Covers every job code in all six branches (Army, Navy, Air Force, Marine Corps, Coast Guard and Space Force): <span id="count">about 7,800</span> codes from the Defense Department's official military-to-civilian crosswalk, published by <a href="https://www.onetcenter.org/crosswalks.html#military">O*NET</a> (July 2024 file). 64 common codes also have hand-picked resume skills and certifications. Certifications are suggestions: check your service's COOL site for which ones it pays for.</p>
+</div></section>
+<main class="band"><div class="wrap two">
+<aside class="card"><label for="q" style="margin-top:0">Job code or job name</label><input id="q" placeholder="For example 92Y or medic" autocomplete="off">
+<label for="br">Branch</label><select id="br"><option value="">All branches</option><option>Army</option><option>Navy</option><option>Air Force</option><option>Marine Corps</option><option>Coast Guard</option><option>Space Force</option></select>
+<label style="font-weight:400;display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="old" checked style="width:auto;min-height:0"> Include retired codes</label>
+<div id="hits" style="margin-top:12px;display:grid;gap:6px"></div></aside>
+<section id="out" aria-live="polite"></section>
+</div></main>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = MM.esc;
+let CODES = [], pick = MM.load('xlate') || 'Army|92Y';
+const FS = { logistics: ['Inventory control', 'Supply chain coordination', 'Logistics planning', 'Asset accountability'], intel: ['Data analysis', 'Research and reporting', 'Briefing leaders', 'Security clearance'], comms: ['Network troubleshooting', 'IT support', 'Systems administration', 'Cybersecurity basics'], maint: ['Preventive maintenance', 'Troubleshooting', 'Safety compliance', 'Technical manuals'], medical: ['Patient care', 'Emergency response', 'Medical records', 'Infection control'], aviation: ['Aircraft maintenance', 'Flight operations', 'Quality inspection', 'Safety procedures'], combat: ['Team leadership', 'Training and coaching', 'Risk management', 'Operations planning'], admin: ['Records management', 'Customer service', 'Scheduling', 'Policy and compliance'], police: ['Security operations', 'Incident response', 'Investigations', 'Emergency management'] };
+const norm = s => s.toUpperCase().replace(/\s+/g, '').replace(/^(\d[A-Z]\d)\d(\d)[A-Z]?$/, '$1X$2').replace(/^(\d\d[A-Z])\d[A-Z]?$/, '$1X');
+function hits() {
+  const raw = $('q').value.trim(), q = raw.toLowerCase(), qn = norm(raw).toLowerCase(), b = $('br').value, old = $('old').checked;
+  const rank = c => { const k = c.code.toLowerCase(); return k === q || k === qn ? 0 : k.startsWith(q) || k.startsWith(qn) ? 1 : new RegExp('\\b' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(c.title.toLowerCase()) ? 2 : c.title.toLowerCase().startsWith(q) ? 2.6 : c.title.toLowerCase().includes(q) ? 3 : 4; };
+  const L = q ? CODES.filter(c => (!b || c.branch === b || (b === 'Space Force' && c.sf)) && (old || !c.ended) && (rank(c) < 4 || c.jobs.some(j => j.toLowerCase().includes(q)))).map(c => [rank(c) + (c.ended ? .5 : 0) - (c.famSkills ? 0 : .3), c]).sort((x, y) => x[0] - y[0]).map(x => x[1]) : CODES.filter(c => !c.famSkills && (!b || c.branch === b || (b === 'Space Force' && c.sf)));
+  $('hits').innerHTML = L.slice(0, 12).map(c => `<button class="ghost" data-c="${esc(c.k)}" style="justify-content:flex-start;text-align:left"><span><b>${esc(c.code)}</b>&nbsp;${esc(c.title)} <span class="meta">· ${esc(c.branch)}${c.sf ? ', Space Force' : ''}${c.ended ? ' · retired ' + c.ended : ''}</span></span></button>`).join('') + (L.length > 12 ? `<p class="meta" style="margin:4px 0 0">${(L.length - 12).toLocaleString()} more. Type more of the code or pick a branch to narrow it.</p>` : '') || (q ? `<p>No listed code matches “${esc(q)}”. ${MM.guessFam(q) ? 'Showing a related job family.' : ''}</p>` : '');
+  if (!L.length && q) { const f = MM.guessFam(q); if (f) show({ code: q.toUpperCase(), branch: '', title: MM.opts.fam[f], family: f, jobs: MM.civ[f], skills: [], certs: [], guess: true }); }
+}
+function show(c) {
+  const ms = MM.mentors.filter(m => m.fam === c.family).slice(0, 3);
+  $('out').innerHTML = `<h2>${esc(c.code)}${c.title ? ': ' + esc(c.title) : ''}</h2><p class="meta">${c.guess ? 'Not in the official list. Based on the job family it sounds like.' : esc(c.branch) + (c.sf ? ' and Space Force' : '') + (c.lv ? ' · ' + esc(c.lv) : '') + ' · job family: ' + esc(MM.opts.fam[c.family]) + (c.dod ? ' · DoD group: ' + esc(c.dod) : '')}</p>${c.ended ? `<p class="notice" style="padding:10px 14px">This code was retired in ${c.ended}. The civilian matches still apply to the work you did.</p>` : ''}
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start">
+  <div class="card"><h3>Civilian job titles</h3><ul style="padding-left:1.2em;margin:0">${c.jobs.map(j => `<li>${esc(j)}</li>`).join('')}</ul>${c.famJobs ? '<p class="meta" style="margin-top:8px">The official crosswalk links this code only to military jobs, so these come from its job family.</p>' : c.onet ? '<p class="meta" style="margin-top:8px">From the official O*NET military crosswalk.</p>' : ''}</div>
+  ${c.skills.length ? `<div class="card"><h3>${c.famSkills ? 'Common skills in this job family' : 'Skills for your resume'}</h3><div class="chips">${c.skills.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div></div>` : ''}
+  ${c.certs.length ? `<div class="card"><h3>Certifications to consider</h3><ul style="padding-left:1.2em;margin:0">${c.certs.map(s => `<li>${esc(s)}</li>`).join('')}</ul><p class="meta" style="margin-top:8px">Your service's Credentialing Opportunities On-Line (COOL) program may pay for these while you serve.</p></div>` : ''}
+  </div>
+  ${ms.length ? `<h3 style="margin-top:20px">Mentors who did similar work</h3><div class="grid">${ms.map(m => MM.mentorCard({ m, reasons: [], total: 0, open: m.cap - m.load }, '', { resp: false })).join('')}</div>` : ''}
+  <div class="row" style="margin-top:16px"><button type="button" id="cp" class="ghost">Copy titles and skills</button><span id="cpm" class="meta" aria-live="polite"></span><a class="btn" href="resume.html">Use these skills on my resume</a><a class="btn" href="shortlist.html" style="background:transparent;color:var(--olive2)">Find a mentor</a><a class="btn" href="https://www.onetonline.org/crosswalk/MOC" style="background:transparent;color:var(--olive2)">O*NET military crosswalk</a><a class="btn" href="https://www.cool.osd.mil/" style="background:transparent;color:var(--olive2)">COOL credentialing</a></div>`;
+  $('cp').onclick = async () => { const txt = `${c.code}${c.title ? ' (' + c.title + ')' : ''}\nCivilian job titles: ${c.jobs.join(', ')}` + (c.skills.length ? `\nSkills: ${c.skills.join(', ')}` : '') + (c.certs.length ? `\nCertifications to consider: ${c.certs.join(', ')}` : ''); try { await navigator.clipboard.writeText(txt); $('cpm').textContent = 'Copied. Paste it into your resume or a note.'; } catch { $('cpm').textContent = 'Copy was blocked by the browser.'; } };
+}
+document.addEventListener('click', e => { const c = e.target.closest('[data-c]')?.dataset.c; if (c) { pick = c; MM.save('xlate', c); show(CODES.find(x => x.k === c)); } });
+$('q').oninput = hits; $('br').onchange = hits; $('old').onchange = hits;
+/* Full list from the official crosswalk (change log C46), merged with the 64 hand-picked codes in job-codes.json. */
+Promise.all([fetch('job-codes.json').then(r => r.json()), fetch('job-codes-all.json').then(r => r.json()).catch(() => null)]).then(([cur, all]) => {
+  const M = new Map();
+  if (all) for (const [code, bi, title, lv, fam, ji, dod, ended] of all.codes) {
+    const jobs = ji.map(i => all.jobTitles[i]), famJobs = !jobs.length;
+    M.set(all.branches[bi % 10] + '|' + code, { k: all.branches[bi % 10] + '|' + code, code, branch: all.branches[bi % 10], sf: bi >= 10, title, lv: lv.split('').map(i => all.levels[i]).filter(Boolean).join(', '), family: fam, jobs: famJobs ? (MM.civ[fam] || []) : jobs, famJobs, onet: !famJobs, skills: FS[fam] || [], famSkills: true, certs: [], dod, ended });
+  }
+  for (const c of cur.codes) { const k = c.branch + '|' + c.code, o = M.get(k); M.set(k, Object.assign({}, o || {}, c, { k, famSkills: false, famJobs: false, onet: false, jobs: o && o.onet ? [...new Set(c.jobs.concat(o.jobs))].slice(0, 7) : c.jobs })); }
+  CODES = [...M.values()];
+  $('count').textContent = CODES.length.toLocaleString();
+  hits(); show(CODES.find(x => x.k === pick || x.code === pick) || CODES[0]);
+}).catch(() => { $('out').textContent = 'Could not load the job code list.'; });
+}
+</script>
+</body></html>
