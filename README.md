@@ -16,11 +16,14 @@ Personal website of **Connor Ashman**, built with plain HTML, CSS and JavaScript
 | `my_website/` | Redirects from the old URLs to their new pages |
 | `assets/` | Shared styles (`site.css`), header/footer/menu (`site.js`) and icon |
 | `404.html` | Page-not-found page |
+| `sitemap.xml`, `robots.txt` | Help search engines find every page |
 
 ## Editing
 
 - **Menu, header or footer:** edit `assets/site.js` once and every page updates.
-- **Colors and fonts:** the variables at the top of `assets/site.css`.
+- **Colors and fonts:** the variables at the top of `assets/site.css` (dark theme), and the `[data-theme="light"]` block for light mode.
+- **Link preview image:** `assets/og-image.png` (1200×630) is what LinkedIn, iMessage and others show when the site is shared.
+- **New page:** also add it to `sitemap.xml`.
 - **Projects list:** add titles, summaries, tags or live links in `projects/projects.json`.
 - **New page:** copy any page's `<head>`, keep the `<script src="/assets/site.js">` line at the end of `<body>`.
 
