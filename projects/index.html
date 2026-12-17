@@ -143,7 +143,7 @@
         <p>${esc(p.summary) || "<em>No description yet.</em>"}</p>
         ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
         <div class="meta">${p.updated ? `<span>Updated ${ago(p.updated)}</span>` : ""}${p.stars ? `<span>★ ${p.stars}</span>` : ""}</div>
-        <div class="links">${live ? `<a class="btn p" href="${esc(live)}" target="_blank" rel="noopener">Live site ↗</a>` : ""}
+        <div class="links">${live ? `<a class="btn p" href="${esc(live)}" target="_blank" rel="noopener">${esc(p.liveLabel || "Live site")} ↗</a>` : ""}
           ${repo ? `<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">Code</a>` : ""}</div>
       </article>`;
     }).join("") : `<div class="empty">No projects match that search.</div>`;
