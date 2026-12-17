@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transition timeline</title>
+<meta name="claude:search" content="A timeline of military-to-civilian transition milestones counted back from your separation date, from two years out to a year after: TAP, certifications, resume, GI Bill transfer, SkillBridge, VA claims, TRICARE, FEDVIP and VGLI, with a marker for today. Like a countdown plan or Gantt-style checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<style>
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl:before{content:"";position:absolute;left:7.2em;top:0;bottom:0;width:4px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:6.4em 2em minmax(0,1fr);gap:0 0;align-items:start;padding:10px 0}
+.tl .when{font:700 18px/1.1 "Barlow Condensed",sans-serif;text-align:right;padding-right:6px}
+.tl .when small{display:block;font:13px Barlow,sans-serif;color:var(--mute)}
+.tl .dot{width:18px;height:18px;border-radius:50%;background:var(--card);border:4px solid var(--olive2);margin:2px auto 0;position:relative;z-index:1}
+.tl li.past .dot{background:var(--olive2)}
+.tl li.now .dot{border-color:var(--red);background:var(--red)}
+.tl li.sep .dot{width:26px;height:26px;border-color:var(--red)}
+.tl li.past .body{opacity:.6}
+.tl h3{font-size:20px;margin:0 0 2px}
+.tl p{margin:0;font-size:15px}
+.nowline{font-weight:700;color:var(--red)}
+</style>
+<header class="hero band"><div class="wrap"><h1>Your transition timeline</h1><p>Every milestone from two years out to your first year as a civilian, counted back from your separation date: when to start TAP, apply for SkillBridge, draft your resume, start the job search and file for benefits.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this timeline</span>
+<h2 id="how">Enter your date and read from the top</h2>
+<ol>
+<li>Enter your separation or retirement date. The <a href="benefits.html">benefits checklist</a> uses the same date.</li>
+<li>Milestones already behind you are faded, the ones happening now are red, and "Today" shows where you are.</li>
+<li>Each milestone links to the tool on this site that helps with it, such as the resume check or the job code translator.</li>
+<li>Press <b>Copy as a list</b> to paste the dates into your calendar, notes or an email.</li>
+</ol>
+<p class="sample" style="margin-top:10px">Required dates come from official TAP, SkillBridge, VA and TRICARE rules. The rest are suggested timing.</p>
+</div></section>
+<main class="band"><div class="wrap">
+<div class="card row" style="gap:16px 24px;align-items:flex-end"><div><label for="d" style="margin-top:0">Separation or retirement date</label><input id="d" type="date" style="width:auto"></div>
+<label style="font-weight:400;margin:0"><input type="checkbox" id="ret" style="width:auto;min-height:0"> I'm retiring</label>
+<button id="copy" class="ghost">Copy as a list</button><button id="prt" type="button" class="ghost">Print or save as PDF</button><span id="cmsg" class="meta" aria-live="polite"></span></div>
+<p id="sampleNote" class="sample"></p>
+<p id="left" class="status" style="font-size:20px"></p>
+<ol id="tl" class="tl"></ol>
+</div></main>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = MM.esc;
+const M = r => [
+  r && [-730, 'Start your transition planning and TAP', 'Retirees should start about two years out: pre-separation counseling, a budget for life on retired pay, and where you want to live.', 'Required', ''],
+  [-548, 'Explore civilian careers', 'Translate your job code into civilian titles, and talk to people who work in the fields that interest you.', 'Suggested', 'translator.html', 'Job code translator'],
+  [-365, 'TAP counseling deadline', 'Pre-separation counseling, the first step of TAP, must happen no later than 365 days before you leave.', 'Required', 'benefits.html', 'Benefits checklist'],
+  [-365, 'Get a mentor', 'Someone who has made the same move can help you pick a direction while you still have time to prepare.', 'Suggested', 'shortlist.html', 'Find a mentor'],
+  [-300, 'Earn certifications while you still serve', 'Your service\'s COOL program may pay for certifications in your field.', 'Suggested', 'translator.html', 'See certifications for your code'],
+  [-270, 'Draft your civilian resume', 'Translate military terms, add numbers to your results, and get your mentor to review it.', 'Suggested', 'resume.html', 'Resume check'],
+  [-240, 'Decide on your GI Bill transfer', 'Transfers to family must be requested while you are still serving, so decide well before you leave.', 'Required before you leave', 'benefits.html', 'Benefits checklist'],
+  [-210, 'Ask your commander about SkillBridge', 'Line up an internship and get approval from your first O-4 or higher commander before the 180-day mark.', 'Suggested', ''],
+  [-180, 'SkillBridge can start', 'The earliest you can begin a SkillBridge internship.', 'Required timing', 'https://skillbridge.osd.mil/', 'DoD SkillBridge'],
+  [-180, 'VA early disability claim window opens', 'Benefits Delivery at Discharge: file between 180 and 90 days before you leave.', 'Required timing', 'https://www.va.gov/disability/how-to-file-claim/when-to-file/pre-discharge-claim/', 'VA.gov'],
+  [-150, 'Start the job search in earnest', 'Apply, network and do informational interviews. Practice interviews with your mentor.', 'Suggested', 'workspace.html', 'Mentor workspace'],
+  [-90, 'VA early claim window closes', 'Last day to file through Benefits Delivery at Discharge.', 'Required', 'https://www.va.gov/disability/how-to-file-claim/when-to-file/pre-discharge-claim/', 'VA.gov'],
+  r && [-31, 'FEDVIP dental and vision enrollment opens', 'You can enroll from 31 days before to 60 days after retiring.', 'Required timing', 'https://www.benefeds.gov/', 'BENEFEDS'],
+  [0, 'Separation day', 'Get your DD-214 and check it for mistakes before you sign.', '', ''],
+  r && [60, 'FEDVIP enrollment closes', 'Miss it and you wait for open season in November.', 'Required', 'https://www.benefeds.gov/', 'BENEFEDS'],
+  r && [90, 'TRICARE enrollment deadline', 'Enroll in a TRICARE plan within 90 days of retiring to avoid a gap in coverage.', 'Required', 'https://tricare.mil/retiring', 'TRICARE'],
+  [240, 'VGLI without a health review ends', 'Apply for Veterans Group Life Insurance by now to skip the health questions.', 'Required', 'https://www.va.gov/life-insurance/options-eligibility/vgli/', 'VA.gov'],
+  [365, 'VA disability claim backdating ends', 'Claims VA gets within 1 year can start as early as the day after you separated.', 'Required', 'https://www.va.gov/disability/effective-date/', 'VA.gov'],
+  [485, 'Last day to apply for VGLI', '1 year and 120 days after you leave.', 'Required', 'https://www.va.gov/life-insurance/options-eligibility/vgli/', 'VA.gov']
+].filter(Boolean);
+let S = MM.sep();
+function items() { const sep = MM.parseYmd(S.date); return M(S.retiring).map(([o, t, d, k, u, ul]) => ({ o, t, d, k, u, ul, at: MM.addDays(sep, o) })); }
+const rel = o => o === 0 ? 'Day 0' : Math.abs(o) >= 60 ? `${Math.round(Math.abs(o) / 30.4)} mo ${o < 0 ? 'before' : 'after'}` : `${Math.abs(o)} days ${o < 0 ? 'before' : 'after'}`;
+function draw() {
+  $('d').value = S.date; $('ret').checked = S.retiring;
+  $('sampleNote').textContent = S.sample ? 'The date shown is a sample about 200 days from today. Enter your own.' : '';
+  const today = MM.today(), sep = MM.parseYmd(S.date), L = items(), dl = Math.round((sep - today) / 864e5);
+  $('left').textContent = dl > 0 ? `${dl} days until you leave` : dl === 0 ? 'Today is your separation day' : `${-dl} days since you left`;
+  let html = '', placed = false;
+  L.forEach((x, i) => {
+    if (!placed && x.at > today) { placed = true; html += `<li class="now"><div class="when nowline">Today</div><div class="dot"></div><div class="body nowline">${MM.fmtDate(today)}</div></li>`; }
+    const nx = L[i + 1], past = x.at < today, now = !past && (x.at - today) / 864e5 <= 30;
+    html += `<li class="${past ? 'past' : now ? 'now' : ''} ${x.o === 0 ? 'sep' : ''}"><div class="when">${x.at.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}<small>${x.at.getFullYear()} · ${rel(x.o)}</small></div><div class="dot"></div><div class="body"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><p class="meta">${x.k ? esc(x.k) : ''}${x.u ? `${x.k ? ' · ' : ''}<a href="${x.u}">${esc(x.ul)}</a>` : ''}</p></div></li>`;
+  });
+  if (!placed) html += `<li class="now"><div class="when nowline">Today</div><div class="dot"></div><div class="body nowline">${MM.fmtDate(today)}</div></li>`;
+  $('tl').innerHTML = html;
+}
+$('d').onchange = () => { if ($('d').value) { S = { ...S, date: $('d').value, sample: false }; MM.setSep(S); draw(); } };
+$('ret').onchange = () => { S = { ...S, retiring: $('ret').checked, sample: false }; MM.setSep(S); draw(); };
+$('copy').onclick = async () => { const t = items().map(x => `${MM.fmtDate(x.at)}: ${x.t}`).join('\n'); try { await navigator.clipboard.writeText(t); $('cmsg').textContent = 'Copied.'; } catch (e) { $('cmsg').textContent = 'Copy is blocked here. Select the timeline text instead.'; } };
+draw();
+}
+document.getElementById('prt').onclick = () => print();
+</script>
+</body></html>

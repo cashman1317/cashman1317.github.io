@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cohort groups demo</title>
+<meta name="claude:search" content="A clickable demo of mentoring cohorts for recently retired service members. Visitors pick a 12-week track such as federal hiring or starting a business, join a small group with one or two mentors, and step through six sessions two weeks at a time. Resembles a course schedule or bootcamp sign-up page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html" aria-current="page">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<header class="hero band"><div class="wrap"><h1>Proposal C: Cohort groups</h1><p>New retirees join a group of 4 to 6 people with one or two mentors for a 12-week program built around a shared goal, much like a squad or fire team. Nobody is left out, but it needs staff to run scheduled programs.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this demo</span>
+<h2 id="how">You are a service member who just retired, joining a group</h2>
+<ol>
+<li>Look over the tracks below. Each one starts on a set date, has a few seats left, and is led by one or two mentors.</li>
+<li>Press <b>Join this cohort</b> on the track that fits your goal. You pick a track, not a person.</li>
+<li>Your cohort page opens with your group, your mentors and the 6-session plan. Press <b>Move ahead 2 weeks</b> to step through the program.</li>
+<li>At week 12, choose whether to continue one-on-one with your cohort mentor, ask for a different mentor, or finish.</li>
+<li>Press <b>Start over</b> at any time to reset the demo.</li>
+<li>Switch <b>Viewing as</b> at the top to <b>Mentor</b> to see the cohort leader's page, or <b>Admin</b> to see seats and waitlists for every track.</li>
+</ol>
+<p class="sample" style="margin-top:10px">All mentors and group members are fictional sample people. Nothing you type is sent anywhere.</p>
+</div></section>
+<main class="band"><div class="wrap">
+<div id="pick" data-v="mentee">
+<h2>Tracks starting soon</h2>
+<p>Cohorts open every month. Each group meets by video every 2 weeks, with a group chat in between.</p>
+<div id="tracks" class="grid"></div>
+</div>
+<div id="mine" data-v="mentee" hidden>
+<div class="row" style="justify-content:space-between"><h2 id="mt" style="margin:0"></h2><button id="reset" class="ghost">Start over</button></div>
+<p id="mwhen" class="meta"></p>
+<div class="grid" style="margin-top:12px">
+<div class="card"><h3>Your mentors</h3><div id="ments"></div></div>
+<div class="card"><h3>Your group</h3><div id="peers"></div></div>
+</div>
+<h3 style="margin-top:24px">Program plan <span id="wk" class="meta"></span></h3>
+<div class="bar" style="height:12px;margin-bottom:12px"><i id="prog"></i></div>
+<ol id="sess" style="padding-left:1.2em;display:grid;gap:8px"></ol>
+<div class="row" style="margin-top:12px"><button id="adv">Move ahead 2 weeks</button></div>
+<div id="chat" class="card" style="margin-top:20px"></div>
+<div id="end" style="margin-top:20px"></div>
+</div>
+<section id="lead" data-v="mentor" style="margin-top:32px"><span class="vtag">Mentor</span><h2>You lead: Operations and supply chain cohort</h2>
+<p>Signed in as Dana Whitfield. Take attendance at each session and post to the group chat.</p>
+<div class="grid" style="align-items:start"><div class="card"><h3>Next session: <span id="lnext"></span></h3><div id="att"></div><div class="row" style="margin-top:10px"><button id="lsave">Save attendance and move to the next session</button></div><p id="lmsg" class="meta" aria-live="polite"></p></div>
+<div class="card"><h3>Group chat</h3><div id="lchat" class="log" style="margin-bottom:10px"></div><label for="lpost">Post to the group</label><div class="row"><input id="lpost" style="flex:1 1 200px" placeholder="For example: Great work tonight. Homework is one civilian bullet."><button id="lsend">Post</button></div></div></div></section>
+<section data-v="staff" style="margin-top:32px"><span class="vtag">Admin</span><h2>Seats and waitlists</h2><div class="scroll"><table class="stack"><thead><tr><th>Track</th><th>Mentors</th><th>Seats filled</th><th>Waitlist</th><th>Next start</th></tr></thead><tbody id="seats"></tbody></table></div><p class="meta">A full track moves people to the next start, so nobody is declined. Waitlists over 6 mean staff should open another group or recruit a co-lead.</p></section>
+</div></main>
+<section class="band howto"><div class="wrap grid">
+<div><h3>Works well for</h3><p>Getting everyone placed, building peer support, and stretching a small mentor pool. One mentor serves about 5 people instead of 1.</p></div>
+<div><h3>Weak spots</h3><p>Less personal, fixed schedules, and staff have to build the tracks and run the start dates.</p></div>
+<div><h3>Rules in this demo</h3><p>4 to 6 mentees per cohort, 1 or 2 mentors, 6 sessions over 12 weeks. Nobody can be declined: if a cohort is full you join the next one.</p></div>
+</div></section>
+<section class="band" data-v="mentor staff" style="border-top:1px solid var(--line)"><div class="wrap" id="locp"></div></section>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const tracks = [
+  { k: 'fed', name: 'Federal hiring', blurb: 'USAJOBS, federal resumes, veterans preference and the GS scale.', ments: [4, 13], seats: 2, eve: 'Tuesdays, 7 pm Eastern' },
+  { k: 'def', name: 'Defense contracting', blurb: 'Cleared jobs, primes and subcontractors, and turning a clearance into offers.', ments: [8, 2], seats: 1, eve: 'Wednesdays, 7 pm Eastern' },
+  { k: 'biz', name: 'Starting a business', blurb: 'Business plans, SBA and Boots to Business, and first customers.', ments: [6], seats: 4, eve: 'Saturdays, 10 am Eastern' },
+  { k: 'gi', name: 'Using the GI Bill', blurb: 'Choosing a school or certification and using your benefits well.', ments: [5, 12], seats: 3, eve: 'Sundays, 4 pm Eastern' },
+  { k: 'tech', name: 'Tech careers', blurb: 'Cyber, networking and data roles, certifications and SkillBridge.', ments: [3, 16], seats: 0, eve: 'Thursdays, 8 pm Eastern' },
+  { k: 'ops', name: 'Operations and supply chain', blurb: 'Translating logistics and leadership into operations roles.', ments: [1, 17], seats: 3, eve: 'Mondays, 7 pm Central' }
+];
+const agenda = ['Translating your military experience', 'Building a civilian resume', 'Networking and LinkedIn', 'Interviews and telling your story', 'Salary and negotiating offers', 'Your first 90 days in a civilian job'];
+const peers = [['Alex R.', 'Army, 21 years, aviation maintenance'], ['Jordan M.', 'Navy, 20 years, logistics specialist'], ['Sam T.', 'Air Force, medical retirement, security forces'], ['Chris P.', 'Marine Corps, 24 years, communications']];
+const chats = ['Alex R.: Anyone else still on terminal leave? I have 60 days left.', 'Dana (mentor): Homework for next time: rewrite one bullet from your evals in plain civilian words.', 'Jordan M.: Got my first interview from the networking session!', 'Sam T.: Thanks all. The salary session helped me ask for 12% more.', 'Chris P.: Started my new job Monday. Keeping this chat going?'];
+const firstMon = (k) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + k); while (d.getDay() !== 1) d.setDate(d.getDate() + 1); return d; };
+const fmt = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+const add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+let S = MM.load('coh') || { t: null, wk: 0, next: 0, end: null };
+function draw() {
+  $('pick').hidden = !!S.t; $('mine').hidden = !S.t;
+  if (!S.t) {
+    $('tracks').innerHTML = tracks.map(t => {
+      const full = !t.seats, start = firstMon(full ? 2 : 1);
+      return `<article class="card"><h3>${t.name}</h3><p style="font-size:15px">${t.blurb}</p>
+      <div class="meta">Starts ${fmt(start)} · ${t.eve}</div>
+      <div class="chips">${t.ments.map(i => `<span class="chip">${MM.esc(MM.byId(i).name)}</span>`).join('')}<span class="chip ${full ? 'new' : ''}">${full ? 'Full: you join the next start' : t.seats + ' of 6 seats left'}</span></div>
+      <button data-t="${t.k}">${full ? 'Join the next cohort' : 'Join this cohort'}</button></article>`;
+    }).join('');
+  } else {
+    const t = tracks.find(x => x.k === S.t), start = new Date(S.start);
+    $('mt').textContent = t.name + ' cohort';
+    $('mwhen').textContent = `Started ${fmt(start)} · meets ${t.eve} every 2 weeks`;
+    $('ments').innerHTML = t.ments.map(i => { const m = MM.byId(i); return `<div class="row" style="flex-wrap:nowrap;margin-bottom:8px">${MM.avatar(m)}<div><b>${MM.esc(m.name)}</b><div class="meta">${MM.esc(m.role)} · ${MM.esc(MM.svc(m))}</div></div></div>`; }).join('');
+    $('peers').innerHTML = '<div><b>You</b></div>' + peers.map(p => `<div>${p[0]} <span class="meta">${p[1]}</span></div>`).join('');
+    $('wk').textContent = `(week ${S.wk} of 12)`;
+    $('prog').style.width = (S.wk / 12 * 100) + '%';
+    $('sess').innerHTML = agenda.map((a, i) => { const w = i * 2, done = S.wk > w, now = S.wk === w; return `<li><b${now ? ' style="color:var(--red)"' : ''}>${a}</b><br><span class="meta">Week ${w} · ${fmt(add(start, w * 7))} · ${done ? 'Done' : now ? 'Next session' : 'Coming up'}</span></li>`; }).join('');
+    const n = Math.min(chats.length, Math.floor(S.wk / 2) + 1);
+    $('chat').innerHTML = '<h3>Group chat</h3>' + chats.slice(0, n).map(c => `<p style="font-size:15px">${c}</p>`).join('');
+    $('adv').disabled = S.wk >= 12;
+    const mn = MM.byId(t.ments[0]).name;
+    $('end').innerHTML = S.wk < 12 ? '' : S.end ? `<div class="notice"><h3>${S.end}</h3></div>` : `<div class="notice"><h3>Week 12: the program is complete</h3><p>What would you like to do next?</p><div class="row"><button data-e="1">Continue one-on-one with ${MM.esc(mn)}</button><button data-e="2" class="ghost">Ask for a different mentor</button><button data-e="3" class="ghost">I'm all set</button></div></div>`;
+  }
+  MM.save('coh', S);
+}
+document.addEventListener('click', e => {
+  const t = e.target.dataset?.t, x = e.target.dataset?.e;
+  if (t) { const tr = tracks.find(k => k.k === t); S = { t, wk: 0, start: firstMon(tr.seats ? 1 : 2).getTime(), end: null }; draw(); scrollTo(0, $('mine').offsetTop - 60); }
+  if (x) { const mn = MM.byId(tracks.find(k => k.k === S.t).ments[0]).name; S.end = { 1: `Done. ${mn} will continue with you one-on-one for 3 more months.`, 2: 'Done. You have moved to the shortlist matching flow with your cohort history attached.', 3: 'Congratulations on finishing. You are invited to come back as a mentor once you are settled.' }[x]; draw(); }
+});
+const L = MM.load('cohlead') || { s: 0, att: {}, chat: ['Alex R.: Anyone else still on terminal leave? I have 60 days left.'] };
+const names = ['Alex R.', 'Jordan M.', 'Sam T.', 'Chris P.', 'Sam R.'];
+function drawLead() {
+  $('lnext').textContent = L.s < 6 ? `${agenda[L.s]} (session ${L.s + 1} of 6)` : 'Program complete';
+  $('att').innerHTML = L.s < 6 ? names.map((n, i) => `<label style="font-weight:400"><input type="checkbox" id="att${i}" style="width:auto;min-height:0" checked> ${n}</label>`).join('') : '<p>All 6 sessions done. Members can now ask to continue one-on-one with you.</p>';
+  $('lsave').disabled = L.s >= 6;
+  $('lchat').innerHTML = L.chat.map(c => `<div>${MM.esc(c)}</div>`).join('');
+  $('seats').innerHTML = tracks.map(t => `<tr><td>${t.name}</td><td>${t.ments.map(i => MM.esc(MM.byId(i).name)).join(', ')}</td><td>${6 - t.seats} of 6</td><td>${t.seats ? 0 : 4 + t.ments.length}</td><td>${fmt(firstMon(t.seats ? 1 : 2))}</td></tr>`).join('');
+  MM.save('cohlead', L);
+}
+$('lsave').onclick = () => { const miss = names.filter((n, i) => !$('att' + i).checked); L.s++; $('lmsg').textContent = miss.length ? `Saved. Staff will check in with ${miss.join(' and ')}, who missed this session.` : 'Saved. Everyone attended.'; drawLead(); };
+$('lsend').onclick = () => { const t = $('lpost').value.trim(); if (!t) return; L.chat.push('Dana (mentor): ' + t); $('lpost').value = ''; drawLead(); };
+drawLead();
+$('adv').onclick = () => { S.wk = Math.min(12, S.wk + 2); draw(); };
+$('reset').onclick = () => { S = { t: null, wk: 0, end: null }; draw(); };
+draw();
+}
+MM.locPanel('locp', { key: 'coh', mentor: 1, dest: 'San Antonio, TX' });
+</script>
+</body></html>

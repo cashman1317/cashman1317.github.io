@@ -1,0 +1,567 @@
+[
+ {
+  "id": "C01",
+  "round": "Build",
+  "title": "Home page (hub)",
+  "what": "The main page that links to the brief, the proposals and all four demos, with a how-to box at the top.",
+  "files": [
+   "index.html",
+   "common.css",
+   "common.js",
+   "thumb.png"
+  ],
+  "remove": "Core page: keep it. To trim it, delete the section you don't want from index.html."
+ },
+ {
+  "id": "C02",
+  "round": "Build",
+  "title": "Four demo sites (A Directory, B Assigned, C Cohorts, D Shortlist)",
+  "what": "One working demo per matching proposal, each with how-to steps at the top and 18 sample mentors.",
+  "files": [
+   "directory.html",
+   "assigned.html",
+   "cohorts.html",
+   "shortlist.html",
+   "common.js (MM.mentors, MM.score, MM.rank)"
+  ],
+  "remove": "Delete the demo's .html file, its card in the #demos section of index.html, its bar in \"How they compare\", and its link in the top nav of every page."
+ },
+ {
+  "id": "C03",
+  "round": "Improvement pass",
+  "title": "Big improvement pass",
+  "what": "Mentor replies and declines simulated, crisis line notice (988, press 1), mobile layout, dark mode, keyboard and screen reader fixes, saved progress in the browser.",
+  "files": [
+   "common.js (MM.reply, MM.crisis, declineReasons)",
+   "common.css",
+   "all demo pages"
+  ],
+  "remove": "Mostly built into every page. The crisis notice can be removed by deleting MM.crisis calls, but we advise keeping it."
+ },
+ {
+  "id": "C04",
+  "round": "Resume",
+  "title": "Resume check tool",
+  "what": "Upload or paste a resume and get feedback on military jargon, length, numbers and missing keywords. Rules live in an editable file.",
+  "files": [
+   "resume.html",
+   "resume-rules.json",
+   "keywords.csv",
+   "milterms.js",
+   "lib/pdf.min.js",
+   "lib/pdf.worker.min.js",
+   "lib/mammoth.browser.min.js"
+  ],
+  "remove": "Delete those files, the resume card on index.html, and the 'resume.html' item in the Transition tools menu in common.js."
+ },
+ {
+  "id": "C05",
+  "round": "Views",
+  "title": "Mentee, mentor and admin views",
+  "what": "A view switcher at the top of every page. Admin sees both sides. Content is tagged with data-v so each role sees its parts.",
+  "files": [
+   "common.js (MM.role, vbar)",
+   "common.css (body[data-role] rules)",
+   "mentor.html",
+   "admin.html"
+  ],
+  "remove": "Remove the vbar code from common.js and the data-v rules from common.css; everything then shows to everyone. Delete mentor.html and admin.html to drop those pages."
+ },
+ {
+  "id": "C06",
+  "round": "Workspace",
+  "title": "Mentor resume suggestions and chat",
+  "what": "A shared workspace where a mentor suggests edits to the mentee's resume and both can chat.",
+  "files": [
+   "workspace.html",
+   "resume.html ('Share with my mentor' button)"
+  ],
+  "remove": "Delete workspace.html, its card on index.html, its nav link, and the Share button block in resume.html."
+ },
+ {
+  "id": "C07",
+  "round": "Extras",
+  "title": "Website extras menu: budget page",
+  "what": "A calculator for what the real site would cost: $3,000 setup and $677 a month by default.",
+  "files": [
+   "budget.html",
+   "common.js (Website extras menu)"
+  ],
+  "remove": "Delete budget.html and its item in the Website extras menu in common.js."
+ },
+ {
+  "id": "C08",
+  "round": "Extras",
+  "title": "Website extras menu: ideas brief",
+  "what": "18 more feature ideas in three phases, with size and cost.",
+  "files": [
+   "ideas.html",
+   "common.js (Website extras menu)"
+  ],
+  "remove": "Delete ideas.html and its item in the Website extras menu in common.js."
+ },
+ {
+  "id": "C09",
+  "round": "Tools",
+  "title": "Job code translator",
+  "what": "Turns an MOS, rating or AFSC into civilian job titles and resume lines. 42 codes.",
+  "files": [
+   "translator.html",
+   "job-codes.json"
+  ],
+  "remove": "Delete both files, the translator card on index.html, and its item in the Transition tools menu in common.js."
+ },
+ {
+  "id": "C10",
+  "round": "Tools",
+  "title": "Benefits and GI Bill checklist",
+  "what": "15 benefit steps with deadlines, checked against official VA and DoD pages.",
+  "files": [
+   "benefits.html"
+  ],
+  "remove": "Delete benefits.html, its card on index.html, and its item in the Transition tools menu in common.js."
+ },
+ {
+  "id": "C11",
+  "round": "Tools",
+  "title": "Transition timeline",
+  "what": "Month-by-month to-do list counted back from your separation date.",
+  "files": [
+   "timeline.html",
+   "common.js (MM.sep, MM.setSep, date helpers)"
+  ],
+  "remove": "Delete timeline.html, its card on index.html, and its item in the Transition tools menu in common.js."
+ },
+ {
+  "id": "C12",
+  "round": "Location",
+  "title": "Private coffee meetup matching",
+  "what": "Finds mentors near where the mentee is moving. Off by default; a mentor or admin switches it on by hand.",
+  "files": [
+   "common.js (MM.cities, MM.coffee, MM.miles, MM.locPanel)",
+   "the #locp section in directory, assigned, cohorts, shortlist, mentor and admin pages"
+  ],
+  "remove": "Delete the <section> holding id=\"locp\" and the MM.locPanel(...) line in each of those 6 pages. The helper code in common.js can stay or go."
+ },
+ {
+  "id": "C13",
+  "round": "Layout",
+  "title": "Demos and comparison moved together",
+  "what": "Four demos sit in one row with \"How they compare\" right under them on the home page.",
+  "files": [
+   "index.html"
+  ],
+  "remove": "Move the compare section back below the tools grid in index.html."
+ },
+ {
+  "id": "C14",
+  "round": "Round 1",
+  "title": "Dark mode contrast fixes",
+  "what": "The red 'How to use' labels, 'new' chips and the hero 'See all four' button now pass WCAG AA contrast in dark mode.",
+  "files": [
+   "common.css (.howto .tag, .chip.new)",
+   "index.html (hero button)"
+  ],
+  "remove": "Change #b3122a back to var(--red) in those two common.css rules."
+ },
+ {
+  "id": "C15",
+  "round": "Round 1",
+  "title": "Change log page",
+  "what": "This page. Lists every change, the files it touched, and how to take it out.",
+  "files": [
+   "changelog.html",
+   "changelog.json",
+   "common.js (Website extras menu)"
+  ],
+  "remove": "Delete changelog.html and changelog.json, and the changelog item in the Website extras menu in common.js."
+ },
+ {
+  "id": "C16",
+  "round": "Round 2",
+  "title": "Site map in every footer",
+  "what": "Every page's footer lists all pages in four groups, plus the Veterans Crisis Line.",
+  "files": [
+   "common.js (block marked C16 at the end)",
+   "common.css (.smap)",
+   "changelog.html (added a footer)"
+  ],
+  "remove": "Delete the block marked 'change log C16' at the end of common.js."
+ },
+ {
+  "id": "C17",
+  "round": "Round 2",
+  "title": "\"Start here\" by role on the home page",
+  "what": "Three cards (retiring, mentor, program staff). Each button switches the view and opens the best first page.",
+  "files": [
+   "index.html (section 'Start here', and the data-go line in its script)",
+   "common.css (.start)"
+  ],
+  "remove": "Delete the <section> with id=\"sh\" heading from index.html."
+ },
+ {
+  "id": "C18",
+  "round": "Round 3",
+  "title": "Print or save as PDF",
+  "what": "A print button on the benefits checklist and the timeline. Printing hides the menus, footer and buttons and uses plain black on white.",
+  "files": [
+   "benefits.html (#prt button)",
+   "timeline.html (#prt button)",
+   "common.css (@media print)"
+  ],
+  "remove": "Delete the #prt buttons and their onclick lines in both pages. Delete the @media print rule in common.css to go back to the browser's default printing."
+ },
+ {
+  "id": "C19",
+  "round": "Round 3",
+  "title": "Copy titles and skills in the translator",
+  "what": "One button copies the civilian job titles, skills and certifications for a code, ready to paste into a resume.",
+  "files": [
+   "translator.html (#cp button and its onclick in show())"
+  ],
+  "remove": "Delete the #cp button and the $('cp').onclick line in translator.html."
+ },
+ {
+  "id": "C20",
+  "round": "Round 4",
+  "title": "22 more job codes",
+  "what": "Adds Navy, Air Force, Marine Corps and Coast Guard codes to the translator, so it now covers 64 codes.",
+  "files": [
+   "job-codes.json",
+   "translator.html (count in the how-to note)"
+  ],
+  "remove": "Delete the last 22 entries in the codes list of job-codes.json and change the count back to 42."
+ },
+ {
+  "id": "C21",
+  "round": "Round 4",
+  "title": "Four sample resumes in the resume check",
+  "what": "Pick an Army, Navy, Air Force or Marine sample resume to try the check with.",
+  "files": [
+   "resume.html (SAMPLES list and the #samplePick menu)"
+  ],
+  "remove": "Delete the #samplePick menu and the SAMPLES list in resume.html, and change SAMPLES[...] || SAMPLE back to SAMPLE."
+ },
+ {
+  "id": "C22",
+  "round": "Round 5",
+  "title": "Phone menu button",
+  "what": "On phones the top bar shows only the site name, a Menu button and the view switcher, so pages start higher up. Menu opens the full list.",
+  "files": [
+   "common.js (block marked C22 at the end)",
+   "common.css (.navtog rules at the end)"
+  ],
+  "remove": "Delete the C22 block in common.js and the two .navtog lines at the end of common.css."
+ },
+ {
+  "id": "C23",
+  "round": "Admin round 1",
+  "title": "Admin: mentor actions and manual matching",
+  "what": "On the admin dashboard, staff can pause or resume a mentor, change their mentee slots, make them an anchor, and match a waiting mentee by hand from the five best fits. Changes apply to every demo, and paused mentors disappear from them.",
+  "files": [
+   "common.js (admin changes layer marked C23, and MM.coffee now uses MM.allMentors)",
+   "admin.html (Match a mentee by hand section, Staff actions column, click handlers)",
+   "common.css (button.sm, pressed and disabled buttons)"
+  ],
+  "remove": "Delete the C23 block in common.js, the 'Match a mentee by hand' section and Staff actions column in admin.html, and the drawMatch function and two event listeners in its script."
+ },
+ {
+  "id": "C24",
+  "round": "Admin round 2",
+  "title": "Admin: mentor application review",
+  "what": "Four sample applicants with their DD-214, background check, references and training status. Staff approve or turn them down with a reason. Approved mentors join every demo as new mentors.",
+  "files": [
+   "common.js (MM.applicants, and one line in MM.applyAdmin)",
+   "admin.html (Mentor applications section, drawApps, data-app click handler)"
+  ],
+  "remove": "Delete MM.applicants and the 'for (const ap of MM.applicants)' line in common.js, and the Mentor applications section and its code in admin.html."
+ },
+ {
+  "id": "C25",
+  "round": "Admin round 2",
+  "title": "Admin: announcement banner",
+  "what": "Staff type a message and pick everyone, mentees or mentors. It shows as a yellow banner at the top of every page until dismissed.",
+  "files": [
+   "common.js (block marked C25 at the end)",
+   "common.css (.annc)",
+   "admin.html (Announcement banner section)"
+  ],
+  "remove": "Delete the C25 block in common.js, the .annc rule in common.css, and the Announcement banner section and its two button handlers in admin.html."
+ },
+ {
+  "id": "C26",
+  "round": "Admin round 3",
+  "title": "Admin: matching weights",
+  "what": "Sliders for how many points each kind of match is worth (industry, years out, job field, rank, state, clearance, style, branch, new mentor boost, reply rate, full penalty). Changes apply to every demo right away.",
+  "files": [
+   "common.js (MM.Wdef, MM.W, and MM.score now reads weights)",
+   "admin.html (Matching weights section, drawW)",
+   "common.css (.wts, .wrow)"
+  ],
+  "remove": "Delete the Matching weights section and drawW code in admin.html. To also lock the weights, replace W.xxx in MM.score with the numbers in MM.Wdef."
+ },
+ {
+  "id": "C27",
+  "round": "Admin round 4",
+  "title": "Admin: activity log, CSV exports and reset",
+  "what": "A log of every staff change, buttons to download mentors, mentees or the log as a spreadsheet, and a two-step button that resets all staff changes.",
+  "files": [
+   "admin.html (Activity log and Export and reset sections, csv, dl and admreset code)"
+  ],
+  "remove": "Delete those two sections and the csv, dl, data-csv and admreset code in admin.html. The log keeps being recorded until you also remove the log lines in MM.admSave in common.js."
+ },
+ {
+  "id": "C28",
+  "round": "Admin round 5",
+  "title": "Admin: jump links",
+  "what": "A row of links at the top of the admin dashboard that jump to each section.",
+  "files": [
+   "admin.html (nav.jump and section ids)",
+   "common.css (.jump, smooth scrolling)"
+  ],
+  "remove": "Delete the <nav class=\"jump\"> line in admin.html and the .jump and scroll-behavior lines at the end of common.css."
+ },
+ {
+  "id": "C29",
+  "round": "Admin round 6",
+  "title": "Admin: pairs that need a check-in",
+  "what": "Matched pairs sorted by days since they last met, with Send nudge, Log a meeting and Close pair buttons. Includes any matches staff made by hand.",
+  "files": [
+   "admin.html (Pairs section, PAIRS sample list, drawPairs, data-pair handler)"
+  ],
+  "remove": "Delete the Pairs section, PAIRS, drawPairs and the data-pair handler in admin.html, and the Pairs jump link."
+ },
+ {
+  "id": "C30",
+  "round": "Admin round 6",
+  "title": "Admin: safety report queue",
+  "what": "Conduct concerns and crisis words from chat, plus flags raised in the demos. Staff close each one as called, referred or no action needed. Crisis reports show the Veterans Crisis Line.",
+  "files": [
+   "admin.html (Safety reports section, drawSafety, data-sf handler)"
+  ],
+  "remove": "Delete the Safety reports section, drawSafety and the data-sf handler in admin.html, and the Safety reports jump link."
+ },
+ {
+  "id": "C31",
+  "round": "Admin round 7",
+  "title": "Home page describes the new admin tools",
+  "what": "The admin 'Start here' card, the dashboard card and the tour step now mention the new staff tools.",
+  "files": [
+   "index.html"
+  ],
+  "remove": "Change the wording back in those three places in index.html."
+ },
+ {
+  "id": "C32",
+  "round": "Admin round 8",
+  "title": "Admin: direct messages with mentors",
+  "what": "A private thread between staff and each mentor. Staff write from the admin dashboard; the mentor reads and answers on the mentor page. Mentees never see it.",
+  "files": [
+   "common.js (block marked C32: MM.smsg, MM.smsgAdd, MM.smsgUI)",
+   "admin.html (Message a mentor section)",
+   "mentor.html (Messages from program staff section)",
+   "common.css (.smlog, .smm, .smf, .sr)"
+  ],
+  "remove": "Delete the C32 block in common.js, the Message a mentor section and its dmpick code in admin.html, and the Messages from program staff section plus the smsgUI line in mentor.html."
+ },
+ {
+  "id": "C33",
+  "round": "Admin round 8",
+  "title": "Admin: private staff notes on mentors and mentees",
+  "what": "Staff add and delete notes on any mentor or mentee. A Notes button sits on every row of the mentor and mentee tables. Notes only show on the admin dashboard in Admin view.",
+  "files": [
+   "admin.html (Private staff notes section, NOTES, drawNotes, data-note handlers)",
+   "common.css (.nlist, .nbtn)"
+  ],
+  "remove": "Delete the Private staff notes section, drawNotes and the Notes buttons in the two tables in admin.html."
+ },
+ {
+  "id": "C34",
+  "round": "Admin round 8",
+  "title": "Admin: boosts for mentors and priority mentees",
+  "what": "Staff give a mentor extra match points until an end date, shown as 'Staff boost' in the score breakdown on every demo. Priority mentees go to the top of mentors' request lists and the admin waiting list.",
+  "files": [
+   "common.js (MM.boostOf, MM.prio, and two lines in MM.score)",
+   "admin.html (Boosts section, drawBoosts)",
+   "mentor.html (priority sort in two places)"
+  ],
+  "remove": "Delete the Boosts section and drawBoosts in admin.html, the bo lines in MM.score and the C34 block in common.js, and the MM.prio sorts in mentor.html."
+ },
+ {
+  "id": "C35",
+  "round": "Admin round 8",
+  "title": "Mentors book time with staff",
+  "what": "Staff open 20-minute call times on the admin dashboard. Mentors pick a topic and book one on the mentor page. Bookings and cancellations also post in the staff message thread.",
+  "files": [
+   "common.js (block marked C35: MM.sched, MM.bookUI)",
+   "admin.html (Office hours section, drawOffice)",
+   "mentor.html (Book time with program staff)"
+  ],
+  "remove": "Delete the C35 block in common.js, the Office hours section and drawOffice in admin.html, and the Book time section and MM.bookUI line in mentor.html."
+ },
+ {
+  "id": "C36",
+  "round": "Admin round 8",
+  "title": "Mentors' private notes on mentees",
+  "what": "On the mentor page, mentors keep notes on any mentee. Mentees never see them. Staff see them on the admin dashboard in Private staff notes, marked as the mentor's note.",
+  "files": [
+   "mentor.html (Your private notes on mentees section and the C36 script block)",
+   "admin.html (drawNotes shows mentor notes)"
+  ],
+  "remove": "Delete the notes section and the C36 block in mentor.html, and the ML lines in drawNotes in admin.html."
+ },
+ {
+  "id": "C37",
+  "round": "Admin round 8",
+  "title": "Features document link",
+  "what": "A 'Features document' item in the Website extras menu opens the document that lists every feature for mentees, mentors and admins.",
+  "files": [
+   "common.js (Website extras menu)"
+  ],
+  "remove": "Delete the Features document item from the Website extras menu in common.js."
+ },
+ {
+  "id": "C38",
+  "round": "Mentor tools",
+  "title": "Mentors suggest keywords and target jobs",
+  "what": "In the workspace, mentors suggest keywords (with ideas from the mentee's job code) or a target job with a short description. The mentee adds them to their profile or dismisses them. Added keywords count in the resume check.",
+  "files": [
+   "workspace.html (Sam's profile section and the C38 script block)",
+   "resume.html (one line: tk now includes profile keywords)"
+  ],
+  "remove": "Delete the profile section and C38 block in workspace.html, and change the tk line in resume.html back to: const tk = R.targets[target] || [];"
+ },
+ {
+  "id": "C39",
+  "round": "Admin tools",
+  "title": "Analytics export",
+  "what": "An Analytics export section on the admin dashboard with 10 CSV downloads (program summary, weekly trends, page views, visit events, mentors, mentees, staff matches, declines by branch, office hours, activity log) and one JSON file with everything. A small counter records page views in the browser.",
+  "files": [
+   "admin.html (Analytics export section, AX list and its handlers)",
+   "common.js (page-view counter block marked C39)"
+  ],
+  "remove": "Delete the Analytics export section and the AX code in admin.html, and the C39 block at the end of common.js."
+ },
+ {
+  "id": "C40",
+  "round": "3D assets",
+  "title": "3D hero scene and 3D tool icons",
+  "what": "A 3D-style hero scene on the home page (you, four bridges A to D, mentors) that tilts gently with the mouse on desktop, plus seven matching 3D icons on the tool cards and Start here cards. All are small SVG files in the site's colors, with no outside libraries.",
+  "files": [
+   "img/3d/hero.svg",
+   "img/3d/mentor.svg, resume.svg, workspace.svg, translator.svg, timeline.svg, benefits.svg, admin.svg",
+   "index.html (hero image, .ico3d images, tilt script marked C40)",
+   "common.css (.tilt, .ico3d)"
+  ],
+  "remove": "Delete the img/3d folder, the <img class=\"ico3d\"> tags and the tilt div and C40 script in index.html, and the .tilt and .ico3d rules in common.css. To bring back the old flat hero, restore it from the change log's earlier version of index.html."
+ },
+ {
+  "id": "C41",
+  "round": "Mentee marketing",
+  "title": "Home page speaks to mentees first",
+  "what": "New hero ('Just retired? Get a mentor who already made the move.') with Find my mentor and Try the free tools buttons; a 'Why service members join' section; How it works in 3 steps; two sample member stories; the mentee Start here card is highlighted; tools are retitled 'Free tools for your transition' with mentee tools first and mentor and staff tools below.",
+  "files": [
+   "index.html (hero, #why section, Start here card, tools section, demos heading)",
+   "common.css (.kick, .why, .steps3, .quotes)"
+  ],
+  "remove": "Restore the earlier hero text and delete the section with id=\"why\" in index.html. The previous index.html is saved in the project files as index.before-mentee-marketing.html."
+ },
+ {
+  "id": "C42",
+  "round": "Mentee marketing",
+  "title": "Find my mentor on every page",
+  "what": "A 'Find my mentor' button in the top bar, a call-to-action strip above the footer, and a sticky 'Find my mentor, free' button on phones (it can be hidden). Left off the shortlist, mentor and admin pages.",
+  "files": [
+   "common.js (block marked C42)",
+   "common.css (.navcta, .ctaband, .stickycta)"
+  ],
+  "remove": "Delete the C42 block in common.js and the .navcta, .ctaband and .stickycta rules in common.css."
+ },
+ {
+  "id": "C43",
+  "round": "Mentee marketing",
+  "title": "'What do you need right now?' picker",
+  "what": "Five buttons on the home page (someone who's been there, resume, jobs for my MOS, benefits, a plan). Each shows where to start, with a button.",
+  "files": [
+   "index.html (.need card and the C43 script)"
+  ],
+  "remove": "Delete the card with id=\"needh\" heading and the C43 script block in index.html."
+ },
+ {
+  "id": "C44",
+  "round": "Mentee marketing",
+  "title": "Meet some of the mentors",
+  "what": "Three sample mentor cards on the home page with their path (for example Army → Supply Chain Manager), a short bio and what they help with.",
+  "files": [
+   "index.html (section with id=\"sph\" heading and the C44 script)",
+   "common.css (.spot)"
+  ],
+  "remove": "Delete that section and the C44 script block in index.html."
+ },
+ {
+  "id": "C45",
+  "round": "Mentee marketing",
+  "title": "Questions service members ask",
+  "what": "Seven common questions with short answers on the home page: cost, who can join, who mentors are, time, switching mentors, privacy, and the crisis line.",
+  "files": [
+   "index.html (section with id=\"faqh\" heading)",
+   "common.css (.faq)"
+  ],
+  "remove": "Delete that section in index.html and the .faq rules in common.css."
+ },
+ {
+  "id": "C46",
+  "round": "Job translator",
+  "title": "Every military job code, all six branches",
+  "what": "The job code translator now covers about 7,800 codes from the Army, Navy, Air Force, Marine Corps, Coast Guard and Space Force, taken from the Defense Department's official military-to-civilian crosswalk (O*NET file milx0724, July 2024). Codes retired since 2000 are included and marked. Air Force and Space Force codes work with or without the skill level. The 64 hand-picked codes keep their resume skills and certifications; the rest show O*NET civilian jobs and common skills for their job family.",
+  "files": [
+   "job-codes-all.json (new, built from the O*NET file)",
+   "translator.html (loading, search, Space Force option, retired-codes box)"
+  ],
+  "remove": "Delete job-codes-all.json and change the Promise.all block in translator.html back to loading only job-codes.json."
+ },
+ {
+  "id": "C47",
+  "round": "Mentor view",
+  "title": "Home page speaks to mentors in the Mentor view",
+  "what": "When Viewing as is set to Mentor, the home page shows a mentor hero (You made the move. Help the next service member make theirs.), Why veterans mentor here with time commitment, How mentoring works, Service members waiting right now (live cards from the sample mentees), mentor quotes, mentor tools, and Questions mentors ask. The mentee pitch and FAQ are hidden for mentors, and the Start here card for mentors is highlighted. Mentee and admin views are unchanged.",
+  "files": [
+   "index.html",
+   "common.css"
+  ],
+  "remove": "Delete the two blocks marked data-v=\"mentor noadmin\" in the hero and after it (#mwhy, #mfaqh) plus the 'Mentor view: members waiting (change log C47)' script in index.html; remove data-v=\"mentee\" from the mentee hero wrapper, #why and #faqh; remove the shme/shmr classes and the 'You are here' chip; delete the C47 rules (button.linkbtn, .shme/.shmr) at the end of common.css."
+ },
+ {
+  "id": "C48",
+  "round": "Mentor view",
+  "title": "Calls to action follow the role you are viewing as",
+  "what": "The top-bar button, the strip above the footer and the phone sticky button now switch with Viewing as. Mentors see My mentor dashboard and 'Someone is waiting for a mentor like you'; mentees and admins still see Find my mentor. They update right away when the role changes.",
+  "files": [
+   "common.js"
+  ],
+  "remove": "In common.js, inside the C42 block, delete the 'if (m)' mentor branches so only the mentee versions remain."
+ },
+ {
+  "id": "C49",
+  "round": "Full websites",
+  "title": "Each proposal as its own full website",
+  "what": "Four new artifacts, one per proposal (A Directory, B Assigned, C Cohorts, D Shortlist), that act like a real website: a home page for that matching model, create-account and sign-in pages with sample accounts, a staff-only dashboard, an account menu with sign out, and no demo instructions. Demo buttons read like a live site (for example Check for replies). The hub home page links to each one under Four ways we could match you. Built from the hub by /home/user/tools/mkreal.py.",
+  "files": [
+   "common.js",
+   "common.css",
+   "index.html",
+   "tools/mkreal.py"
+  ],
+  "remove": "Delete the four artifacts. In index.html remove the four a.realsite links. In common.js delete the C49 block (MM.acct through MM.realMap) and the window.MMREAL checks; in common.css delete the C49 rules. Nothing changes on the hub without a site.js file."
+ },
+ {
+  "id": "C50",
+  "round": "Mentee tools",
+  "title": "Vacation mode for mentees",
+  "what": "In the workspace, a mentee can turn on Vacation mode with a first and last day away and their own auto reply. Everyone who messages them gets the auto reply. They choose either to pause notifications and get every message emailed to them when the vacation ends (shown as a sample email), or to keep getting notified with a vacation status. Mentors and staff see an 'on vacation until' banner, and each message shows whether it was held, emailed or notified. End vacation now finishes it early.",
+  "files": [
+   "workspace.html (Vacation mode panel, vacBanner, C50 script block and styles)"
+  ],
+  "remove": "In workspace.html delete the <details id=\"vacBox\"> panel, the <div id=\"vacBanner\">, the .vac/.vacmode/.vacban/.vmail style rules, the script block marked change log C50, the vacActive() line in the Send handler, the auto/vac parts of the message meta, drawVac() in draw(), 'V = vfresh();' in the Start over handler and the Vacation step in the how-to list. Visitors' saved setting is in localStorage key mm-vac."
+ }
+]

@@ -74,7 +74,7 @@
 (async function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+  const safeUrl = u => /^(https?:\/\/|\/(?!\/))/i.test(u || "") ? u : "";
   const ago = d => {
     const s = (Date.now() - new Date(d)) / 1000;
     for (const [n, u] of [[31536000,"year"],[2592000,"month"],[86400,"day"],[3600,"hour"],[60,"minute"]])

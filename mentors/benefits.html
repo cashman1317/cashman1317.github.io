@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benefits checklist</title>
+<meta name="claude:search" content="A checklist of veteran benefits to file for in the first year after leaving the military, with real deadline dates computed from your separation date: TAP, GI Bill transfer, VA disability claim, TRICARE, FEDVIP dental, VGLI life insurance and more, each with an official link. Like a to-do list with due dates.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<header class="hero band"><div class="wrap"><h1>Benefits and GI Bill checklist</h1><p>What to file for, and by when, from a year before you leave until your first year out. Enter your separation date and every deadline turns into a real date.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this checklist</span>
+<h2 id="how">Set your date, then tick things off</h2>
+<ol>
+<li>Enter your separation or retirement date. Tick <b>I'm retiring</b> if you are, because some items only apply to retirees.</li>
+<li>Each item shows its deadline as a date, and how many days are left. Items due soonest are marked in red.</li>
+<li>Tick an item when it's done. Your ticks are kept in this browser.</li>
+<li>Follow the official link on each item before you act. Rules change, and your transition office has the final word.</li>
+</ol>
+<p class="sample" style="margin-top:10px">Deadlines were checked against VA, TRICARE, DFAS, Military OneSource and DoD SkillBridge pages in December 2026. This is a guide, not legal or financial advice.</p>
+</div></section>
+<main class="band"><div class="wrap">
+<div class="card row" style="gap:16px 24px;align-items:flex-end"><div><label for="d" style="margin-top:0">Separation or retirement date</label><input id="d" type="date" style="width:auto"></div>
+<label style="font-weight:400;margin:0"><input type="checkbox" id="ret" style="width:auto;min-height:0"> I'm retiring</label>
+<label style="font-weight:400;margin:0"><input type="checkbox" id="cbt" style="width:auto;min-height:0"> I served in a combat zone</label>
+<p id="prog" class="status" style="margin:0"></p><button id="prt" type="button" class="ghost noprint">Print or save as PDF</button></div>
+<p id="sampleNote" class="sample"></p>
+<div id="groups"></div>
+</div></main>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = MM.esc;
+const I = [
+ ['before', 'tap', 'Start the Transition Assistance Program (TAP)', 'Pre-separation counseling, the first step, must happen no later than 365 days before you leave. Retirees should start about two years out.', -365, 'https://www.militaryonesource.mil/transition-retirement/transition-assistance-program/', 'Military OneSource', 'start'],
+ ['before', 'gi', 'Decide whether to transfer your Post-9/11 GI Bill', 'You must request the transfer while you are still serving. It needs at least 6 years of service and agreeing to serve 4 more, so start early.', -1, 'https://www.va.gov/education/transfer-post-9-11-gi-bill-benefits/', 'VA.gov'],
+ ['before', 'sb', 'Apply for DoD SkillBridge, if you want an internship', 'You can start no earlier than 180 days before you leave, with approval from your first O-4 or higher commander. Ask well before then.', -180, 'https://skillbridge.osd.mil/', 'DoD SkillBridge', 'start'],
+ ['before', 'bdd', 'File your VA disability claim early (Benefits Delivery at Discharge)', 'Filing 180 to 90 days before you leave lets VA start your claim while you are still in.', -90, 'https://www.va.gov/disability/how-to-file-claim/when-to-file/pre-discharge-claim/', 'VA.gov', 'window', -180],
+ ['before', 'sbp', 'Choose your Survivor Benefit Plan coverage', 'Retirees decide before the retirement date. A spouse must agree in writing to anything less than full coverage.', -1, 'https://www.dfas.mil/RetiredMilitary/', 'DFAS', '', null, 'ret'],
+ ['before', 'deers', 'Update DEERS for your new status', 'TRICARE calls this your first priority when you retire.', 0, 'https://tricare.mil/retiring', 'TRICARE', '', null, 'ret'],
+ ['before', 'dd214', 'Get your DD-214 and keep several copies', 'Almost every benefit asks for it. Check it for mistakes before you sign.', 0, 'https://www.archives.gov/veterans/military-service-records', 'National Archives'],
+ ['after', 'fedvip', 'Enroll in FEDVIP dental and vision', 'Your active duty dental and vision coverage ends when you retire. Enrollment opens 31 days before and closes 60 days after. Miss it and you wait for open season in November.', 60, 'https://www.benefeds.gov/', 'BENEFEDS', 'window', -31, 'ret'],
+ ['after', 'tricare', 'Enroll in a TRICARE health plan', 'Enroll within 90 days of your retirement date to avoid a gap in coverage.', 90, 'https://tricare.mil/retiring', 'TRICARE', '', null, 'ret'],
+ ['after', 'vgli', 'Convert to Veterans Group Life Insurance (VGLI)', 'Apply within 240 days without a health review. The final deadline is 1 year and 120 days after you leave.', 240, 'https://www.va.gov/life-insurance/options-eligibility/vgli/', 'VA.gov'],
+ ['after', 'claim', 'File your VA disability claim, if you didn\'t before leaving', 'If VA gets it within 1 year, your benefits can start as early as the day after you separated.', 365, 'https://www.va.gov/disability/effective-date/', 'VA.gov'],
+ ['after', 'vgli2', 'Last day to apply for VGLI', 'After 1 year and 120 days you can no longer convert your service life insurance.', 485, 'https://www.va.gov/life-insurance/options-eligibility/vgli/', 'VA.gov'],
+ ['anytime', 'vahc', 'Apply for VA health care', 'Apply right away. Combat veterans get 10 years of enhanced eligibility after discharge.', 3650, 'https://www.va.gov/health-care/eligibility/', 'VA.gov', '', null, 'cbt'],
+ ['anytime', 'gibill', 'Use your GI Bill', 'If you left on or after January 1, 2013, the Post-9/11 GI Bill has no time limit, so there is no rush to use it.', null, 'https://www.va.gov/education/', 'VA.gov'],
+ ['anytime', 'vre', 'Look into Veteran Readiness and Employment (VR&E)', 'Career training and support for veterans with a VA disability rating of at least 10%. No time limit if you were discharged on or after January 1, 2013.', null, 'https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/', 'VA.gov'],
+ ['anytime', 'ui', 'Check unemployment pay while you job hunt', 'Former service members can claim through their state\'s unemployment office. Rules and waiting periods vary by state.', null, '', '']
+];
+const G = { before: 'Before you leave', after: 'After you leave', anytime: 'Anytime, no rush' };
+let S = MM.sep(), done = MM.load('bdone') || {};
+function draw() {
+  $('d').value = S.date; $('ret').checked = S.retiring; $('cbt').checked = S.combat;
+  $('sampleNote').textContent = S.sample ? 'The date shown is a sample about 200 days from today. Enter your own.' : '';
+  const sep = MM.parseYmd(S.date), today = MM.today();
+  const show = I.filter(x => (x[9] !== 'ret' || S.retiring) && (x[9] !== 'cbt' || S.combat));
+  $('prog').textContent = `${show.filter(x => done[x[1]]).length} of ${show.length} done`;
+  $('groups').innerHTML = Object.entries(G).map(([g, name]) => `<h2 style="margin-top:28px">${name}</h2><div class="inbox">${show.filter(x => x[0] === g).map(([, id, t, d, off, url, src, kind, open]) => {
+    let when = '', cls = '';
+    if (id === 'tap' && S.retiring) off = -730;
+    if (off !== null && sep) {
+      const due = MM.addDays(sep, off), left = Math.round((due - today) / 864e5);
+      const o = open != null ? MM.addDays(sep, open) : null;
+      when = kind === 'start' ? `Start by ${MM.fmtDate(due)}` : kind === 'window' ? `Window: ${MM.fmtDate(o)} to ${MM.fmtDate(due)}` : `Deadline: ${MM.fmtDate(due)}`;
+      when += left < 0 ? ' · passed' : ` · ${left} day${left === 1 ? '' : 's'} left`;
+      if (!done[id] && left >= 0 && left <= 60) cls = 'bad';
+    }
+    return `<article class="card" style="padding:14px${done[id] ? ';opacity:.65' : ''}"><label style="margin:0;display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" data-id="${id}" ${done[id] ? 'checked' : ''} style="width:22px;min-height:22px;margin-top:3px"> <span>${esc(t)}</span></label>
+    <p style="margin:6px 0 4px 32px;font-size:15px">${esc(d)}</p>${when ? `<p class="status ${cls}" style="margin:0 0 4px 32px;font-size:15px">${when}</p>` : ''}${url ? `<p style="margin:0 0 0 32px;font-size:15px"><a href="${url}">${esc(src)}</a></p>` : ''}</article>`;
+  }).join('')}</div>`).join('');
+}
+$('d').onchange = () => { if ($('d').value) { S = { ...S, date: $('d').value, sample: false }; MM.setSep(S); draw(); } };
+$('ret').onchange = () => { S = { ...S, retiring: $('ret').checked, sample: false }; MM.setSep(S); draw(); };
+$('cbt').onchange = () => { S = { ...S, combat: $('cbt').checked, sample: false }; MM.setSep(S); draw(); };
+document.addEventListener('change', e => { const id = e.target.dataset?.id; if (id) { done[id] = e.target.checked; MM.save('bdone', done); draw(); } });
+draw();
+}
+document.getElementById('prt').onclick = () => print();
+</script>
+</body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assigned match demo</title>
+<meta name="claude:search" content="A clickable demo where the system assigns one mentor at a time to a recently retired service member. Visitors answer five profile questions, run the nightly matcher, see one proposed mentor with reasons, and accept or pass. Works like a dating-app style single match proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html" aria-current="page">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<header class="hero band"><div class="wrap"><h1>Proposal B: Assigned match</h1><p>The system picks one mentor for each mentee and proposes the pair to both people, similar to how American Corporate Partners and Veterati pair veterans. Fastest to a first call, but the mentee has no say in who is proposed.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this demo</span>
+<h2 id="how">You are a service member who just retired, waiting to be matched</h2>
+<ol>
+<li>Answer the 5 questions on the left. They are filled with a sample answer so you can go straight to step 2, or change them to see different matches.</li>
+<li>Press <b>Run tonight's match</b>. The system scores every available mentor overnight and proposes the single best one, with the reasons it chose them.</li>
+<li>Press <b>Accept</b> or <b>Pass</b>. Then press <b>See the mentor's answer</b>: the mentor also has 72 hours to accept or pass.</li>
+<li>If either of you passes, the next best mentor is proposed the following night. Tick <b>Make the mentor pass</b> to see that happen.</li>
+<li>Press <b>Start over</b> at any time to reset the demo.</li>
+<li>Switch <b>Viewing as</b> at the top to <b>Mentor</b> to answer the proposal yourself, or <b>Admin</b> to see the mentee and mentor side by side.</li>
+</ol>
+<p class="sample" style="margin-top:10px">All mentors are fictional sample people. Nothing you type is sent anywhere.</p>
+</div></section>
+<main class="band"><div class="wrap two">
+<aside class="card"><div data-v="mentee"><h3>Your profile</h3><form id="pf"></form></div><p data-v="mentor" style="margin:0">As a mentor you don't fill anything in here. Press the button to have tonight's matcher propose a sample mentee to you.</p>
+<div class="row" style="margin-top:16px"><button id="run">Run tonight's match</button><button id="reset" class="ghost">Start over</button></div></aside>
+<section aria-labelledby="pt">
+<h2 id="pt">Tonight's proposal</h2>
+<div id="prop"><p class="meta">No proposal yet. Answer the questions and press Run tonight's match.</p></div>
+<label data-v="mentee" style="font-weight:400"><input type="checkbox" id="force" style="width:auto;min-height:0"> Make the mentor pass (to see what happens next)</label>
+<h3 style="margin-top:24px">Match history</h3>
+<div id="log" class="log" aria-live="polite"><div class="meta">Nothing yet.</div></div>
+</section>
+</div></main>
+<section class="band howto"><div class="wrap grid">
+<div><h3>Works well for</h3><p>Mentees who don't know where to start, and getting people to a first call fast.</p></div>
+<div><h3>Weak spots</h3><p>Mentees get no choice, so a pass feels personal on both sides. Results depend entirely on how good the profile answers are.</p></div>
+<div><h3>Rules in this demo</h3><p>One proposal per night. Both people have 72 hours to accept. A pass on either side brings the next best mentor the following night. New mentors get a score boost that fades over 60 days.</p></div>
+</div></section>
+<section class="band" data-v="mentor staff" style="border-top:1px solid var(--line)"><div class="wrap" id="locp"></div></section>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+$('pf').innerHTML = MM.profileForm('p');
+let S = MM.load('asg') || { night: 0, tried: [], cur: null, me: null, them: null, done: false, log: [], prof: MM.sampleProfile };
+MM.fillProfile('p', S.prof); MM.bindXlate('p'); $('pterm').dispatchEvent(new Event('input'));
+const say = (t, c = '') => S.log.unshift({ t, c });
+function next() {
+  S.prof = MM.readProfile('p');
+  const r = MM.rank(S.prof).filter(x => x.ok && x.open > 0 && !S.tried.includes(x.m.id));
+  S.night++;
+  if (!r.length) { S.cur = null; S.done = true; say(`Night ${S.night}: no more mentors fit. Staff will contact you within 48 hours to find a match by hand.`, 'bad'); return; }
+  S.cur = r[0].m.id; S.me = null; S.them = null; S.tried.push(S.cur);
+  say(`Night ${S.night}: proposed ${r[0].m.name} (score ${r[0].total}).`);
+}
+function draw() {
+  const p = S.prof || MM.readProfile('p');
+  if (S.cur) {
+    const sc = MM.score(MM.byId(S.cur), p);
+    const st = S.me === 'pass' ? '<p class="status bad">You passed. A new mentor will be proposed tomorrow night.</p>'
+      : S.them === 'pass' ? `<p class="status bad">${MM.esc(sc.m.name.split(' ')[0])} passed (“${MM.esc(S.why)}”). A new mentor will be proposed tomorrow night.</p>`
+      : S.them === 'accept' ? `<p class="status ok">Matched! You and ${MM.esc(sc.m.name.split(' ')[0])} both accepted. Your first call is booked within the week.</p>`
+      : S.me === 'accept' ? `<p class="status">You accepted. Waiting for ${MM.esc(sc.m.name.split(' ')[0])}'s answer (up to 72 hours).</p>` : '<p class="status">You have 72 hours to accept or pass.</p>';
+    const ms = S.them || S.me === 'pass' ? '' : `<div class="card" data-v="mentor" style="margin-top:12px"><span class="vtag">Mentor</span><h3>What ${MM.esc(sc.m.name.split(' ')[0])} sees at the same time</h3><p style="font-size:15px">“We'd like to introduce you to a new member who just retired: ${MM.esc(p.tier ? p.tier.toLowerCase() + ', ' : '')}${MM.esc(p.branch || 'service member')}, aiming for ${MM.esc(p.industry.toLowerCase())} and needing help with ${MM.esc(p.help.toLowerCase())}. You have 72 hours to accept or pass.” The mentor sees the same reasons you do.</p><div class="row" data-v="mentor"><button id="macc">Accept as ${MM.esc(sc.m.name.split(' ')[0])}</button><select id="mwhy" aria-label="Private reason for passing" style="width:auto;flex:1 1 180px">${MM.declineReasons.map(r => `<option>${MM.esc(r)}</option>`).join('')}</select><button id="mpass" class="ghost">Pass</button></div></div>`;
+    let act = '';
+    if (!S.me) act = '<span class="row" data-v="mentee"><button id="acc">Accept</button><button id="pass" class="ghost">Pass</button></span>';
+    else if (S.me === 'accept' && !S.them) act = '<span data-v="mentee"><button id="ans">See the mentor\'s answer</button></span>';
+    else if (S.me === 'pass' || S.them === 'pass') act = '<button id="nx">Run the next night\'s match</button>';
+    $('prop').innerHTML = `<p class="meta">Night ${S.night} · mentor ${S.tried.length} proposed to you</p>` + MM.mentorCard(sc, act, { reasons: true, score: true }).replace('<article class="card">', '<article class="card">' + st) + ms;
+  } else if (S.done) $('prop').innerHTML = '<div class="notice"><h3>Staff are taking over</h3><p>Every mentor who fits has been proposed. A staff member will call you within 48 hours, review your profile with you and hand-pick a mentor.</p></div>';
+  else $('prop').innerHTML = '<p class="meta">No proposal yet. Answer the questions and press Run tonight\'s match.</p>';
+  $('log').innerHTML = S.log.length ? S.log.map(l => `<div class="${l.c}">${MM.esc(l.t)}</div>`).join('') : '<div class="meta">Nothing yet.</div>';
+  $('run').disabled = !!S.cur || S.done;
+  MM.save('asg', S);
+}
+document.addEventListener('click', e => {
+  const id = e.target.id;
+  const m = S.cur && MM.byId(S.cur);
+  if (id === 'acc') { S.me = 'accept'; say(`You accepted ${m.name}.`); }
+  else if (id === 'pass') { S.me = 'pass'; say(`You passed on ${m.name}.`, 'bad'); }
+  else if (id === 'ans') {
+    const res = MM.reply(MM.score(m, S.prof), $('force').checked);
+    if (res.r === 'accept') { S.them = 'accept'; say(`${m.name} accepted. Matched after ${S.night} night${S.night > 1 ? 's' : ''}.`, 'good'); }
+    else { S.them = 'pass'; S.why = res.why || 'No answer within 72 hours'; say(`${m.name} passed: ${S.why}.`, 'bad'); }
+  } else if (id === 'nx') next();
+  else if (id === 'macc') { S.them = 'accept'; if (!S.me) { S.me = 'accept'; say(`Sam R. (the mentee) accepted the proposal.`); } say(`${m.name} accepted. Matched after ${S.night} night${S.night > 1 ? 's' : ''}.`, 'good'); }
+  else if (id === 'mpass') { S.them = 'pass'; S.why = $('mwhy').value; say(`${m.name} passed: ${S.why}.`, 'bad'); }
+  else return;
+  draw();
+});
+$('run').onclick = () => { S.tried = []; S.night = 0; S.log = []; S.done = false; next(); draw(); };
+$('reset').onclick = () => { S = { night: 0, tried: [], cur: null, me: null, them: null, done: false, log: [], prof: MM.readProfile('p') }; draw(); };
+MM.onRole.push(() => draw());
+draw();
+}
+MM.locPanel('locp', { key: 'asg', mentor: 1, dest: 'San Antonio, TX' });
+</script>
+</body></html>

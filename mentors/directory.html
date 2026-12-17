@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open directory demo</title>
+<meta name="claude:search" content="A clickable demo of an open mentor directory for recently retired service members. Visitors filter fictional mentor profiles, send up to three requests with a note, and simulate a week passing to see accepts, declines and expired requests. Looks like a job board or LinkedIn style search page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html" aria-current="page">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<header class="hero band"><div class="wrap"><h1>Proposal A: Open directory</h1><p>Mentees search verified mentors and send requests themselves, the way a job board works. It is the cheapest option to build, but popular mentors get flooded and newer people get overlooked.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this demo</span>
+<h2 id="how">You are a service member who just retired, looking for a mentor</h2>
+<ol>
+<li>Use the filters to narrow the list of mentors. Try a target industry and the help you need.</li>
+<li>Press <b>Request</b> on up to 3 mentors and write a short note about what you want. You can only have 3 open requests at once.</li>
+<li>Press <b>Let 7 days pass</b> to see how each mentor answers. Mentors accept, decline, or never answer, and unanswered requests expire after 7 days.</li>
+<li>If nobody accepts, send new requests and try again. Notice that nobody steps in to help you: that is this proposal's main weak spot.</li>
+<li>Press <b>Start over</b> at any time to reset the demo.</li>
+<li>Switch <b>Viewing as</b> at the top to <b>Mentor</b> to answer the requests in each mentor's inbox yourself, or <b>Admin</b> to see how requests pile up on popular mentors.</li>
+</ol>
+<p class="sample" style="margin-top:10px">All mentors are fictional sample people. Nothing you type is sent anywhere.</p>
+</div></section>
+<main class="band"><div class="wrap two">
+<aside>
+<div class="card">
+<h3>Filter mentors</h3>
+<label for="q">Search</label><input id="q" placeholder="Name, role or keyword">
+<label for="fInd">Industry</label><select id="fInd"></select>
+<label for="fHelp">Help needed</label><select id="fHelp"></select>
+<label for="fBranch">Branch</label><select id="fBranch"></select>
+<label for="fAvail">Availability</label><select id="fAvail"></select>
+<label style="font-weight:400"><input type="checkbox" id="fOpen" style="width:auto;min-height:0"> Only mentors with open slots</label>
+</div>
+<div class="card" data-v="mentor" style="margin-top:16px"><span class="vtag">Mentor</span><h3>Mentor inboxes</h3><div id="min"></div></div>
+<div class="card" data-v="staff" style="margin-top:16px;background:var(--sand2)"><span class="vtag">Admin</span><h3>Requests waiting, by mentor</h3><p class="meta">The flood problem: most requests land on a few well-known mentors.</p><div id="flood"></div></div>
+<div class="card" data-v="mentee" style="margin-top:16px"><span class="vtag">Mentee</span>
+<h3>My requests <span id="cnt" class="meta"></span></h3>
+<div id="reqs" class="log" aria-live="polite"></div>
+<div class="row" style="margin-top:12px"><button id="tick">Let 7 days pass</button><button id="reset" class="ghost">Start over</button></div>
+</div>
+</aside>
+<section aria-labelledby="res">
+<h2 id="res">Mentors <span id="n" class="meta" style="font-size:18px"></span></h2>
+<div id="list" class="grid"></div>
+</section>
+</div></main>
+<div class="mbar" aria-live="polite"><span id="mb"></span><button id="tick2">Let 7 days pass</button></div>
+<section class="band howto"><div class="wrap grid">
+<div><h3>Works well for</h3><p>Motivated mentees who already know what they want, and a small launch with only a few mentors.</p></div>
+<div><h3>Weak spots</h3><p>The most impressive profiles collect most of the requests while newer mentors sit idle. A mentee who is unsure, or who keeps getting declined, has no one steering them.</p></div>
+<div><h3>Rules in this demo</h3><p>Up to 3 open requests per mentee. Mentors have 7 days to answer, and silence expires the request and frees the slot.</p></div>
+</div></section>
+<dialog id="dlg"><form id="frm" method="dialog">
+<h3 id="dlgT">Request a mentor</h3>
+<label for="note">Short note: what do you want help with?</label>
+<textarea id="note" placeholder="For example: I retire in March after 22 years in logistics and want to move into supply chain management."></textarea>
+<div id="crisis"></div>
+<div class="row" style="margin-top:12px"><button id="send" value="send">Send request</button><button class="ghost" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<section class="band" data-v="mentor staff" style="border-top:1px solid var(--line)"><div class="wrap" id="locp"></div></section>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const o = MM.opts;
+$('fInd').innerHTML = '<option value="">Any industry</option>' + o.industry.map(x => `<option>${x}</option>`).join('');
+$('fHelp').innerHTML = '<option value="">Any help</option>' + o.help.map(x => `<option>${x}</option>`).join('');
+$('fBranch').innerHTML = '<option value="">Any branch</option>' + o.branch.map(x => `<option>${x}</option>`).join('') + '<option>Civilian</option>';
+$('fAvail').innerHTML = '<option value="">Any time</option>' + o.avail.map(x => `<option>${x}</option>`).join('');
+let S = MM.load('dir') || { reqs: [], day: 0 };
+let pick = null;
+const popular = m => m.matches >= 10 ? m.matches + 3 : 0;
+function filt() {
+  const q = $('q').value.toLowerCase(), I = $('fInd').value, H = $('fHelp').value, B = $('fBranch').value, A = $('fAvail').value;
+  return MM.mentors.filter(m => (!q || (m.name + m.role + m.bio + m.industry).toLowerCase().includes(q)) && (!I || m.industry === I) && (!H || m.help.includes(H)) && (!B || (B === 'Civilian' ? !m.branch : m.branch === B)) && (!A || m.avail.includes(A)) && (!$('fOpen').checked || m.cap > m.load))
+    .sort((a, b) => b.matches - a.matches);
+}
+function draw() {
+  const open = S.reqs.filter(r => r.st === 'pending');
+  const matched = S.reqs.find(r => r.st === 'accepted');
+  const L = filt();
+  $('n').textContent = `${L.length} shown, most experienced first`;
+  $('list').innerHTML = L.map(m => {
+    const r = S.reqs.find(x => x.id === m.id && x.st === 'pending');
+    const btn = matched ? '' : r ? '<button disabled>Request sent</button>' : `<button data-req="${m.id}" ${open.length >= 3 ? 'disabled title="You already have 3 open requests"' : ''}>Request</button>`;
+    const pop = popular(m) ? `<p class="meta" style="color:var(--red)">${popular(m)} other mentees are waiting on this mentor</p>` : '';
+    return MM.mentorCard({ m, reasons: [], total: 0, open: m.cap - m.load }, btn) .replace('</article>', pop + '</article>');
+  }).join('') || '<p>No mentors match these filters. Try clearing one.</p>';
+  $('cnt').textContent = `(${open.length} of 3 open)`;
+  const lab = { pending: ['Waiting for an answer', ''], accepted: ['Accepted! You have a mentor.', 'good'], declined: ['Declined', 'bad'], expired: ['No answer in 7 days. Request expired.', 'bad'], withdrawn: ['Withdrawn after your match', ''] };
+  $('reqs').innerHTML = S.reqs.length ? S.reqs.map(r => `<div><b>${MM.esc(MM.byId(r.id).name)}</b><br><span class="${lab[r.st][1]}">${lab[r.st][0]}${r.why ? `: “${MM.esc(r.why)}”` : ''}</span></div>`).join('') + `<div class="meta">Day ${S.day}</div>` : '<div class="meta">No requests yet. Press Request on a mentor card.</div>';
+  if (!matched && S.reqs.length >= 3 && !open.length) $('reqs').innerHTML += '<div class="bad">No one has stepped in to help. In this proposal you have to keep searching on your own.</div>';
+  $('tick').disabled = $('tick2').disabled = !open.length;
+  $('mb').textContent = matched ? 'You have a mentor' : `${open.length} of 3 requests open · day ${S.day}`;
+  const pend = S.reqs.filter(r => r.st === 'pending');
+  $('min').innerHTML = pend.length ? pend.map(r => { const m = MM.byId(r.id); return `<article class="card" style="padding:12px;margin-bottom:10px"><div class="meta">Inbox of <b>${MM.esc(m.name)}</b></div><p style="font-size:15px;margin:6px 0">${r.who ? MM.esc(r.who) : 'Sam R. (you)'}: “${MM.esc(r.note || 'No note')}”</p><div class="row"><button data-macc="${r.id}">Accept</button><select id="mwhy${r.id}" aria-label="Private reason" style="width:auto;flex:1 1 150px">${MM.declineReasons.slice(0, 4).map(x => `<option>${MM.esc(x)}</option>`).join('')}</select><button class="ghost" data-mdec="${r.id}">Decline</button></div></article>`; }).join('') : '<p>No requests waiting.</p><button id="seed">Have sample mentees send requests</button>';
+  const fl = MM.mentors.map(m => [m, popular(m) + S.reqs.filter(r => r.id === m.id && r.st === 'pending').length]).sort((a, b) => b[1] - a[1]);
+  const mx = Math.max(1, fl[0][1]);
+  $('flood').innerHTML = fl.slice(0, 8).map(([m, n]) => `<div class="cat" style="display:grid;grid-template-columns:minmax(0,1fr) 2.5em;gap:2px 8px;font-size:14px;margin:6px 0"><span>${MM.esc(m.name)}${MM.isNew(m) ? ' <span class="meta">(new)</span>' : ''}</span><b style="text-align:right">${n}</b><div class="bar" style="grid-column:1/-1"><i style="width:${n / mx * 100}%"></i></div></div>`).join('') + `<p class="meta" style="margin-top:8px">${MM.mentors.filter(m => MM.isNew(m) && !popular(m) && !S.reqs.some(r => r.id === m.id)).length} new mentors have no requests at all.</p>`;
+  MM.save('dir', S);
+}
+document.addEventListener('click', e => {
+  const id = e.target.dataset?.req;
+  if (id) { pick = +id; $('dlgT').textContent = 'Request ' + MM.byId(pick).name; $('note').value = ''; $('crisis').innerHTML = ''; $('dlg').showModal(); }
+});
+$('note').addEventListener('input', () => $('crisis').innerHTML = MM.crisis($('note').value) ? MM.crisisHTML : '');
+$('frm').addEventListener('submit', e => {
+  if (e.submitter?.value !== 'send') return;
+  S.reqs.push({ id: pick, st: 'pending', note: $('note').value }); draw();
+});
+$('tick').onclick = () => {
+  S.day += 7;
+  for (const r of S.reqs.filter(r => r.st === 'pending')) {
+    const m = MM.byId(r.id);
+    const res = MM.reply({ m, fit: popular(m) ? 25 : 60, open: m.cap - m.load });
+    if (res.r === 'accept') r.st = S.reqs.some(x => x.st === 'accepted') ? 'withdrawn' : 'accepted';
+    else if (res.r === 'expire') r.st = 'expired';
+    else { r.st = 'declined'; r.why = res.why || 'Not a good personal fit'; }
+  }
+  if (S.reqs.some(r => r.st === 'accepted')) S.reqs.forEach(r => { if (r.st === 'pending') r.st = 'withdrawn'; });
+  draw();
+};
+document.addEventListener('click', e => {
+  const d = e.target.dataset || {};
+  if (e.target.id === 'seed') { S.reqs = [{ id: 4, st: 'pending', note: 'Retiring Navy officer, want to move into a federal policy job.', who: 'Pat L.' }, { id: 2, st: 'pending', note: 'Marine logistics chief looking at defense contracting.', who: 'Ray K.' }, { id: 10, st: 'pending', note: 'MP for 8 years, interested in corporate security.', who: 'Dee M.' }]; draw(); }
+  else if (d.macc) { const r = S.reqs.find(x => x.id === +d.macc && x.st === 'pending'); r.st = 'accepted'; draw(); }
+  else if (d.mdec) { const r = S.reqs.find(x => x.id === +d.mdec && x.st === 'pending'); r.st = 'declined'; r.why = $('mwhy' + d.mdec).value; draw(); }
+});
+MM.onRole.push(() => draw());
+$('tick2').onclick = () => $('tick').click();
+$('reset').onclick = () => { S = { reqs: [], day: 0 }; draw(); };
+for (const i of ['q', 'fInd', 'fHelp', 'fBranch', 'fAvail', 'fOpen']) $(i).addEventListener('input', draw);
+draw();
+}
+MM.locPanel('locp', { key: 'dir', mentor: 1, dest: 'San Antonio, TX' });
+</script>
+</body></html>

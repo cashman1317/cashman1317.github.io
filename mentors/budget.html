@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site budget</title>
+<meta name="claude:search" content="A budget page for hosting a veteran mentoring website in the cloud. It shows setup, monthly, first-year and three-year totals, bars for where the money goes, a line-item table, and assumptions you can change such as members and video sessions. Works like a cost calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<style>
+.kp{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kp .n{font:700 clamp(40px,6vw,60px)/1 "Barlow Condensed",sans-serif}
+.hero .kp .card{background:rgba(255,255,255,.06);border-color:rgba(233,220,174,.35);color:#f3efe0}
+.hero .kp .meta{color:#e3dfcc}
+.line{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.line .bar{height:14px}
+@media(max-width:600px){.line{grid-template-columns:minmax(0,1fr) 5.5em}.line .bar{grid-column:1/-1;grid-row:2}}
+.inp{display:grid;gap:4px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+</style>
+<header class="hero band"><div class="wrap">
+<h1>Running the real site costs about <span id="hm">$677</span> a month</h1>
+<p>Everything is cloud-hosted, so there are no servers to buy or look after. Most of the cost is a contractor on call to fix problems, not the hosting itself.</p>
+<div class="kp" style="margin-top:20px">
+<div class="card"><div class="n" id="k1">$3,000</div><div class="meta">one-time setup and launch</div></div>
+<div class="card"><div class="n" id="k2">$677</div><div class="meta">each month after launch</div></div>
+<div class="card"><div class="n" id="k3">$11,119</div><div class="meta">first year, setup included</div></div>
+<div class="card"><div class="n" id="k4">$27,358</div><div class="meta">over 3 years</div></div>
+</div></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this page</span>
+<h2 id="how">Change the assumptions and every number updates</h2>
+<ol>
+<li>Read the four totals at the top. They start at the figures in the project's hosting budget.</li>
+<li>Scroll to <b>Assumptions</b> and change any of them, such as members per month or how many video sessions happen on the site. The totals, the bars and the table all update.</li>
+<li>Set video sessions to 0 to see the cost if mentors use their own free Zoom or Google Meet links instead.</li>
+<li>Press <b>Back to the budget's numbers</b> to reset.</li>
+</ol>
+<p class="sample" style="margin-top:10px">Prices are list prices the providers published in 2026. Hours and the contractor rate are estimates. The full spreadsheet is <a href="https://claude.ai/artifact/WPpFhg7Y2VgS5VW4LjrCL1">the Military Mentors hosting budget</a>, which may need to be shared with you.</p>
+</div></section>
+<main class="band"><div class="wrap">
+<section aria-labelledby="wh"><h2 id="wh">Where the first year's money goes</h2><div id="bars"></div></section>
+<section aria-labelledby="as" class="card" style="margin-top:28px"><h2 id="as" style="font-size:28px">Assumptions</h2>
+<div class="inp">
+<div><label for="u">Active members per month</label><input id="u" type="number" min="0" step="100"><p class="meta">Pilot size. The database plan covers up to 100,000 a month.</p></div>
+<div><label for="v">Video sessions per month on the site</label><input id="v" type="number" min="0" step="50"><p class="meta">0 if mentors share their own Zoom or Meet links.</p></div>
+<div><label for="len">Average session length (minutes)</label><input id="len" type="number" min="0" step="5"></div>
+<div><label for="ppl">People per session</label><input id="ppl" type="number" min="1" step="1"></div>
+<div><label for="rate">IT contractor hourly rate ($)</label><input id="rate" type="number" min="0" step="5"><p class="meta">Break-fix IT support runs about $125 to $250 an hour.</p></div>
+<div><label for="hrs">Troubleshooting hours per month</label><input id="hrs" type="number" min="0" step="1"></div>
+<div><label for="setup">Setup hours</label><input id="setup" type="number" min="0" step="1"><p class="meta">Accounts, domain, deploy pipeline and a backup check.</p></div>
+</div>
+<div class="row" style="margin-top:12px"><button id="reset" class="ghost">Back to the budget's numbers</button></div>
+</section>
+<section aria-labelledby="li" style="margin-top:28px"><h2 id="li">Every line item</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Service</th><th>Provider and plan</th><th>Monthly</th><th>Year 1</th><th>3 years</th><th>Notes</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="meta" style="margin-top:10px">Video: 10,000 free minutes a month, then $0.004 per person-minute. Members-per-month doesn't change the price until the database plan's 100,000 limit.</p>
+</section>
+<section class="grid" style="margin-top:28px;align-items:start">
+<div class="card"><h3>Not included</h3><ul style="padding-left:1.2em"><li>Building the app itself</li><li>Staff time answering member questions and running rematches</li><li>Legal and privacy compliance review</li></ul></div>
+<div class="card"><h3>Ways to spend less</h3><ul style="padding-left:1.2em"><li>Use free Zoom or Meet links instead of video in the site: saves about $140 a month at 500 sessions.</li><li>Start on Cloudflare's free plan during the pilot: saves $20 a month.</li><li>Fewer troubleshooting hours once the site is stable.</li></ul></div>
+<div class="card"><h3>Why there is no hardware</h3><p>The providers run, patch and physically secure the servers. Daily database backups come with the database plan. That's why tech support is a contractor paid by the hour, for app problems only.</p></div>
+</section>
+</div></main>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const D = { u: 1000, v: 500, len: 45, ppl: 2, rate: 150, hrs: 3, setup: 20 };
+let A = { ...D, ...(MM.load('budget') || {}) };
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const usd2 = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function lines() {
+  const video = Math.max(0, A.v * A.len * A.ppl - 10000) * 0.004;
+  return [
+    ['Website and app hosting', 'Vercel Pro, 1 seat', 0, 20, 'Includes a monthly usage credit.'],
+    ['Database, logins, files, chat', 'Supabase Pro', 0, 25, '100,000 monthly users, 8 GB database, daily backups.'],
+    ['Email alerts and reminders', 'Twilio SendGrid Essentials', 0, 19.95, '50,000+ emails a month.'],
+    ['Video calls on the site', 'Daily video API', 0, video, `${(A.v * A.len * A.ppl).toLocaleString('en-US')} person-minutes a month.`],
+    ['Security, CDN and SSL', 'Cloudflare Pro', 0, 20, 'Free plan works for a pilot.'],
+    ['Domain name', 'Any registrar', 0, 20 / 12, 'About $15 to $25 a year.'],
+    ['Monitoring, scheduling, help desk', 'Free tiers and built into the app', 0, 0, 'Sentry, UptimeRobot, Freshdesk free for 2 agents.'],
+    ['Tech support and troubleshooting', 'IT contractor', 0, A.rate * A.hrs, `${A.hrs} hours a month at $${A.rate}.`],
+    ['Setup and launch', 'IT contractor', A.rate * A.setup, 0, `${A.setup} hours at $${A.rate}, one time.`]
+  ].map(([n, p, o, m, note]) => ({ n, p, o, m, y1: o + m * 12, y3: o + m * 36, note }));
+}
+function draw() {
+  for (const k in D) if (document.activeElement !== $(k)) $(k).value = A[k];
+  const L = lines(), t = k => L.reduce((a, x) => a + x[k], 0);
+  $('hm').textContent = usd(t('m')); $('k1').textContent = usd(t('o')); $('k2').textContent = usd(t('m')); $('k3').textContent = usd(t('y1')); $('k4').textContent = usd(t('y3'));
+  const mx = Math.max(...L.map(x => x.y1)) || 1, tot = t('y1') || 1;
+  $('bars').innerHTML = L.slice().sort((a, b) => b.y1 - a.y1).map(x => `<div class="line"><span>${x.n}</span><div class="bar"><i style="width:${x.y1 / mx * 100}%;${x.y1 / tot > .25 ? 'background:var(--red)' : ''}"></i></div><b style="text-align:right">${usd(x.y1)}</b></div>`).join('');
+  $('tb').innerHTML = L.map(x => `<tr><td>${x.n}</td><td>${x.p}</td><td>${x.o ? usd(x.o) + ' once' : usd2(x.m)}</td><td>${usd(x.y1)}</td><td>${usd(x.y3)}</td><td>${MM.esc(x.note)}</td></tr>`).join('') + `<tr><td><b>Total</b></td><td></td><td><b>${usd2(t('m'))}</b></td><td><b>${usd(t('y1'))}</b></td><td><b>${usd(t('y3'))}</b></td><td>Plus ${usd(t('o'))} one-time setup, included in year 1</td></tr>`;
+  MM.save('budget', A);
+}
+for (const k in D) $(k).addEventListener('input', () => { const v = parseFloat($(k).value); A[k] = isFinite(v) && v >= 0 ? v : 0; draw(); });
+$('reset').onclick = () => { A = { ...D }; draw(); };
+draw();
+}
+</script>
+</body></html>

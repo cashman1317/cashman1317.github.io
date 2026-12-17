@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume check</title>
+<meta name="claude:search" content="A resume checker for service members moving to civilian jobs. Paste or upload a resume to get a score, a list of fixes, military jargon with civilian translations, and missing keywords for a target industry. Program staff can adjust the scoring rules in one settings file. Similar to an ATS resume scanner.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html" aria-current="page">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<style>
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.big{font:700 72px/1 "Barlow Condensed",sans-serif;color:var(--olive2)}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;font-size:15px;margin:8px 0}
+.cat .bar{grid-column:1/-1;height:10px}
+mark.j{background:light-dark(#ffd9dd,#5a1820);color:inherit;border-bottom:2px solid var(--red)}
+mark.k{background:light-dark(#dcebc9,#2b3d1c);color:inherit}
+mark.a{background:light-dark(#fff0b8,#4a3f10);color:inherit}
+#prev{white-space:pre-wrap;font-size:15px;max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--card)}
+.fix li{margin-bottom:8px}
+#rules{font:13px/1.45 ui-monospace,Menlo,monospace;min-height:340px}
+.w{display:grid;grid-template-columns:minmax(0,1fr) 120px 3em;gap:8px;align-items:center;font-size:15px}
+.w input{min-height:0;padding:0}
+</style>
+<header class="hero band"><div class="wrap"><h1>Resume check for veterans</h1><p>Paste or upload a resume to see how well it reads to a civilian hiring manager: which military terms need translating, which keywords your target industry expects, and what to fix first.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this tool</span>
+<h2 id="how">Check a resume in under a minute</h2>
+<ol>
+<li>Pick the industry you are aiming for. The keyword check changes with it.</li>
+<li>Paste your resume into the box, or press <b>Upload a file</b> to load a PDF, Word (.docx) or text file. A sample resume is already there so you can try it right away.</li>
+<li>Press <b>Check my resume</b>. You get a score out of 100, the fixes worth the most points first, and your resume with military terms marked in red, missing explanations in yellow, and industry keywords in green.</li>
+<li>Press <b>Swap in civilian terms</b> to replace the military terms with suggested wording, then check again. Always reread the result: the swaps are suggestions.</li>
+<li>Program staff can change how resumes are scored under <b>Adjust the scoring rules</b> at the bottom of the page.</li>
+<li>In <b>Mentor</b> view you can suggest edits to a mentee's resume in the <a href="workspace.html">workspace</a>. Only <b>Admin</b> view shows the scoring rules.</li>
+</ol>
+<p class="sample" style="margin-top:10px">Your resume stays in your browser. The sample resume is a fictional person.</p>
+</div></section>
+<main class="band"><div class="wrap two" style="grid-template-columns:minmax(0,1fr)">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;gap:24px">
+<section class="card" aria-labelledby="in"><h2 id="in" style="font-size:26px">Your resume</h2>
+<label for="target">Industry you are aiming for</label><select id="target"></select>
+<label for="file">Upload a file <small>(PDF, .docx or .txt)</small></label><input type="file" id="file" accept=".pdf,.docx,.txt,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<p id="fstat" class="meta" aria-live="polite"></p>
+<label for="txt">Or paste it here</label><textarea id="txt" style="min-height:360px;font-size:15px"></textarea>
+<div class="row" style="margin-top:12px"><button id="go">Check my resume</button><button id="swap" class="ghost">Swap in civilian terms</button><button id="undo" class="ghost" hidden>Undo swap</button><select id="samplePick" aria-label="Sample resume" style="width:auto"><option value="army">Sample: Army supply sergeant</option><option value="navy">Sample: Navy corpsman</option><option value="af">Sample: Air Force cyber tech</option><option value="usmc">Sample: Marine logistics chief</option></select><button id="sample" class="ghost">Load sample</button><button id="share" class="ghost" data-v="mentee">Share with my mentor</button></div><p id="shmsg" class="meta" aria-live="polite"></p>
+</section>
+<section aria-labelledby="out"><h2 id="out" style="font-size:26px">Results</h2>
+<div id="priv"></div>
+<div class="card score"><div><div class="big" id="total">–</div><div class="meta">out of 100</div></div><div style="flex:1 1 240px" id="cats"></div></div>
+<div class="card" style="margin-top:16px"><h3>Fix these first</h3><ol id="fixes" class="fix" style="padding-left:1.2em;margin:0"></ol></div>
+<div class="card" style="margin-top:16px"><h3>Military terms to translate</h3><div id="jt" class="scroll"></div></div>
+<div class="card" style="margin-top:16px"><h3>Keywords for <span id="tname"></span></h3><div id="kw"></div></div>
+<div class="card" style="margin-top:16px" id="ai" hidden><h3>Written feedback from Claude</h3><p class="meta">Sends the resume text to Claude for a short review. Nothing is saved.</p><button id="aib" class="ghost">Get written feedback</button><div id="aio" style="margin-top:12px;white-space:pre-wrap;font-size:15px" aria-live="polite"></div></div>
+<p style="margin-top:16px">Want someone to look at it with you? <a href="shortlist.html">Find a mentor who made the same move</a>.</p>
+</section>
+</div>
+<section aria-labelledby="pv" style="margin-top:8px"><h2 id="pv" style="font-size:26px">Your resume, marked up</h2><p class="meta"><mark class="j">Red</mark> military term to translate · <mark class="a">Yellow</mark> acronym to spell out · <mark class="k">Green</mark> keyword for your target industry</p><div id="prev"></div></section>
+</div></main>
+<section class="band howto" data-v="staff" aria-labelledby="adm"><div class="wrap">
+<details id="admin"><summary style="cursor:pointer"><h2 id="adm" style="display:inline">Adjust the scoring rules</h2></summary>
+<p style="margin-top:12px">Every rule the checker uses lives in one settings file, <b>resume-rules.json</b>: the weights, the military-to-civilian translations, action verbs, weak phrases, required sections, keywords for each industry, and privacy checks. The 1,000-keyword list it reads is <b>keywords.csv</b>. Change them here and press <b>Try these rules</b> to see the effect. Owners and editors of this site can press <b>Save for everyone</b> so every visitor gets the new rules.</p>
+<p id="src" class="status"></p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start">
+<div class="card"><h3>Weights</h3><div id="wts"></div>
+<h3 style="margin-top:20px">Add a translation</h3>
+<div class="row"><input id="tk" placeholder="Military term, e.g. Motor Sergeant" style="flex:1 1 160px"><input id="tv" placeholder="Civilian wording, e.g. Fleet maintenance supervisor" style="flex:2 1 200px"><button id="tadd" class="ghost">Add</button></div>
+</div>
+<div class="card"><h3>All rules</h3><label for="rules">resume-rules.json</label><textarea id="rules" spellcheck="false"></textarea><p id="rerr" class="status bad" aria-live="polite"></p></div>
+</div>
+<div class="row" style="margin-top:12px"><button id="rtry">Try these rules</button><button id="rsave" class="warn" hidden>Save for everyone</button><button id="rreset" class="ghost">Back to the file's rules</button><button id="rcopy" class="ghost">Copy rules</button></div>
+</details>
+</div></section>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = MM.esc;
+const SAMPLE = `SAM RIVERA
+San Antonio, TX · (210) 555-0147 · sam.rivera@example.com
+
+EXPERIENCE
+Platoon Sergeant, 3rd Battalion, U.S. Army                2019 – 2025
+- Responsible for 38 Soldiers and $12M in equipment on the Property Book
+- NCOIC of the S4 shop during a 9-month Deployment to CENTCOM
+- Tasked with conducting monthly inventories and managing the Motor Pool
+- Counseled subordinates and wrote NCOERs for 6 NCOs
+- Planned OPORD rehearsals and led AARs after every field exercise
+
+Supply Sergeant, 1st Brigade                                2014 – 2019
+- Managed hand receipts for 400 line items using GCSS-Army
+- Reduced lost equipment by 30% in one year by rebuilding the inventory process
+- Duties included ordering parts, tracking deliveries and training new supply clerks
+
+EDUCATION
+Associate of Applied Science, Logistics Management, Central Texas College
+
+SKILLS
+Inventory control, GCSS-Army, Microsoft Excel, team leadership, CDL Class A`;
+const SAMPLES = { army: SAMPLE,
+navy: `JORDAN PATEL
+Norfolk, VA · (757) 555-0193 · jordan.patel@example.com
+
+EXPERIENCE
+Leading Petty Officer, Hospital Corpsman, U.S. Navy          2018 – 2025
+- LPO for a 14-person Battalion Aid Station attached to 2nd Marine Division
+- Provided TCCC and sick call for 900 Marines and Sailors during 2 deployments
+- Managed the AMAL and controlled substances inventory with zero discrepancies
+- Trained 40 Corpsmen and Marines in combat lifesaver skills
+- Duties included maintaining medical readiness records in MRRS
+
+Hospital Corpsman, Naval Medical Center Portsmouth          2014 – 2018
+- Worked in the emergency department seeing up to 60 patients per shift
+- Tasked with triage, IVs and wound care
+
+EDUCATION
+Bachelor of Science in Health Sciences (in progress), Old Dominion University
+
+SKILLS
+Emergency care, triage, NREMT, inventory control, training, Microsoft Office`,
+af: `TAYLOR BROOKS
+Colorado Springs, CO · (719) 555-0128 · taylor.brooks@example.com
+
+EXPERIENCE
+NCOIC, Cyber Transport Systems, U.S. Air Force                2017 – 2025
+- NCOIC of a 22-Airman section maintaining the base network for 6,000 users
+- Led the cutover to a new core router stack with 4 hours of total downtime
+- Responsible for COMSEC accounts and TEMPEST inspections
+- Wrote EPRs and ran upgrade training for 9 Airmen
+- Reduced trouble tickets by 25% by rebuilding the patch schedule
+
+Cyber Transport Technician, 21st Space Wing                   2013 – 2017
+- Installed and maintained fiber, routers and switches across 40 buildings
+- Duties included responding to outages and documenting network changes
+
+EDUCATION
+Associate of Applied Science, Information Systems Technology, Community College of the Air Force
+
+SKILLS
+Cisco routing and switching, CompTIA Security+, network troubleshooting, Linux`,
+usmc: `CASEY MORALES
+Oceanside, CA · (760) 555-0172 · casey.morales@example.com
+
+EXPERIENCE
+Logistics Chief, Combat Logistics Battalion, U.S. Marine Corps  2016 – 2025
+- SNCOIC of embarkation for a 1,100-Marine MEU, loading 3 ships in 10 days
+- Responsible for $40M in rolling stock and containers on the TAMCN list
+- Wrote fitness reports and pros/cons for 15 Marines
+- Tasked with planning convoys and movement control during a 7-month deployment
+- Cut load planning time by 40% by building a shared spreadsheet tool
+
+Embarkation Specialist, 1st Marine Logistics Group              2012 – 2016
+- Prepared hazmat shipping papers and cargo manifests
+- Duties included coordinating rail and air movements
+
+EDUCATION
+Bachelor of Science in Supply Chain Management (in progress), San Diego State University
+
+SKILLS
+Load planning, hazmat shipping, Microsoft Excel, team leadership, forklift` };
+let FILE = null, RULES = null, KW = [], MIL = [], last = null, undo = null, db = null, saved = false;
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+async function loadFile() {
+  const [r, k] = await Promise.all([fetch('resume-rules.json').then(x => x.json()), fetch('keywords.csv').then(x => x.text())]);
+  FILE = r;
+  const rows = k.trim().split(/\r?\n/).slice(1).map(l => { const p = l.split(','); return { w: p[1], c: p.slice(2).join(',') }; });
+  return rows;
+}
+let ROWS = [];
+function useRules(r) {
+  RULES = r;
+  const cats = new Set(r.keywordCategories);
+  KW = ROWS.filter(x => cats.has(x.c) && x.w.length >= r.minKeywordLength);
+  MIL = ROWS.filter(x => x.c === r.militaryCategory).map(x => x.w);
+  $('target').innerHTML = Object.keys(r.targets).map(t => `<option>${esc(t)}</option>`).join('');
+  if (last && r.targets[last.target]) $('target').value = last.target;
+  $('rules').value = JSON.stringify(r, null, 2);
+  drawWeights();
+}
+function drawWeights() {
+  $('wts').innerHTML = Object.entries(RULES.weights).map(([k, v]) => `<div class="w"><label for="w_${k}" style="margin:0;font-weight:400">${esc(RULES.labels?.[k] || k)}</label><input type="range" id="w_${k}" min="0" max="50" value="${+v}"><span id="wv_${k}">${+v}</span></div>`).join('');
+}
+$('wts').addEventListener('input', e => { const k = e.target.id.slice(2); RULES.weights[k] = +e.target.value; $('wv_' + k).textContent = e.target.value; $('rules').value = JSON.stringify(RULES, null, 2); if (last) run(); });
+function find(text, term, cs) {
+  const re = new RegExp(`(^|[^A-Za-z0-9])(${reEsc(term)}s?)(?=$|[^A-Za-z0-9])`, cs ? 'g' : 'gi');
+  const out = []; let m; while ((m = re.exec(text))) out.push([m.index + m[1].length, m[2].length]);
+  return out;
+}
+function analyze(text, target) {
+  const R = RULES, res = {}, marks = [], fixes = [];
+  const words = (text.match(/\S+/g) || []).length;
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const bullets = lines.filter(l => /^[-•*▪◦·–]\s*/.test(l)).map(l => l.replace(/^[-•*▪◦·–]\s*/, ''));
+  const B = bullets.length ? bullets : lines.filter(l => l.split(/\s+/).length > 6);
+  // translations
+  const jar = [];
+  const keys = Object.keys(R.translations).sort((a, b) => b.length - a.length);
+  const taken = [];
+  for (const k of keys) {
+    const cs = k === k.toUpperCase() && k.length <= 6;
+    const hits = find(text, k, cs).filter(([i, l]) => !taken.some(([a, b]) => i < a + b && a < i + l));
+    if (hits.length) { jar.push({ k, v: R.translations[k], n: hits.length }); hits.forEach(h => { taken.push(h); marks.push([...h, 'j']); }); }
+  }
+  for (const t of MIL) {
+    if (t.length < 4 || R.translations[t]) continue;
+    const hits = find(text, t, false).filter(([i, l]) => !taken.some(([a, b]) => i < a + b && a < i + l));
+    if (hits.length) { jar.push({ k: t, v: '', n: hits.length }); hits.forEach(h => { taken.push(h); marks.push([...h, 'j']); }); }
+  }
+  res.translation = Math.max(0, 100 - R.penaltyPerJargonTerm * jar.length);
+  if (jar.length) fixes.push([R.weights.translation * (100 - res.translation) / 100, `Translate ${jar.length} military term${jar.length > 1 ? 's' : ''} into civilian words, starting with ${jar.slice(0, 3).map(j => '“' + esc(j.k) + '”').join(', ')}. Hiring managers outside the military may not know them.`]);
+  // keywords
+  const mk = ((MM.load('profile') || {}).kw || []), tk0 = R.targets[target] || [], tk = tk0.concat(mk.filter(k => !tk0.some(t => t.toLowerCase() === k.toLowerCase())));
+  const found = [], miss = [];
+  for (const k of tk) { const h = find(text, k, false); if (h.length) { found.push(k); h.forEach(x => { if (!taken.some(([a, b]) => x[0] < a + b && a < x[0] + x[1])) marks.push([...x, 'k']); }); } else miss.push(k); }
+  const general = [];
+  for (const x of KW) { if (general.length > 40) break; if (find(text, x.w, x.w.length <= 4 && x.w === x.w.toUpperCase()).length && !tk.some(t => t.toLowerCase() === x.w.toLowerCase())) general.push(x); }
+  const cov = tk.length ? found.length / tk.length : 1;
+  res.keywords = Math.round(Math.min(1, cov / R.keywordCoverageForFullScore) * 100);
+  if (res.keywords < 100) fixes.push([R.weights.keywords * (100 - res.keywords) / 100, `Add keywords ${esc(target.toLowerCase())} employers search for, where they are true for you: ${miss.slice(0, 5).map(esc).join(', ')}.`]);
+  // impact
+  const q = B.filter(b => /\d|%|\$/.test(b)).length;
+  const qr = B.length ? q / B.length : 0;
+  res.impact = Math.round(Math.min(1, qr / R.impactTarget) * 100);
+  if (res.impact < 100) fixes.push([R.weights.impact * (100 - res.impact) / 100, `Only ${q} of ${B.length} bullets have a number. Add results such as money saved, people led, percent improved, or time cut.`]);
+  // verbs
+  const av = new Set(R.actionVerbs.map(v => v.toLowerCase()));
+  const sv = B.filter(b => av.has((b.split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z]/g, ''))).length;
+  const weak = R.weakPhrases.filter(p => new RegExp(reEsc(p), 'i').test(text));
+  res.actionVerbs = Math.max(0, Math.round(Math.min(1, (B.length ? sv / B.length : 0) / R.actionVerbTarget) * 100) - R.penaltyPerWeakPhrase * weak.length);
+  if (res.actionVerbs < 100) fixes.push([R.weights.actionVerbs * (100 - res.actionVerbs) / 100, `Start each bullet with a strong verb such as Led, Reduced or Managed${weak.length ? `, and replace weak phrases like ${weak.slice(0, 3).map(w => '“' + esc(w) + '”').join(', ')}` : ''}.`]);
+  // sections
+  const secs = Object.entries(R.sections).map(([n, p]) => [n, new RegExp(p, 'im').test(text)]);
+  const have = secs.filter(s => s[1]).length;
+  res.sections = Math.round(have / secs.length * 100);
+  const missing = secs.filter(s => !s[1]).map(s => s[0]);
+  if (missing.length) fixes.push([R.weights.sections * (100 - res.sections) / 100, `Add the missing section${missing.length > 1 ? 's' : ''}: ${missing.map(esc).join(', ')}.`]);
+  // length
+  const { minWords: lo, maxWords: hi } = R.length;
+  res.length = words < lo ? Math.round(words / lo * 100) : words > hi ? Math.max(0, Math.round(100 - (words - hi) / hi * 100)) : 100;
+  if (res.length < 100) fixes.push([R.weights.length * (100 - res.length) / 100, words < lo ? `At ${words} words it is short. Aim for ${lo} to ${hi}, mostly by adding results to your bullets.` : `At ${words} words it is long. Trim to ${hi} or fewer by cutting older or less relevant duties.`]);
+  // acronyms
+  const allow = new Set(R.acronymAllowlist.map(a => a.toUpperCase()));
+  const acr = [...new Set((text.match(/\b[A-Z][A-Z0-9&+-]{1,7}s?\b/g) || []).map(a => a.replace(/[-+&]+$/, '').replace(/s$/, '')))].filter(a => /[A-Z]{2}/.test(a) && !allow.has(a) && !R.translations[a] && !/^\d/.test(a) && !taken.some(() => false) && !jar.some(j => j.k.toUpperCase() === a) && text.indexOf(a) >= 0 && a.length <= 8 && !/^[A-Z]+ [A-Z]+$/.test(a));
+  const acr2 = acr.filter(a => !lines.some(l => l === l.toUpperCase() && l.includes(a) && l.split(' ').length <= 4));
+  acr2.splice(0, acr2.length, ...acr2.filter(a => find(text, a, true).some(h => !taken.some(([x, y]) => h[0] < x + y && x < h[0] + h[1]))));
+  acr2.forEach(a => find(text, a, true).forEach(h => { if (!taken.some(([x, y]) => h[0] < x + y && x < h[0] + h[1])) marks.push([...h, 'a']); }));
+  res.acronyms = Math.max(0, 100 - R.penaltyPerAcronym * acr2.length);
+  if (acr2.length) fixes.push([R.weights.acronyms * (100 - res.acronyms) / 100, `Spell out or replace these acronyms: ${acr2.slice(0, 6).map(esc).join(', ')}.`]);
+  // privacy
+  const priv = Object.entries(R.privacy || {}).filter(([, p]) => new RegExp(p, 'i').test(text)).map(([n]) => n);
+  const W = R.weights, sumW = Object.values(W).reduce((a, b) => a + b, 0) || 1;
+  const total = Math.round(Object.keys(W).reduce((a, k) => a + (res[k] ?? 0) * W[k], 0) / sumW);
+  fixes.sort((a, b) => b[0] - a[0]);
+  return { res, total, fixes, jar, found, miss, general, marks, priv, words, target };
+}
+function markup(text, marks) {
+  marks.sort((a, b) => a[0] - b[0]);
+  let out = '', p = 0;
+  for (const [i, l, c] of marks) { if (i < p) continue; out += esc(text.slice(p, i)) + `<mark class="${c}">${esc(text.slice(i, i + l))}</mark>`; p = i + l; }
+  return out + esc(text.slice(p));
+}
+function run() {
+  const text = $('txt').value, target = $('target').value;
+  if (!text.trim()) { $('fixes').innerHTML = '<li>Paste or upload a resume first.</li>'; return; }
+  const a = last = analyze(text, target);
+  $('total').textContent = a.total;
+  const W = RULES.weights;
+  $('cats').innerHTML = Object.keys(W).filter(k => W[k] > 0).map(k => `<div class="cat"><span>${esc(RULES.labels?.[k] || k)}</span><b style="text-align:right">${a.res[k]}</b><div class="bar"><i style="width:${a.res[k]}%;${a.res[k] < 60 ? 'background:var(--red)' : ''}"></i></div></div>`).join('');
+  $('fixes').innerHTML = a.fixes.filter(f => f[0] > 0).slice(0, 6).map(f => `<li>${f[1]} <span class="meta">(up to +${Math.max(1, Math.round(f[0] / Object.values(W).reduce((x, y) => x + y, 0) * 100))} points)</span></li>`).join('') || '<li>Nothing major to fix. Have a mentor read it for tone and fit.</li>';
+  $('jt').innerHTML = a.jar.length ? `<table class="stack"><thead><tr><th>You wrote</th><th>A civilian reader would understand</th></tr></thead><tbody>${a.jar.map(j => `<tr><td>${esc(j.k)}${j.n > 1 ? ` <span class="meta">×${j.n}</span>` : ''}</td><td>${j.v ? esc(j.v) : '<span class="meta">Explain what this role or term meant in plain words</span>'}</td></tr>`).join('')}</tbody></table>` : '<p>No military jargon found.</p>';
+  $('tname').textContent = target.toLowerCase();
+  $('kw').innerHTML = `<div class="meta">Found</div><div class="chips">${a.found.map(k => `<span class="chip" style="background:light-dark(#dcebc9,#2b3d1c)">${esc(k)}</span>`).join('') || '<span class="meta">None yet</span>'}</div><div class="meta">Missing (add only if true for you)</div><div class="chips">${a.miss.map(k => `<span class="chip">${esc(k)}</span>`).join('') || '<span class="meta">None</span>'}</div>${a.general.length ? `<div class="meta">Other skills from the keyword list that employers recognize</div><div class="chips">${a.general.slice(0, 20).map(x => `<span class="chip" title="${esc(x.c)}">${esc(x.w)}</span>`).join('')}</div>` : ''}`;
+  $('priv').innerHTML = a.priv.length ? `<div class="notice" style="margin-bottom:16px"><h3>Remove private details</h3><p>Your resume seems to include: ${a.priv.map(esc).join(', ')}. Employers don't need these, and they put you at risk of identity theft.</p></div>` : '';
+  $('prev').innerHTML = markup(text, a.marks);
+  $('ai').hidden = !window._sample;
+}
+$('go').onclick = run;
+$('share').onclick = () => { MM.save('shared-resume', $('txt').value); try { localStorage.removeItem('mm-ws'); } catch (e) {} $('shmsg').innerHTML = 'Shared. Your mentor can now suggest changes in the <a href="workspace.html">workspace</a>.'; };
+$('target').onchange = () => last && run();
+$('sample').onclick = () => { $('txt').value = SAMPLES[$('samplePick').value] || SAMPLE; undo = null; $('undo').hidden = true; run(); };
+$('swap').onclick = () => {
+  if (!last) run();
+  undo = $('txt').value; let t = undo;
+  for (const k of Object.keys(RULES.translations).sort((a, b) => b.length - a.length)) { const cs = k === k.toUpperCase() && k.length <= 6; const v = RULES.translations[k]; t = t.replace(new RegExp(`(^|[^A-Za-z0-9])${reEsc(k)}(s?)(?=$|[^A-Za-z0-9])`, cs ? 'g' : 'gi'), (m, p, pl) => p + v + (pl && !/[s)]$/.test(v) ? 's' : '')); }
+  $('txt').value = t; $('undo').hidden = false; run();
+};
+$('undo').onclick = () => { if (undo != null) { $('txt').value = undo; undo = null; $('undo').hidden = true; run(); } };
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load ' + src)); document.head.appendChild(s); });
+$('file').onchange = async () => {
+  const f = $('file').files[0]; if (!f) return;
+  $('fstat').textContent = `Reading ${f.name}…`;
+  try {
+    let t = '';
+    if (/\.pdf$/i.test(f.name)) {
+      if (!window.pdfjsLib) { $('fstat').textContent = 'Loading the PDF reader (about 1.4 MB)…'; await loadScript('lib/pdf.min.js'); pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js'; }
+      const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+      for (let i = 1; i <= pdf.numPages; i++) { $('fstat').textContent = `Reading page ${i} of ${pdf.numPages}…`; const c = await (await pdf.getPage(i)).getTextContent(); let y = null; for (const it of c.items) { if (y !== null && Math.abs(it.transform[5] - y) > 2) t += '\n'; t += it.str; if (it.hasEOL) t += '\n'; y = it.transform[5]; } t += '\n\n'; }
+    } else if (/\.docx$/i.test(f.name)) {
+      if (!window.mammoth) { $('fstat').textContent = 'Loading the Word reader (about 0.6 MB)…'; await loadScript('lib/mammoth.browser.min.js'); }
+      t = (await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value;
+    } else t = await f.text();
+    $('txt').value = t.replace(/\n{3,}/g, '\n\n').trim(); $('fstat').textContent = `Loaded ${f.name}.`; run();
+  } catch (e) { $('fstat').textContent = `Couldn't read that file. Try saving it as .docx or copy and paste the text instead.`; }
+};
+/* rules editing */
+function parseRules() { try { const r = JSON.parse($('rules').value); for (const k of ['weights', 'translations', 'actionVerbs', 'sections', 'targets']) if (!r[k]) throw new Error(`The rules need a "${k}" entry.`); $('rerr').textContent = ''; return r; } catch (e) { $('rerr').textContent = 'These rules have a mistake: ' + e.message; return null; } }
+$('rtry').onclick = () => { const r = parseRules(); if (r) { useRules(r); $('src').textContent = 'Trying your changes in this browser only. Other visitors still get the saved rules.'; if (last || $('txt').value) run(); } };
+$('tadd').onclick = () => { const k = $('tk').value.trim(), v = $('tv').value.trim(); if (!k || !v) return; RULES.translations[k] = v; $('rules').value = JSON.stringify(RULES, null, 2); $('tk').value = $('tv').value = ''; $('src').textContent = `Added “${k}”. Press Save for everyone to keep it.`; if (last) run(); };
+$('rcopy').onclick = async () => { try { await navigator.clipboard.writeText($('rules').value); $('src').textContent = 'Rules copied.'; } catch (e) { $('rules').select(); $('src').textContent = 'Select all and copy the rules from the box.'; } };
+$('rreset').onclick = async () => {
+  useRules(JSON.parse(JSON.stringify(FILE)));
+  if (db && saved) { try { await db.doc('config/resume-rules').delete(); saved = false; $('src').textContent = 'Back to the rules in resume-rules.json, for everyone.'; } catch (e) { $('src').textContent = 'Back to the file rules in this browser. Only owners and editors can change them for everyone.'; } }
+  else $('src').textContent = 'Using the rules in resume-rules.json.';
+  if (last) run();
+};
+$('rsave').onclick = async () => {
+  const r = parseRules(); if (!r || !db) return;
+  try { await db.doc('config/resume-rules').set({ json: JSON.stringify(r), at: Date.now() }); saved = true; useRules(r); $('src').textContent = 'Saved. Every visitor now gets these rules.'; if (last) run(); }
+  catch (e) { $('src').textContent = 'Only the site owner and editors can save rules for everyone. Your changes still apply in this browser.'; }
+};
+(async () => {
+  try { ROWS = await loadFile(); } catch (e) { $('src').textContent = 'Could not load the rules file.'; return; }
+  useRules(JSON.parse(JSON.stringify(FILE)));
+  $('src').textContent = 'Using the rules in resume-rules.json.';
+  $('txt').value = SAMPLE; run();
+  const cl = window.claude;
+  if (cl?.use) {
+    cl.use('db').then(async d => {
+      if (!d) return; db = d; $('rsave').hidden = false;
+      const t = setTimeout(() => {}, 10000);
+      try { const s = await d.doc('config/resume-rules').get(); clearTimeout(t); if (s.exists) { const r = JSON.parse(s.data().json); saved = true; useRules(r); $('src').textContent = `Using the rules staff saved on ${new Date(s.data().at).toLocaleDateString()}. The file's rules are the fallback.`; run(); } } catch (e) {}
+    }).catch(() => {});
+    cl.use('sample').then(s => { if (!s) return; window._sample = s; $('ai').hidden = false; }).catch(() => {});
+  }
+})();
+$('aib').onclick = async () => {
+  const s = window._sample; if (!s || !last) return;
+  $('aib').disabled = true; $('aio').textContent = 'Thinking…';
+  const prompt = `You are a career coach for U.S. service members moving into civilian jobs. Review this resume for someone aiming at ${last.target}. Give 5 short, specific, numbered suggestions in plain English, each under 40 words, focused on translating military experience, showing results, and fitting the target industry. Do not invent facts about the person. Resume:\n\n${$('txt').value.slice(0, 12000)}`;
+  try { await s(prompt, { onText: ({ text }) => { $('aio').textContent = text; } }); }
+  catch (e) { $('aio').textContent = e.code === 'not_granted' ? 'Written feedback is not available here.' : e.code === 'rate_limited' ? 'Too many requests right now. Try again in a few minutes.' : 'Could not get feedback right now.'; }
+  $('aib').disabled = false;
+};
+}
+</script>
+</body></html>

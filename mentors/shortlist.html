@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hybrid shortlist demo</title>
+<meta name="claude:search" content="A clickable demo of the recommended hybrid mentor matching flow for recently retired service members. Visitors answer five questions, get a ranked shortlist of 3 to 5 fictional mentors with reasons and a new-mentor slot, reorder it, and send requests down the list while a staff view shows declines, rematches and anchor mentors.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html" aria-current="page">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<header class="hero band"><div class="wrap"><h1>Proposal D: Hybrid shortlist</h1><p>The recommended option. The site scores mentors and shows each mentee a ranked shortlist of 3 to 5 with reasons. The mentee chooses the order, and requests go out one at a time until a mentor accepts. New members get a boost, and anyone declined 3 times gets a staff-led rematch.</p></div></header>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this demo</span>
+<h2 id="how">You are a service member who just retired, and the site helps you choose</h2>
+<ol>
+<li><b>Step 1:</b> answer the 5 questions. They are filled with a sample answer, so you can press <b>Show my shortlist</b> right away or change them first.</li>
+<li><b>Step 2:</b> read why each mentor was suggested. At least one is marked <b>New mentor</b> on purpose. Use <b>Move up</b> and <b>Move down</b> to put them in the order you want, remove anyone, or add someone from the full directory.</li>
+<li><b>Step 3:</b> press <b>Send requests in this order</b>, then press <b>Let 5 days pass</b> to see each mentor's answer. A decline sends the request to the next mentor automatically.</li>
+<li>Change <b>How mentors answer</b> to <b>Every mentor declines</b> to see the safety net: a profile tip after 2 declines, a staff rematch after 3, and a confirmed anchor mentor after that. Pick <b>Next mentor flags a conduct concern</b> to see how staff review it.</li>
+<li>Once you are matched, use the check-in buttons to rate the match after the first call and at 30 and 90 days.</li>
+<li>The right-hand panel in Step 3 shows what staff see at the same time. Press <b>Start over</b> at any time to reset.</li>
+<li>Switch <b>Viewing as</b> at the top to <b>Mentor</b> to answer each request yourself, with a private reason if you decline. <b>Admin</b> shows the mentee, the mentor and the staff panel together.</li>
+</ol>
+<p class="sample" style="margin-top:10px">All mentors and staff are fictional sample people. Nothing you type is sent anywhere.</p>
+</div></section>
+<main class="band"><div class="wrap">
+<section id="s1" data-v="mentee" aria-labelledby="h1x"><h2 id="h1x">Step 1: Your profile</h2>
+<div class="card" style="max-width:640px"><form id="pf"></form><div class="row" style="margin-top:16px"><button id="go">Show my shortlist</button><button id="reset" class="ghost">Start over</button></div></div></section>
+<section id="s2" data-v="mentee" aria-labelledby="h2x" style="margin-top:40px" hidden><h2 id="h2x">Step 2: Your shortlist</h2>
+<p>Ranked by match score. Put them in the order you want to ask them. Only one mentor is asked at a time, and they have 5 days to answer.</p>
+<div id="sl" class="grid"></div>
+<details class="card" style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Browse the full directory to add someone</summary><div id="more" class="grid" style="margin-top:12px"></div></details>
+<details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Why some mentors are not shown</summary><div id="out" class="scroll" style="margin-top:12px"></div></details>
+<label for="note" style="margin-top:20px">A short note your mentors will see</label><textarea id="note" style="max-width:640px">I retire in March after 22 years in Army logistics. I want to move into supply chain management and need help putting my experience into civilian words.</textarea>
+<div id="crisis" style="max-width:640px"></div>
+<div class="row" style="margin-top:12px"><button id="send">Send requests in this order</button></div></section>
+<section id="s3" aria-labelledby="h3x" style="margin-top:40px" hidden><h2 id="h3x">Step 3: Your requests</h2>
+<div class="row"><button id="tick">Let 5 days pass</button><span data-v="mentee" class="row"><label for="mode" style="margin:0">How mentors answer</label><select id="mode" style="width:auto"><option value="real">Realistically</option><option value="decline">Every mentor declines</option><option value="conduct">Next mentor flags a conduct concern</option></select></span></div>
+<div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<div class="card" data-v="mentee"><span class="vtag">Mentee</span><h3>What you see</h3><p id="day" class="meta"></p><div id="order"></div><div id="you" class="log" aria-live="polite" style="margin-top:12px"></div></div>
+<div class="card" data-v="mentor"><span class="vtag">Mentor</span><h3>Mentor inbox</h3><div id="mbox"></div></div>
+<div class="card" data-v="staff" style="background:var(--sand2)"><span class="vtag">Admin</span><h3>What staff see</h3><p class="meta">Private to the program team</p><div id="staff" class="log"></div></div>
+</div>
+<div id="ci" class="card" style="margin-top:16px" hidden><h3>Check-ins</h3><p>Both people rate the match three times. The ratings show which matching factors predict good matches, and staff retune the weights every quarter.</p>
+<div class="row" id="cibtn"></div><div id="ciq" style="margin-top:12px"></div></div>
+</section>
+</div></main>
+<section class="band howto"><div class="wrap">
+<h2>How the matching works</h2>
+<div class="grid">
+<div><h3>Score</h3><p>Must-match questions (goal, help needed, availability, commitment length) filter out mentors who can't help. The rest are scored: high-weight factors count 10, medium 5, low 2. Active mentors who reply quickly get a small boost, and mentors with pending requests or nearly full capacity drop down the list.</p></div>
+<div><h3>New members first</h3><p>Every shortlist includes at least one newer mentor who is a real fit. New mentors get a boost of up to +20 that fades over their first 60 days or first 2 matches. The boost never lifts anyone past a must-match filter.</p></div>
+<div><h3>Declines</h3><p>Every decline needs a private reason. After 2, the mentee gets a profile tip and a refreshed list. After 3, staff call within 48 hours and hand-pick a mentor, with a cohort seat to start right away. After that, an anchor mentor who agreed in advance takes the referral. A mentee never sees a count of declines.</p></div>
+<div><h3>Safety</h3><p>A decline marked as a conduct concern goes to staff, not to the next mentor. If a note mentions a crisis, housing or money emergency, the mentee sees crisis resources at once and staff are alerted.</p></div>
+</div></div></section>
+<section class="band" data-v="mentor staff" style="border-top:1px solid var(--line)"><div class="wrap" id="locp"></div></section>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+$('pf').innerHTML = MM.profileForm('p');
+const blank = () => ({ stage: 1, prof: MM.sampleProfile, list: [], i: 0, day: 0, dec: 0, phase: 'list', you: [], staff: [], tried: [], match: null, coh: false, a10: false });
+let S = MM.load('hyb') || blank();
+MM.fillProfile('p', S.prof); MM.bindXlate('p');
+const sc = id => MM.score(MM.byId(id), S.prof);
+const pool = () => MM.rank(S.prof).filter(x => x.ok && x.open > 0);
+function build() {
+  const r = pool(); let top = r.slice(0, 4);
+  if (!top.some(x => MM.isNew(x.m))) { const n = r.find(x => MM.isNew(x.m)); if (n) top.push(n); else if (r[4]) top.push(r[4]); }
+  else if (r[4]) top.push(r[4]);
+  S.list = top.map(x => x.m.id);
+}
+const first = id => MM.byId(id).name.split(' ')[0];
+const you = (t, c = '') => S.you.unshift({ t, c, d: S.day });
+const staff = (t, c = '') => S.staff.unshift({ t, c, d: S.day });
+function drawList() {
+  $('sl').innerHTML = S.list.map((id, k) => {
+    const s = sc(id);
+    const brk = s.parts.map(([a, b]) => `${a} ${b > 0 && a !== 'Profile fit' ? '+' : ''}${b}`).join(' · ');
+    const acts = S.stage >= 3 ? '' : `<button class="ghost" data-up="${k}" ${k ? '' : 'disabled'}>Move up</button><button class="ghost" data-dn="${k}" ${k < S.list.length - 1 ? '' : 'disabled'}>Move down</button><button class="ghost" data-rm="${k}" ${S.list.length > 1 ? '' : 'disabled'}>Remove</button>`;
+    return MM.mentorCard(s, acts, { reasons: true, score: true }).replace('<article class="card">', `<article class="card"><div class="meta" style="font-weight:600">Your choice #${k + 1}</div>`).replace('</article>', `<p class="meta" style="margin-top:6px">${brk}</p></article>`);
+  }).join('');
+  const rest = pool().filter(x => !S.list.includes(x.m.id));
+  $('more').innerHTML = rest.map(x => MM.mentorCard(x, `<button data-add="${x.m.id}" ${S.list.length >= 5 ? 'disabled title="Your list already has 5"' : ''}>Add to my list</button>`, { reasons: true })).join('') || '<p>Everyone who fits is already on your list.</p>';
+  const out = MM.rank(S.prof).filter(x => !x.ok || x.open <= 0);
+  $('out').innerHTML = out.length ? `<table class="stack"><thead><tr><th>Mentor</th><th>Reason not shown</th></tr></thead><tbody>${out.map(x => `<tr><td>${MM.esc(x.m.name)}</td><td>${MM.esc(x.ok ? 'No open slots right now' : x.fails.join('; '))}</td></tr>`).join('')}</tbody></table>` : '<p>Every mentor fits your answers.</p>';
+}
+function drawReq() {
+  $('day').textContent = S.match ? `Day ${S.day}` : `Day ${S.day} of your search · goal: a match within 14 days`;
+  $('order').innerHTML = '<ol style="padding-left:1.2em;margin:0">' + S.list.map((id, k) => {
+    const t = S.tried.find(x => x.id === id);
+    const st = S.match === id ? '<span class="status ok">Matched</span>' : t ? '<span class="meta">Asked</span>' : k === S.i && S.phase === 'list' ? '<span class="status">Asked now, 5 days to answer</span>' : '<span class="meta">Waiting</span>';
+    return `<li>${MM.esc(MM.byId(id).name)} · ${st}</li>`;
+  }).join('') + '</ol>';
+  $('you').innerHTML = S.you.map(l => `<div class="${l.c}"><span class="meta">Day ${l.d}</span><br>${l.t}</div>`).join('');
+  $('staff').innerHTML = S.staff.map(l => `<div class="${l.c}"><span class="meta">Day ${l.d}</span><br>${l.t}</div>`).join('') || '<div class="meta">No alerts. Everything is on track.</div>';
+  $('tick').disabled = !!S.match;
+  drawCI();
+}
+function draw() {
+  $('s2').hidden = S.stage < 2; $('s3').hidden = S.stage < 3 && MM.role() !== 'mentor';
+  if (S.stage >= 2) drawList();
+  if (S.stage >= 3) drawReq();
+  drawMbox();
+  $('send').disabled = S.stage >= 3; $('go').textContent = S.stage >= 2 ? 'Rebuild my shortlist' : 'Show my shortlist';
+  $('crisis').innerHTML = MM.crisis($('note').value) ? MM.crisisHTML : '';
+  MM.save('hyb', S);
+}
+function ask(id, how) {
+  S.cur = id; S.sent = S.day;
+  if (how) staff(how);
+}
+function tick(given) {
+  const mode = given ? (given.r === 'flag' ? 'conduct' : 'given') : MM.role() === 'mentor' ? 'none' : $('mode').value, force = mode === 'decline';
+  if (S.phase === 'review') { S.day += 2; S.phase = S.prev; staff('Review finished: no issue found with the mentee. Requests resumed.', 'good'); you('Thanks for waiting. We\'ve reached out to your next mentor.'); advance(); return; }
+  if (mode === 'conduct' && (given || !S.flagged)) { S.flagged = true; S.day += 3; const m0 = MM.byId(S.cur); S.tried.push({ id: S.cur, r: 'flag' }); S.prev = S.phase; S.phase = 'review'; staff(`<b>Conduct concern</b> flagged by ${MM.esc(m0.name)}. This did not go to the next mentor. Requests are paused until staff review it within 2 days.`, 'bad'); you('Your request is with our team for a quick check. Morgan from Military Mentors will be in touch within 2 days.'); return; }
+  S.day += 5;
+  if (S.phase === 'anchor') return;
+  const id = S.cur, m = MM.byId(id), s = sc(id);
+  const res = given || (mode === 'none' ? { r: 'expire' } : MM.reply(s, force));
+  S.tried.push({ id, r: res.r });
+  if (res.r === 'accept') {
+    S.match = id; if (!S.list.includes(id)) S.list.push(id);
+    you(`<b>${MM.esc(m.name)} accepted!</b> Pick a time for your first call from their calendar. We'll check in after the call and at 30 and 90 days.`, 'good');
+    staff(`Matched with ${MM.esc(m.name)} on day ${S.day}.`, 'good');
+  } else if (res.r === 'expire') {
+    staff(`${MM.esc(m.name)} did not answer within 5 days. This counts against the mentor's response rate, not the mentee.`);
+    advance();
+  } else {
+    S.dec++;
+    staff(`${MM.esc(m.name)} declined. Private reason: “${MM.esc(res.why)}”. Declines so far: ${S.dec}.`, 'bad');
+    if (S.dec === 2) {
+      const extra = pool().find(x => !S.list.includes(x.m.id));
+      if (extra) S.list.push(extra.m.id);
+      staff('2 declines: reasons checked. Experience mismatches widen the search, and busy mentors move down. Profile tip sent and shortlist refreshed.');
+      you('Tip: adding a target role and your military job to your profile helps mentors see how they can help. We\'ve also added a mentor to your list.');
+    }
+    if (S.dec === 3 && S.phase !== 'rematch') return rematch();
+    if (S.phase === 'rematch' && S.dec >= 4) return anchor();
+    advance();
+  }
+  check();
+}
+function advance() {
+  if (S.phase === 'rematch') {
+    const n = pool().find(x => !S.tried.some(t => t.id === x.m.id));
+    if (!n || S.dec >= 4) return anchor();
+    ask(n.m.id, `Staff hand-picked ${MM.esc(n.m.name)} and asked them directly.`);
+    you(`Staff have asked ${MM.esc(n.m.name)} personally on your behalf.`);
+    return;
+  }
+  S.i++;
+  if (S.i >= S.list.length) return rematch();
+  ask(S.list[S.i]);
+  you("We've reached out to your next mentor.");
+}
+function rematch() {
+  S.phase = 'rematch';
+  staff('<b>Priority rematch opened.</b> Call the mentee within 48 hours, review the profile together and hand-pick a mentor. Cohort seat offered.', 'bad');
+  you('<b>A message from Morgan on the Military Mentors team:</b> “I\'d like to help you find the right mentor myself. I\'ll call you within 48 hours. In the meantime, you have a seat in the Operations and supply chain cohort that starts next month, so you can get going right away.”');
+  S.coh = true;
+  const n = pool().find(x => !S.tried.some(t => t.id === x.m.id));
+  if (n) ask(n.m.id, `Staff hand-picked ${MM.esc(n.m.name)} and asked them directly.`); else anchor();
+}
+function anchor() {
+  S.phase = 'anchor';
+  const a = MM.rank({ ...S.prof, help: '', commit: '', avail: '' }).find(x => x.m.anchor && !S.tried.some(t => t.id === x.m.id)) || MM.rank(S.prof).find(x => x.m.anchor);
+  S.match = a.m.id; if (!S.list.includes(a.m.id)) S.list.push(a.m.id);
+  staff(`Referred to anchor mentor ${MM.esc(a.m.name)}, who agreed in advance to accept staff referrals.`, 'good');
+  you(`<b>You have a confirmed mentor: ${MM.esc(a.m.name)}.</b> This is a confirmed match, not another request. Pick a time for your first call.`, 'good');
+}
+const CI = ['After the first call', 'At 30 days', 'At 90 days'];
+function drawCI() {
+  $('ci').hidden = !S.match; if (!S.match) return;
+  S.ci = S.ci || [];
+  $('cibtn').innerHTML = CI.map((c, k) => `<button class="${S.ci[k] ? 'ghost' : ''}" data-ci="${k}" ${k > S.ci.length ? 'disabled' : ''}>${c}${S.ci[k] ? ': ' + S.ci[k] + ' of 5' : ''}</button>`).join('');
+  const k = S.ci.length;
+  $('ciq').innerHTML = S.ciOpen === k && k < 3 ? `<p><b>${CI[k]}:</b> how is it going with ${MM.esc(first(S.match))}?</p><div class="stars" role="group" aria-label="Rating">${[1, 2, 3, 4, 5].map(n => `<button data-star="${n}" aria-label="${n} of 5">${'★'.repeat(n)}</button>`).join('')}</div>` : k >= 3 ? '<p class="status ok">All check-ins done. The relationship can continue or close with a thank-you to the mentor.</p>' : '';
+}
+function drawMbox() {
+  const b = $('mbox');
+  if (S.stage < 3) { b.innerHTML = '<p>No requests yet. In real use, requests arrive when a mentee puts you on their list.</p><button id="seed">Have a sample mentee send a request</button>'; return; }
+  if (S.match) { b.innerHTML = `<p class="status ok">${MM.esc(MM.byId(S.match).name)} is now this mentee's mentor.</p><p class="meta">Check-ins arrive after the first call and at 30 and 90 days.</p>`; return; }
+  if (S.phase === 'review') { b.innerHTML = '<p>No request right now. Staff are reviewing a flag before any more requests go out.</p>'; return; }
+  const m = MM.byId(S.cur), s = sc(S.cur), p = S.prof, since = S.day - (S.sent || 0);
+  b.innerHTML = `<p class="meta">Signed in as <b>${MM.esc(m.name)}</b>, the mentor being asked now. The request moves to the next mentor if you decline or don't answer.</p>
+  <article class="card" style="padding:12px"><h3>New request: Sam R.</h3><div class="meta">${MM.esc(p.branch || 'Service member')}${p.tier ? ', ' + MM.esc(p.tier.toLowerCase()) : ''}${p.term ? ', ' + MM.esc(p.term) : ''} · just retired</div>
+  <div class="chips"><span class="chip new">New member</span><span class="chip">${MM.esc(p.goal)}</span><span class="chip">${MM.esc(p.industry)}</span><span class="chip">Needs: ${MM.esc(p.help.toLowerCase())}</span></div>
+  <p style="font-size:15px">“${MM.esc($('note').value)}”</p>
+  ${s.reasons.length ? `<div class="meta">Why you fit</div><ul class="reasons">${s.reasons.slice(0, 3).map(r => `<li>${MM.esc(r)}</li>`).join('')}</ul>` : ''}
+  <p class="meta">You have 5 days to answer.</p>
+  <div class="row"><button id="macc">Accept</button><select id="mwhy" aria-label="Private reason for declining" style="width:auto;flex:1 1 180px">${MM.declineReasons.map(r => `<option>${MM.esc(r)}</option>`).join('')}</select><button id="mdec" class="ghost">Decline</button></div></article>`;
+}
+function check() {
+  if (!S.match && S.day >= 10 && !S.a10) { S.a10 = true; staff('Alert: mentee waiting 10 days without a match.', 'bad'); }
+  if (!S.match && S.day >= 14 && !S.coh) { S.coh = true; you('While you wait, you have a seat in next month\'s cohort, so the wait is never empty.'); staff('14 days without a match: cohort seat offered.'); }
+}
+document.addEventListener('click', e => {
+  const d = e.target.dataset || {};
+  if (d.up) { const k = +d.up; [S.list[k - 1], S.list[k]] = [S.list[k], S.list[k - 1]]; }
+  else if (d.dn) { const k = +d.dn; [S.list[k + 1], S.list[k]] = [S.list[k], S.list[k + 1]]; }
+  else if (d.rm) S.list.splice(+d.rm, 1);
+  else if (d.add) S.list.push(+d.add);
+  else if (d.ci) S.ciOpen = +d.ci;
+  else if (d.star) { const n = +d.star, k = S.ci.length; S.ci.push(n); S.ciOpen = null; staff(`${CI[k]} rating: ${n} of 5. Saved for the quarterly weight review.`); if (n <= 2) { you(`Sorry it isn't working. Would you like a different mentor? We can rematch you, and ${MM.esc(first(S.match))} won't be told why.`, 'bad'); staff('Low rating: offer the mentee a rematch.', 'bad'); } else you(`Thanks for rating your match ${CI[k].toLowerCase()}.`); }
+  else return;
+  draw();
+});
+$('go').onclick = () => { S = { ...blank(), prof: MM.readProfile('p'), stage: 2 }; build(); draw(); $('s2').scrollIntoView({ behavior: 'smooth' }); };
+$('send').onclick = () => {
+  S.staff = [];
+  if (MM.crisis($('note').value)) staff('Crisis words in the mentee\'s note. Crisis resources shown; staff to reach out today.', 'bad');
+  S.stage = 3; S.i = 0; S.day = 0; S.dec = 0; S.tried = []; S.phase = 'list'; S.match = null; S.flagged = false; S.ci = []; S.ciOpen = null;
+  S.you = [{ t: `Request sent to ${MM.esc(MM.byId(S.list[0]).name)}, your #1 choice.`, c: '', d: 0 }];
+  ask(S.list[0]); draw(); $('s3').scrollIntoView({ behavior: 'smooth' });
+};
+$('tick').onclick = () => { tick(); draw(); };
+document.addEventListener('click', e => {
+  const id = e.target.id;
+  if (id === 'seed') { S = { ...blank(), prof: MM.readProfile('p'), stage: 2 }; build(); $('send').click(); return; }
+  if (id === 'macc') { S.day = Math.max(S.day, (S.sent || 0) + 2) - 5; tick({ r: 'accept' }); draw(); }
+  if (id === 'mdec') { const why = $('mwhy').value; S.day = Math.max(S.day, (S.sent || 0) + 2) - 5; if (why.startsWith('Conduct')) { S.day += 5; tick({ r: 'flag' }); } else tick({ r: 'decline', why }); draw(); }
+});
+MM.onRole.push(() => draw());
+$('note').addEventListener('input', draw);
+$('reset').onclick = () => { S = blank(); MM.fillProfile('p', S.prof); draw(); };
+draw();
+}
+MM.locPanel('locp', { key: 'hyb', mentor: 1, dest: 'San Antonio, TX' });
+</script>
+</body></html>

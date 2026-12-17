@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Military Mentors</title>
+<meta name="claude:search" content="The home page for the Military Mentors prototypes, which connect recently retired service members with mentors. It explains how to use the site, links to four working demos (open directory, assigned match, cohort groups and hybrid shortlist), a mentor-side demo, a resume checker, a mentor and mentee workspace with chat, and an admin dashboard, with mentee, mentor and admin views, offers a short tour, and compares the four with simple bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css"><link rel="artifact-thumbnail" href="thumb.png">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="top" aria-label="Site"><b>Military Mentors</b><a href="index.html" aria-current="page">Home</a><a href="directory.html">A. Directory</a><a href="assigned.html">B. Assigned</a><a href="cohorts.html">C. Cohorts</a><a href="shortlist.html">D. Shortlist</a><a href="mentor.html">For mentors</a><a href="resume.html">Resume check</a><a href="workspace.html">Workspace</a></nav>
+<style>
+.hgrid{display:grid;gap:32px;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.hero svg{width:100%;height:auto;display:block}
+.big{font:400 64px/1 "Saira Stencil One","Barlow Condensed",sans-serif;color:var(--olive2)}
+.cmp{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.cmp .r{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-size:15px;margin:6px 0}
+.cmp .bar{height:12px}
+.rec .bar i{background:var(--red)}
+.docs a{font-weight:600}
+</style>
+<header class="hero band"><div class="wrap hgrid">
+<div>
+<div data-v="mentor noadmin">
+<p class="kick">Military Mentors · for veterans who made the move</p>
+<h1>You made the move. Help the next service member make theirs.</h1>
+<p style="font-size:19px">Give 2 to 4 hours a month to someone who just took off the uniform. You choose how many mentees, what you help with and when you're free. We handle matching, training and support.</p>
+<div class="row" style="margin-top:16px"><a class="btn" href="mentor.html" style="background:#f3efe0;color:#2b331a;border-color:#f3efe0">Open my mentor dashboard</a><a class="btn" href="#mwait" style="background:transparent;color:#f3efe0;border-color:#e9dcae">See who's waiting</a></div>
+<p class="meta" style="color:#e3dfcc;margin-top:14px">Looking for a mentor yourself? <button type="button" class="linkbtn" data-go="mentee" data-href="index.html">Switch to the mentee view</button>. This site is a working demo with sample people.</p>
+</div>
+<div data-v="mentee">
+<p class="kick">Military Mentors · free for service members</p>
+<h1>Just retired? Get a mentor who already made the move.</h1>
+<p style="font-size:19px">One-on-one help from veterans who left the service and built civilian careers. Answer 5 questions, pick from 3 to 5 mentors chosen for you, and have your first call within two weeks.</p>
+<div class="row" style="margin-top:16px"><a class="btn" href="shortlist.html" data-go="mentee" data-href="shortlist.html" style="background:#f3efe0;color:#2b331a;border-color:#f3efe0">Find my mentor</a><a class="btn" href="#tools" style="background:transparent;color:#f3efe0;border-color:#e9dcae">Try the free tools</a></div>
+<p class="meta" style="color:#e3dfcc;margin-top:14px">Already out and doing well? <a href="mentor.html" style="color:#f3efe0">Become a mentor</a>. This site is a working demo with sample people.</p>
+</div>
+</div>
+<div class="tilt" id="tilt"><img src="img/3d/hero.svg" width="560" height="410" alt="A 3D scene: a newly retired service member on one platform, four bridges labelled A to D, and four mentors on a second platform across them"></div>
+</div></header>
+<section class="band" data-v="mentor noadmin" aria-labelledby="mwhy"><div class="wrap">
+<h2 id="mwhy">Why veterans mentor here</h2>
+<div class="why">
+<div class="card"><b class="num">2–4</b><h3>Hours a month</h3><p>Most pairs talk 30 to 60 minutes every week or two, by phone, video or chat. You set the schedule.</p></div>
+<div class="card"><b class="num">1–5</b><h3>Mentees, your choice</h3><p>Set your own number of open slots and pause any time. Nobody is sent to you once you're full.</p></div>
+<div class="card"><b class="num">1 hr</b><h3>Training, then you're set</h3><p>A one-hour course on listening, boundaries and when to bring in staff. No teaching experience needed.</p></div>
+<div class="card"><b class="num">24/7</b><h3>Staff behind you</h3><p>Message staff, book office hours, and flag a concern. If a mentee is in crisis, staff take it from there.</p></div>
+</div>
+<h2 style="margin-top:36px">How mentoring works</h2>
+<ol class="steps3">
+<li><b>Apply and get verified</b><span>A 10-minute profile, a DD-214 check, two references and the one-hour training.</span></li>
+<li><b>Say yes to people who fit</b><span>Each request shows why the mentee was matched to you. Answer within 5 days. Decline with a private reason if it isn't right.</span></li>
+<li><b>Meet, guide and get support</b><span>Chat, suggest resume edits and target jobs, and keep private notes. Staff are a message away.</span></li>
+</ol>
+<h2 id="mwait" style="margin-top:36px">Service members waiting right now</h2>
+<p>These members are looking for someone like you. Open your dashboard to see who fits you best.</p>
+<div id="mwl" class="spot"></div>
+<div class="quotes">
+<figure class="card"><blockquote>"Someone did this for me in 2019. Spending an hour a week with Carlos is the easiest way I know to pay it back."</blockquote><figcaption>Dana W., Army, now a supply chain manager</figcaption></figure>
+<figure class="card"><blockquote>"I was worried about the time. It's one call every other week, and staff handled the hard stuff when it came up."</blockquote><figcaption>Marcus O., Marine Corps, now a program manager</figcaption></figure>
+</div>
+<p class="sample">Sample quotes and members, to show how this could look.</p>
+<h2 style="margin-top:36px">Tools that make mentoring easier</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+<article class="card"><img class="ico3d" src="img/3d/mentor.svg" width="120" height="100" alt=""><h3>Mentor dashboard</h3><p>Requests, your mentees, people who fit you, staff messages and office hours.</p><a class="btn" href="mentor.html">Open the dashboard</a></article>
+<article class="card"><img class="ico3d" src="img/3d/workspace.svg" width="120" height="100" alt=""><h3>Workspace</h3><p>Chat with your mentee and suggest resume edits, keywords and target jobs.</p><a class="btn" href="workspace.html">Open the workspace</a></article>
+<article class="card"><img class="ico3d" src="img/3d/translator.svg" width="120" height="100" alt=""><h3>Job code translator</h3><p>Look up your mentee's MOS, rating or AFSC to see what civilian jobs it leads to.</p><a class="btn" href="translator.html">Open the translator</a></article>
+<article class="card"><img class="ico3d" src="img/3d/resume.svg" width="120" height="100" alt=""><h3>Resume check</h3><p>Run your mentee's resume through the check before you suggest edits.</p><a class="btn" href="resume.html">Open the resume check</a></article>
+</div>
+</div></section>
+<section class="band" data-v="mentor noadmin" aria-labelledby="mfaqh" style="padding-top:0"><div class="wrap" style="max-width:860px">
+<h2 id="mfaqh">Questions mentors ask</h2>
+<div class="faq">
+<details><summary>Who can mentor?</summary><p>Veterans of any branch who have been out at least a year or two and are settled in a civilian career, plus civilians who hire and support veterans. Every mentor is verified before taking a mentee.</p></details>
+<details><summary>How much time does it really take?</summary><p>Plan on 2 to 4 hours a month for each mentee, for 3 months or a year. You pick the length when you accept.</p></details>
+<details><summary>What if I get busy?</summary><p>Lower your slots or pause from your dashboard. Your current mentees keep you, and no new requests come in until you're ready.</p></details>
+<details><summary>Do I have to give legal, medical or money advice?</summary><p>No, and you shouldn't. Share your own experience and point mentees to the right experts, such as a VA accredited representative or their transition office.</p></details>
+<details><summary>What if my mentee is struggling?</summary><p>Tell staff right away from your dashboard. If they are in danger, give them the Veterans Crisis Line: dial 988, then press 1. Staff follow up the same day.</p></details>
+<details><summary>Who sees my notes?</summary><p>Your private notes on a mentee are seen only by you and program staff. Your mentee never sees them.</p></details>
+</div>
+</div></section>
+<section class="band" data-v="mentee" aria-labelledby="why"><div class="wrap">
+<h2 id="why">Why service members join</h2>
+<div class="why">
+<div class="card"><b class="num">$0</b><h3>Free, always</h3><p>No cost to you. Mentors volunteer because someone helped them.</p></div>
+<div class="card"><b class="num">14</b><h3>Days to your first call</h3><p>If no mentor says yes by day 10, staff step in and match you by hand.</p></div>
+<div class="card"><b class="num">3–5</b><h3>Mentors picked for you</h3><p>Matched on your goal, field, rank and where you're moving, with the reasons shown.</p></div>
+<div class="card"><b class="num">4</b><h3>Free transition tools</h3><p>Resume check, job code translator, timeline and benefits checklist, ready now.</p></div>
+</div>
+<div class="card need" style="margin-top:28px"><h2 id="needh" style="margin:0 0 4px">What do you need right now?</h2><p class="meta" style="margin:0 0 12px">Pick one. We'll point you to the best place to start.</p>
+<div class="row" role="group" aria-labelledby="needh" style="gap:8px" id="needs">
+<button type="button" class="ghost" data-need="talk">Someone who's been there</button><button type="button" class="ghost" data-need="resume">A resume that works</button><button type="button" class="ghost" data-need="jobs">Jobs that fit my MOS</button><button type="button" class="ghost" data-need="benefits">Benefits and deadlines</button><button type="button" class="ghost" data-need="plan">A plan for my last year in</button></div>
+<div id="needout" aria-live="polite"></div></div>
+<h2 style="margin-top:36px">How it works</h2>
+<ol class="steps3">
+<li><b>Tell us where you're headed</b><span>Five quick questions: your goal, what you need help with, when you're free and how long.</span></li>
+<li><b>Pick your mentors</b><span>See a short list of veterans who did what you want to do. Put them in your order.</span></li>
+<li><b>Meet and get moving</b><span>Chat, get resume edits, and plan your first year out together. Meet for coffee if they live nearby.</span></li>
+</ol>
+<div class="quotes">
+<figure class="card"><blockquote>"Dana turned my resume from Army-speak into something a hiring manager understood. I had two interviews in three weeks."</blockquote><figcaption>Carlos V., Army, retired after 21 years</figcaption></figure>
+<figure class="card"><blockquote>"I didn't know what SkillBridge was until my mentor walked me through it. I start at a cyber firm next month."</blockquote><figcaption>Tasha G., Air Force, cyber operations</figcaption></figure>
+</div>
+<p class="sample">Sample quotes from fictional members, to show how real stories could appear.</p>
+<div class="row" style="margin-top:16px"><a class="btn" href="shortlist.html" data-go="mentee" data-href="shortlist.html">Find my mentor</a><a class="btn" href="resume.html" style="background:transparent;color:var(--olive2)">Check my resume first</a></div>
+</div></section>
+<section class="band" aria-labelledby="sph" style="padding-top:0"><div class="wrap">
+<h2 id="sph">Meet some of the mentors</h2>
+<p>They wore the uniform, then figured out the civilian side. Now they help the next person do it faster.</p>
+<div id="spot" class="spot"></div>
+<p class="sample">Sample mentors from the demo. Real mentors are verified with a DD-214 and a background check.</p>
+</div></section>
+<section class="band" data-v="mentee" aria-labelledby="faqh" style="padding-top:0"><div class="wrap" style="max-width:860px">
+<h2 id="faqh">Questions service members ask</h2>
+<div class="faq">
+<details><summary>Is it really free?</summary><p>Yes. Mentors are volunteers, and there is no cost to service members.</p></details>
+<details><summary>Do I have to be retired?</summary><p>No. Anyone within a year of leaving or in their first few years out can join, whether you retired, finished your contract, or were medically separated. Guard and Reserve members are welcome.</p></details>
+<details><summary>Who are the mentors?</summary><p>Mostly veterans who left the service in the last 2 to 10 years and now work in civilian jobs, plus some civilians who hire and support veterans. Every mentor is verified and trained before they can take a mentee.</p></details>
+<details><summary>How much time does it take?</summary><p>You choose 3 months or a year. Most pairs talk for 30 to 60 minutes every week or two, by phone, video or chat.</p></details>
+<details><summary>What if I don't click with my mentor?</summary><p>Tell us, and we'll match you with someone else. No explanation needed.</p></details>
+<details><summary>Who sees what I share?</summary><p>Only your mentor and program staff. You choose what to tell your mentor, and you can leave at any time.</p></details>
+<details><summary>What if I'm struggling right now?</summary><p>A mentor is not a crisis service. Call or text the Veterans Crisis Line: dial 988, then press 1, or text 838255. It is free, confidential and open 24/7.</p></details>
+</div>
+</div></section>
+<section class="howto band" aria-labelledby="how"><div class="wrap">
+<span class="tag">How to use this site</span>
+<h2 id="how">Try the four demos, then compare them</h2>
+<ol>
+<li>Pick a demo below and press <b>Open demo</b>, or follow the 15-minute tour. You can also use the links in the green bar at the top of every page.</li>
+<li>Every demo starts with its own short instructions. Follow them and click through as if you were a service member who just retired.</li>
+<li>Each demo has a button that skips time forward, such as <b>Let 7 days pass</b>, so you can see what happens over weeks in a few clicks.</li>
+<li>Press <b>Start over</b> inside a demo to reset it. Nothing you type is sent anywhere, and every mentor is a fictional sample person.</li>
+<li>When you have tried them, compare the four in the bars below, and read the research brief for the reasoning behind them.</li>
+<li>Use <b>Viewing as</b> at the top right of every page to switch between the <b>Mentee</b>, <b>Mentor</b> and <b>Admin</b> views. Admin sees both sides plus the staff dashboard.</li>
+</ol>
+</div></section>
+<section class="band" aria-labelledby="sh" style="padding-bottom:0"><div class="wrap">
+<h2 id="sh">Start here: pick who you are</h2>
+<p class="meta">Each button switches the view to match and opens the best first page. You can change the view any time at the top right.</p>
+<div class="start">
+<div class="card shme" style="border:2px solid var(--red)"><span class="chip new" style="align-self:flex-start" data-v="mentee">Most people start here</span><img class="ico3d" src="img/3d/timeline.svg" width="120" height="100" alt=""><h3>I'm retiring or just got out</h3><ol><li>Try demo D to find a mentor</li><li>Run your resume through the check</li><li>Set your date in the timeline</li></ol><button type="button" data-go="mentee" data-href="shortlist.html">Find my mentor</button></div>
+<div class="card shmr"><span class="chip new" style="align-self:flex-start" data-v="mentor noadmin">You are here</span><img class="ico3d" src="img/3d/mentor.svg" width="120" height="100" alt=""><h3>I want to mentor</h3><ol><li>Answer requests on the mentor page</li><li>Suggest resume edits in the workspace</li><li>Switch on coffee meetups if you like</li></ol><button type="button" data-go="mentor" data-href="mentor.html">Start as a mentor</button></div>
+<div class="card"><img class="ico3d" src="img/3d/admin.svg" width="120" height="100" alt=""><h3>I run the program</h3><ol><li>Approve new mentors and match anyone waiting</li><li>Tune the matching weights</li><li>Close safety reports and nudge quiet pairs</li></ol><button type="button" data-go="admin" data-href="admin.html">Start as an admin</button></div>
+</div>
+</div></section>
+<section id="demos" class="band" aria-labelledby="dh" style="padding-bottom:28px"><div class="wrap">
+<h2 id="dh">Four ways we could match you</h2>
+<p>We built four versions of matching to test with service members. Try them and see which feels right. We recommend D.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+<article class="card"><div class="big">A</div><h3>Open directory</h3><p>Mentees search all mentors and send up to 3 requests themselves, like a job board.</p><p class="meta">Best for motivated mentees. Watch how popular mentors get flooded and nobody helps when you're declined.</p><a class="btn" href="directory.html">Open demo A</a><a class="realsite" href="https://claude.ai/artifact/FwbckSrxNH3yXYjxd3MP9t" target="_blank" rel="noopener">Open as a full website<span class="sr"> (opens in a new tab)</span></a></article>
+<article class="card"><div class="big">B</div><h3>Assigned match</h3><p>The system proposes one mentor a night, with the reasons it chose them. Both sides accept or pass.</p><p class="meta">Best for mentees who don't know where to start. Watch how little say the mentee has.</p><a class="btn" href="assigned.html">Open demo B</a><a class="realsite" href="https://claude.ai/artifact/GfbfofKFQvvWg8nvzL1R42" target="_blank" rel="noopener">Open as a full website<span class="sr"> (opens in a new tab)</span></a></article>
+<article class="card"><div class="big">C</div><h3>Cohort groups</h3><p>Join a 12-week track with 4 to 6 other new retirees and one or two mentors.</p><p class="meta">Best for placing everyone and building peer support. Watch the fixed schedule.</p><a class="btn" href="cohorts.html">Open demo C</a><a class="realsite" href="https://claude.ai/artifact/TKDxkHunShezTxPPhSXrk1" target="_blank" rel="noopener">Open as a full website<span class="sr"> (opens in a new tab)</span></a></article>
+<article class="card" style="border:2px solid var(--red)"><div class="big" style="color:var(--red)">D</div><h3>Hybrid shortlist <span class="chip new" style="vertical-align:middle">Recommended</span></h3><p>A ranked shortlist of 3 to 5 mentors with reasons. You set the order and requests go down the list.</p><p class="meta">Watch the new-mentor slot, the staff rematch after 3 declines, and the staff view.</p><a class="btn warn" href="shortlist.html">Open demo D</a><a class="realsite" href="https://claude.ai/artifact/LxWARrkqboz8TtQ72wPBqd" target="_blank" rel="noopener">Open as a full website<span class="sr"> (opens in a new tab)</span></a></article>
+</div></div></section>
+<section class="band howto" aria-labelledby="ch" style="padding-top:28px"><div class="wrap">
+<h2 id="ch">How they compare</h2>
+<p>Longer bars are better for the mentee in the first three, and mean more work in the last two. Ratings come from the proposals document.</p>
+<div id="cmp" class="cmp"></div>
+</div></section>
+<section class="band" aria-labelledby="tools"><div class="wrap">
+<h2 id="tools">Free tools for your transition</h2>
+<p>Use them today, before you even have a mentor. Nothing you type leaves your browser.</p>
+<div class="grid">
+<article class="card"><img class="ico3d" src="img/3d/resume.svg" width="120" height="100" alt="" loading="lazy"><h3>Resume check</h3><p>Paste or upload a resume to get a score, military terms to translate, missing industry keywords and the fixes worth the most points. Staff can change the scoring rules without touching code.</p><a class="btn" href="resume.html">Open the resume check</a></article>
+<article class="card"><img class="ico3d" src="img/3d/translator.svg" width="120" height="100" alt="" loading="lazy"><h3>Job code translator</h3><p>Enter an MOS, rating or AFSC to get civilian job titles, resume skills and certifications.</p><a class="btn" href="translator.html">Open the translator</a></article>
+<article class="card"><img class="ico3d" src="img/3d/timeline.svg" width="120" height="100" alt="" loading="lazy"><h3>Transition timeline</h3><p>Milestones counted back from your separation date: TAP, SkillBridge, resume, job search and benefit deadlines.</p><a class="btn" href="timeline.html">Open the timeline</a></article>
+<article class="card"><img class="ico3d" src="img/3d/benefits.svg" width="120" height="100" alt="" loading="lazy"><h3>Benefits and GI Bill checklist</h3><p>What to file for and by when in your first year out, with real dates and official links.</p><a class="btn" href="benefits.html">Open the checklist</a></article>
+<article class="card"><img class="ico3d" src="img/3d/workspace.svg" width="120" height="100" alt="" loading="lazy"><h3>Mentor and mentee workspace</h3><p>After a match: a private chat, and the mentee's resume, where the mentor suggests edits and the mentee accepts or rejects them.</p><a class="btn" href="workspace.html">Open the workspace</a></article>
+</div>
+<h3 style="margin-top:32px">For mentors and program staff</h3>
+<div class="grid">
+<article class="card"><img class="ico3d" src="img/3d/mentor.svg" width="120" height="100" alt="" loading="lazy"><h3>For mentors</h3><p>The mentor's side: apply, get verified, answer requests with a private reason, invite new members, set capacity and sign up as an anchor mentor.</p><a class="btn" href="mentor.html">Open the mentor demo</a></article>
+<article class="card"><img class="ico3d" src="img/3d/admin.svg" width="120" height="100" alt="" loading="lazy"><h3>Admin dashboard</h3><p>For program staff: alerts, manual matching, mentor applications, matching weights, a site-wide banner, pairs to check on, safety reports, an activity log and spreadsheet exports. Switch to Admin view to see it.</p><a class="btn" href="admin.html">Open the dashboard</a></article>
+</div></div></section>
+<section class="band" aria-labelledby="tour" style="padding-top:0"><div class="wrap">
+<h2 id="tour">A 15-minute tour</h2>
+<p>Short on time? Do these in order. Each step takes about a minute.</p>
+<ol class="grid" style="padding-left:1.2em;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 28px">
+<li><a href="directory.html">Directory</a>: send 3 requests and let 7 days pass. Notice no one helps if you're declined.</li>
+<li><a href="assigned.html">Assigned</a>: run tonight's match, accept, and tick Make the mentor pass to see the next night.</li>
+<li><a href="cohorts.html">Cohorts</a>: join a track and move ahead to week 12.</li>
+<li><a href="shortlist.html">Shortlist</a>: reorder your list, send, and set mentors to Every mentor declines to see the safety net.</li>
+<li><a href="shortlist.html">Shortlist</a> again: pick Next mentor flags a conduct concern, then rate your match at each check-in.</li>
+<li><a href="mentor.html">For mentors</a>: accept one request, decline one with a reason, and watch the new-mentor boost fade.</li>
+<li><a href="resume.html">Resume check</a>: check the sample resume, press Swap in civilian terms, and check again.</li>
+<li><a href="workspace.html">Workspace</a>: as a Mentor, select a phrase in the resume and suggest a change, then switch to Mentee and accept it.</li>
+<li><a href="timeline.html">Timeline</a>: enter a separation date and see every milestone and deadline as a real date.</li>
+<li>Any demo in Admin view: scroll to Coffee meetups, turn on location matching and introduce a nearby mentor.</li>
+<li><a href="admin.html">Admin dashboard</a>: switch to Admin and see the alerts from everything you just did. Approve a mentor application, then open demo A to find them in the directory.</li>
+</ol>
+</div></section>
+
+<section class="band docs" aria-labelledby="rh"><div class="wrap">
+<h2 id="rh">Background reading</h2>
+<div class="grid">
+<div class="card"><h3>Research brief</h3><p>What mentor websites need, how existing veteran programs match people, and 20 proposed matching factors for recent retirees.</p><a href="https://claude.ai/artifact/WiMA7ghHsHcJZT1dQQn3Hq">Open the brief</a></div>
+<div class="card"><h3>Matching proposals</h3><p>The full write-up of all four options, why new members get priority, how repeated declines are handled, and the end-to-end flow.</p><a href="https://claude.ai/artifact/RHaMdHWBFFYTfoUuYPArtd">Open the proposals</a></div>
+<div class="card"><h3>Job keyword list</h3><p>1,000 keywords people use to describe their jobs, including 148 military roles and terms. The demos use the military terms to suggest civilian jobs.</p><p class="meta">Kept in the project files.</p></div>
+</div>
+<p class="sample" style="margin-top:12px">The brief and proposals are documents on claude.ai. If a link doesn't open for you, ask the person who sent this site to share them.</p>
+</div></section>
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>Military Mentors prototype. Every person shown is fictional sample data, and nothing you enter leaves your browser.</span><a href="index.html">Back to all proposals</a></div></footer>
+<script src="milterms.js"></script><script src="common.js"></script>
+<script>
+{ /* Hero tilt with the mouse (change log C40). Off for touch screens and for people who prefer less motion. */
+  const t = document.getElementById('tilt');
+  if (t && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+    const host = t.closest('header') || t;
+    host.addEventListener('mousemove', e => { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; t.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`; });
+    host.addEventListener('mouseleave', () => { t.style.transform = ''; });
+  }
+}
+{ /* "What do you need right now?" picker (change log C43) */
+  const N = { talk: ['Find a mentor', 'A veteran who already made the move can answer the questions no website can. You get 3 to 5 picks with reasons.', 'shortlist.html', 'Find my mentor'],
+    resume: ['Check your resume', 'Get a score, see which military terms to translate, and the fixes worth the most points. Then share it with a mentor for edits.', 'resume.html', 'Check my resume'],
+    jobs: ['Translate your job code', 'Type your MOS, rating or AFSC to see civilian job titles, resume skills and certifications.', 'translator.html', 'Open the translator'],
+    benefits: ['Use the benefits checklist', '15 things to file for, each with the real deadline from your separation date.', 'benefits.html', 'Open the checklist'],
+    plan: ['Build your timeline', 'Every milestone from TAP to your first job, counted back from your date.', 'timeline.html', 'Open the timeline'] };
+  document.getElementById('needs').onclick = e => { const b = e.target.closest('[data-need]'); if (!b) return; document.querySelectorAll('#needs button').forEach(x => x.setAttribute('aria-pressed', x === b)); const [h, t, u, c] = N[b.dataset.need]; document.getElementById('needout').innerHTML = `<div class="notice" style="margin-top:14px"><h3>${h}</h3><p>${t}</p><a class="btn" href="${u}"${u === 'shortlist.html' ? ' data-go="mentee" data-href="shortlist.html"' : ''}>${c}</a></div>`; const g = document.querySelector('#needout [data-go]'); if (g) g.onclick = ev => { ev.preventDefault(); MM.setRole('mentee'); location.href = 'shortlist.html'; }; };
+}
+{ /* Mentor spotlight (change log C44) */
+  const ids = [1, 2, 6];
+  document.getElementById('spot').innerHTML = ids.map(id => MM.byId(id)).filter(Boolean).map(m => `<article class="card"><div class="row" style="flex-wrap:nowrap;align-items:center">${MM.avatar(m)}<div><h3 style="margin:0">${MM.esc(m.name)}</h3><div class="meta">${MM.esc(m.branch || 'Civilian')} → ${MM.esc(m.role)}</div></div></div><p style="margin:10px 0 6px">${MM.esc(m.bio)}</p><div class="chips">${m.help.slice(0, 3).map(h => `<span class="chip">${MM.esc(h)}</span>`).join('')}</div></article>`).join('');
+}
+{ /* Mentor view: members waiting (change log C47) */
+  document.getElementById('mwl').innerHTML = MM.mentees.filter(x => x.days <= 30).sort((a, b) => b.days - a.days).map(x => `<article class="card"><div class="row" style="flex-wrap:nowrap;align-items:center">${MM.avatar({ id: x.id, name: x.name })}<div><h3 style="margin:0">${MM.esc(x.name.split(' ')[0])} ${MM.esc(x.name.split(' ')[1][0])}.</h3><div class="meta">${MM.esc(x.branch)}, ${MM.esc(x.term)} · waiting ${x.days} day${x.days > 1 ? 's' : ''}</div></div></div><p style="margin:10px 0 6px">${MM.esc(x.note)}</p><div class="chips"><span class="chip">${MM.esc(x.goal)}</span><span class="chip">${MM.esc(x.industry)}</span><span class="chip">${MM.esc(x.help)}</span></div></article>`).join('');
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = e => { e.preventDefault(); MM.setRole(b.dataset.go); location.href = b.dataset.href; });
+{
+const P = ['A Directory', 'B Assigned', 'C Cohorts', 'D Shortlist'];
+const F = [
+  ['Mentee choice', [3, 0.3, 1, 2], ['Full', 'None', 'Track only', 'Ranks a shortlist']],
+  ['Speed to a first match', [1, 3, 2, 3], ['Slow', 'Fast', 'Next monthly start', 'Fast']],
+  ['Help for new members', [0.5, 2, 2.5, 3], ['Often overlooked', 'Boost in scoring', 'Placed in next cohort', 'New-mentor slot and boost']],
+  ['Staff effort', [1, 1, 3, 2], ['Low', 'Low', 'High', 'Medium']],
+  ['Build effort', [1, 2, 1, 2.5], ['Low', 'Medium', 'Low', 'Medium to high']]
+];
+document.getElementById('cmp').innerHTML = F.map(([n, v, w]) => `<div><h3>${n}</h3>${P.map((p, i) => `<div class="r ${i === 3 ? 'rec' : ''}"><span>${p}</span><div><div class="bar"><i style="width:${v[i] / 3 * 100}%"></i></div><span class="meta">${w[i]}</span></div></div>`).join('')}</div>`).join('');
+}
+</script>
+</body></html>
