@@ -1,4 +1,4 @@
-# cashman.dev
+# connorashman.com
 
 Personal website of **Connor Ashman**, built with plain HTML, CSS and JavaScript (no build step) and served by GitHub Pages.
 
