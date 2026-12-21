@@ -50,8 +50,11 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 #roster{list-style:none;padding:0;margin-top:8px}
 #roster li{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;min-height:50px;border-top:1px solid #C5D8CE}
 #roster .nm{font-weight:700;overflow-wrap:anywhere}
-#roster .away .nm{color:#567065;text-decoration:line-through}
-#roster .g{font-size:16px;color:#3F5C50}
+#roster .away .nm b{color:#567065;text-decoration:line-through}
+#roster .g{display:block;font-size:16px;font-weight:500;color:#3F5C50}
+#roster .away .g{text-decoration:none}
+#players .o{padding-inline:12px}
+.note{margin-top:10px;font-weight:700}
 #roster .x{width:44px;height:44px;font-size:24px}
 #timer{display:grid;gap:12px;padding:4px 0 20px}
 .clock{font-size:clamp(88px,29vw,150px);line-height:.85;font-weight:700;display:flex;justify-content:center}
@@ -69,16 +72,24 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 .pb .k:after{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;border-left:4px dotted #fff;transform:translateX(-50%)}
 .side{display:grid;grid-auto-rows:1fr;min-width:0;position:absolute;top:0;bottom:0;width:35%;z-index:1}
 .side.a{left:0}.side.b{right:0;text-align:right}
-.side div{display:flex;align-items:center;padding:4px 7px;font-size:21px;line-height:1.1;font-weight:700;min-width:0;text-shadow:0 1px 2px #0b2c5e}
-.side.b div{justify-content:flex-end}
-.side div span{padding-bottom:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.side button{text-align:inherit;display:flex;align-items:center;padding:4px 7px;font-size:21px;line-height:1.1;font-weight:700;min-width:0;text-shadow:0 1px 2px #0b2c5e}
+.side.b button{justify-content:flex-end}
+.side button span{padding-bottom:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .pb:before,.pb:after{content:"";position:absolute;top:50%;width:34%;border-top:3px solid var(--line)}
 .pb:before{left:0}.pb:after{right:0}
 .pb.one:before,.pb.one:after{opacity:.35}
 .open{aspect-ratio:2.2;border:3px dashed var(--soft);display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:12px}
 .wait{margin-top:26px}
+.wait ul+h2,.wait p+h2{margin-top:22px}
+#sheet{margin:auto;width:min(420px,calc(100% - 32px));border:0;border-radius:8px;padding:20px;background:var(--paper);color:var(--ink)}
+#sheet::backdrop{background:#06281dcc}
+#sheet p{margin:6px 0 14px}#sheet :focus-visible{outline-color:var(--court)}
+.acts{display:grid;gap:10px;margin-bottom:18px}
+#sheet .btn{color:var(--surround)}#sheet .btn.solid{background:var(--surround);color:#fff;border-color:var(--surround)}
+#sheet select{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding:8px 10px;border:2px solid #7FA393;border-radius:6px;background:#fff}
 .wait ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.wait li{background:var(--surround-deep);border-radius:5px;padding:7px 12px;font-weight:700}
+.wait li button{background:var(--surround-deep);border-radius:5px;padding:7px 12px;min-height:44px;font-weight:700;text-align:left}
+.wait li small{display:block;font-size:16px;font-weight:500;color:var(--soft)}
 .empty{padding:28px 0;font-size:20px;max-width:34em}
 #bar{position:fixed;inset:auto 0 0;background:var(--surround-deep);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
 #bar .wrap{display:flex;gap:10px;justify-content:center}
@@ -90,7 +101,7 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 #toast .btn{color:var(--surround);flex:none}
 @media(max-width:899px){body[data-tab=courts] #players,body[data-tab=players] #play{display:none}}
 @media(min-width:900px){.tabs{display:none}.cols{grid-template-columns:360px 1fr;gap:36px;align-items:start}.wrap{padding-inline:28px}}
-@media(prefers-reduced-motion:no-preference){.deal .side div{animation:deal .35s both}.deal .side div:last-child{animation-delay:.08s}@keyframes deal{from{transform:rotateX(90deg)}to{transform:none}}}
+@media(prefers-reduced-motion:no-preference){.deal .side button{animation:deal .35s both}.deal .side button:last-child{animation-delay:.08s}@keyframes deal{from{transform:rotateX(90deg)}to{transform:none}}}
 </style>
 </head>
 <body data-tab="players">
@@ -110,7 +121,7 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 <div class="set"><div><label for="singles">Use singles to fill courts</label><p>With 2 or 3 players left over and a spare court, two of them play singles.</p></div><input type="checkbox" id="singles"></div>
 <div class="set"><div><label for="auto">Mix as soon as a court finishes</label><p>Skips the extra tap. Leave it off to let two finished courts mix together.</p></div><input type="checkbox" id="auto"></div>
 </section>
-<section id="rs"><h2>Roster</h2><p>Untick anyone taking a break.</p><ul id="roster"></ul>
+<section id="rs"><h2>Roster</h2><p>Options pairs two players up or sits someone out. Untick anyone who has left.</p><p id="lone" class="note" hidden></p><ul id="roster"></ul>
 <div class="row" style="margin-top:14px"><button class="btn" id="fresh">Reset games</button><button class="btn plain" id="clear">Remove everyone</button></div></section>
 </div>
 <div id="play">
@@ -125,6 +136,10 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 </div>
 </main>
 <div id="bar"><div class="wrap"><button class="btn" id="rand">Randomize</button><button class="btn go" id="mix" hidden></button></div></div>
+<dialog id="sheet" aria-labelledby="sn"><h2 id="sn"></h2><p id="ss"></p>
+<div class="acts"><button class="btn" id="r1">Sit out next round</button><button class="btn" id="r2">Sit out next 2 rounds</button><button class="btn" id="r0">Sit out until I put them back</button><button class="btn solid" id="rb">Put back in the mix</button></div>
+<label for="mate">Always team up with</label><select id="mate"></select>
+<button class="btn plain" id="sx">Close</button></dialog>
 <div id="toast" role="status" hidden><span></span><button class="btn" id="undo">Undo</button></div>
 <script id="engine">
 "use strict";
@@ -133,53 +148,86 @@ const pk=(a,b)=>a<b?a+"|"+b:b+"|"+a;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 // How many players go on each court: doubles first, singles only for leftovers.
 function plan(n,courts,singles){const s=[];while(s.length<courts&&n>=4){s.push(4);n-=4}while(singles&&s.length<courts&&n>=2){s.push(2);n-=2}return s}
-// Fewest games first, then whoever has waited longest.
-function pick(pool,k){return shuffle(pool).sort((a,b)=>a.games-b.games||a.lastEnd-b.lastEnd).slice(0,k)}
-// Seat players to avoid repeat partners, then repeat opponents, then repeat courts.
-function arrange(ps,sizes,idx,h){
-  const n=ps.length,sq=x=>(x||0)**2;
-  const P=ps.map(a=>ps.map(b=>10*sq(h.p[pk(a.id,b.id)]))),O=ps.map(a=>ps.map(b=>3*sq(h.o[pk(a.id,b.id)])));
-  const C=ps.map(a=>idx.map((c,i)=>sq(h.c[a.id+"|"+c])+(a.lastCourt===c?2:0)+(sizes[i]===2?6*sq(h.s[a.id]):0)));
+// Seat players to keep pairs together, then avoid repeat partners, repeat opponents and repeat courts.
+// mates maps a player id to the id they must team up with.
+function arrange(ps,sizes,idx,h,mates){
+  const n=ps.length,sq=x=>(x||0)**2,at=new Map(ps.map((p,i)=>[p.id,i]));
+  const M=ps.map(p=>at.has(mates.get(p.id))?at.get(mates.get(p.id)):-1);
+  const P=ps.map((a,i)=>ps.map((b,j)=>M[i]===j?0:(M[i]>=0?1e7:0)+(M[j]>=0?1e7:0)+10*sq(h.p[pk(a.id,b.id)]))),O=ps.map(a=>ps.map(b=>3*sq(h.o[pk(a.id,b.id)])));
+  const C=ps.map((a,x)=>idx.map((c,i)=>sq(h.c[a.id+"|"+c])+(a.lastCourt===c?2:0)+(sizes[i]===2?6*sq(h.s[a.id])+(M[x]>=0?1e7:0):0)));
   const off=[],own=[];let t=0;sizes.forEach((s,i)=>{off.push(t);for(let k=0;k<s;k++)own.push(i);t+=s});
+  const dbl=4*sizes.filter(s=>s===4).length;
   const cost=(o,i)=>{const b=off[i];if(sizes[i]===2){const x=o[b],y=o[b+1];return O[x][y]+C[x][i]+C[y][i]}
     const w=o[b],x=o[b+1],y=o[b+2],z=o[b+3];return P[w][x]+P[y][z]+O[w][y]+O[w][z]+O[x][y]+O[x][z]+C[w][i]+C[x][i]+C[y][i]+C[z][i]};
-  let best=null,bc=Infinity;const base=[...Array(n).keys()];
-  for(let r=0;r<14&&bc>0;r++){const o=shuffle(base);let go=true;
+  const start=()=>{const solo=shuffle([...M.keys()].filter(i=>M[i]<0)),one=solo.splice(0,n-dbl),teams=[];
+    M.forEach((m,i)=>{if(m>i)teams.push([i,m])});while(solo.length)teams.push(solo.splice(0,2));return [...shuffle(teams).flat(),...one]};
+  let best=null,bc=Infinity;
+  for(let r=0;r<14&&bc>0;r++){const o=start();let go=true;
+    const attempt=(i,j,w)=>{const a=own[i],b=own[j],pre=cost(o,a)+(a!==b?cost(o,b):0);if(!pre)return;
+      const sw=()=>{for(let k=0;k<w;k++)[o[i+k],o[j+k]]=[o[j+k],o[i+k]]};sw();if(cost(o,a)+(a!==b?cost(o,b):0)<pre)go=true;else sw()};
     while(go){go=false;
-      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=own[i],b=own[j],pre=cost(o,a)+(a!==b?cost(o,b):0);if(!pre)continue;
-        [o[i],o[j]]=[o[j],o[i]];if(cost(o,a)+(a!==b?cost(o,b):0)<pre)go=true;else [o[i],o[j]]=[o[j],o[i]]}}
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)attempt(i,j,1);
+      for(let i=0;i<dbl;i+=2)for(let j=i+2;j<dbl;j+=2)if(own[i]!==own[j])attempt(i,j,2)}
     let c=0;for(let i=0;i<sizes.length;i++)c+=cost(o,i);if(c<bc){bc=c;best=o.slice()}}
   return sizes.map((s,i)=>{const g=best.slice(off[i],off[i]+s).map(x=>ps[x].id);return [g.slice(0,s/2),g.slice(s/2)]});
 }
 const blank=()=>({v:1,players:[],courtCount:2,singles:true,auto:false,courts:[],h:{p:{},o:{},c:{},s:{}},last:null,next:1});
 const by=(S,id)=>S.players.find(p=>p.id===id);
 const busy=S=>new Set(S.courts.flatMap(c=>c?c.t.flat():[]));
-const pool=S=>{const b=busy(S);return S.players.filter(p=>p.here&&!b.has(p.id))};
+const avail=p=>p.here&&!p.rest;
+const pool=S=>{const b=busy(S);return S.players.filter(p=>avail(p)&&!b.has(p.id))};
+const mateOf=(S,p)=>{const m=p.mate&&by(S,p.mate);return m&&avail(m)?m:null};
 const openIdx=S=>Array.from({length:S.courtCount},(_,i)=>i).filter(i=>!S.courts[i]);
-const seats=S=>{const p=pool(S).length,here=S.players.filter(x=>x.here).length;return plan(p,openIdx(S).length,S.singles||here<4)};
+// Choose who plays next: fewest games first, then the longest wait. Pairs go in or sit out as one.
+function choose(S){
+  const small=S.players.filter(avail).length<4,b=busy(S),mate=p=>small?null:mateOf(S,p);
+  // Someone whose partner is still mid-game waits for them.
+  const ready=shuffle(pool(S)).filter(p=>{const m=mate(p);return !m||!b.has(m.id)});
+  const sum=(a,f)=>a.reduce((x,p)=>x+f(p),0),G=u=>sum(u,p=>p.games)/u.length,L=u=>sum(u,p=>p.lastEnd)/u.length;
+  const rank=(x,y)=>G(x)-G(y)||L(x)-L(y);
+  const pairs=ready.filter(p=>mate(p)&&p.id<mate(p).id).map(p=>[p,mate(p)]).sort(rank),solos=ready.filter(p=>!mate(p)).map(p=>[p]).sort(rank);
+  const sizes=plan(ready.length,openIdx(S).length,S.singles||small);
+  for(;sizes.length;sizes.pop()){const k=sizes.reduce((a,x)=>a+x,0),one=2*sizes.filter(x=>x===2).length;let best=null;
+    for(let q=0;q<=pairs.length&&2*q<=k-one;q++){if(k-2*q>solos.length)continue;
+      const ps=[...pairs.slice(0,q),...solos.slice(0,k-2*q)].flat(),g=sum(ps,p=>p.games),l=sum(ps,p=>p.lastEnd);
+      if(!best||g<best.g||g===best.g&&l<best.l)best={ps,g,l}}
+    if(best)return {sizes,ps:best.ps,mates:new Map(pairs.flatMap(([x,y])=>[[x.id,y.id],[y.id,x.id]]))}}
+  return {sizes:[],ps:[],mates:new Map()}}
+const seats=S=>choose(S).sizes;
+// The one unpaired player left when everybody else is paired can't get a game.
+function stranded(S){const a=S.players.filter(avail),solo=a.filter(p=>!mateOf(S,p));return a.length>=4&&solo.length===1?solo[0]:null}
+function drop(S,f){S.players=S.players.filter(p=>!f(p));for(const p of S.players)if(p.mate&&!by(S,p.mate))p.mate=null}
+function setMate(S,p,id){for(const q of [p,by(S,id)])if(q&&q.mate){const m=by(S,q.mate);if(m)m.mate=null;q.mate=null}
+  const m=by(S,id);if(m&&m!==p){p.mate=m.id;m.mate=p.id}}
+// n is a number of rounds, Infinity for until they are put back, or 0 to put them back now.
+function setRest(S,p,n){const mk=()=>n===Infinity?{hold:true}:n?{left:n,acc:0}:null;if(!n&&p.rest)p.games=Math.max(p.games,floorGames(S));p.rest=mk();
+  if(S.last&&S.last.g[p.id])S.last.g[p.id].rest=mk()}
+// A round has passed once as many new games have started as there are courts in use.
+function passRound(S,started,was){const share=started/S.courts.filter(Boolean).length;
+  for(const p of S.players)if(p.rest&&!p.rest.hold&&!was.has(p.id)){p.rest.acc+=share;if(p.rest.acc>.999){p.rest.acc=0;
+    if(--p.rest.left<=0){p.games=Math.max(p.games,floorGames(S));p.rest=null}}}}
 function finish(S,i,now){const c=S.courts[i];if(!c)return;S.last=null;S.courts[i]=null;
   for(const id of c.t.flat()){const p=by(S,id);if(p){p.lastEnd=now;p.lastCourt=i}}
-  S.players=S.players.filter(p=>!(p.gone&&c.t.flat().includes(p.id)))}
-function fill(S,now){const sizes=seats(S);if(!sizes.length)return [];
+  drop(S,p=>p.gone&&c.t.flat().includes(p.id))}
+function fill(S,now){const {sizes,ps,mates}=choose(S),was=busy(S);if(!sizes.length)return [];
   const idx=shuffle(openIdx(S)).slice(0,sizes.length).sort((a,b)=>a-b),h=S.h,inc=(o,k)=>o[k]=(o[k]||0)+1;
-  const ps=pick(pool(S),sizes.reduce((a,b)=>a+b,0));
-  arrange(ps,sizes,idx,h).forEach((t,k)=>{const c=idx[k],[A,B]=t;S.courts[c]={t,start:now};
+  arrange(ps,sizes,idx,h,mates).forEach((t,k)=>{const c=idx[k],[A,B]=t;S.courts[c]={t,start:now};
     for(const id of t.flat()){by(S,id).games++;inc(h.c,id+"|"+c);if(t.flat().length===2)inc(h.s,id)}
-    for(const s of t)if(s.length===2)inc(h.p,pk(s[0],s[1]));
+    for(const s of t)if(s.length===2&&mates.get(s[0])!==s[1])inc(h.p,pk(s[0],s[1]));
     for(const a of A)for(const b of B)inc(h.o,pk(a,b))});
-  return idx}
+  passRound(S,idx.length,was);return idx}
 // Remix everyone. A second mix within a minute replaces the first instead of counting as a game.
 function mixAll(S,now){
   if(S.last&&now-S.last.at<60000){S.h=S.last.h;for(const p of S.players)if(S.last.g[p.id])Object.assign(p,S.last.g[p.id]);
-    S.courts=[];S.players=S.players.filter(p=>!p.gone)}
+    S.courts=[];drop(S,p=>p.gone)}
   else for(let i=0;i<S.courts.length;i++)finish(S,i,now);
-  const snap={at:now,h:JSON.parse(JSON.stringify(S.h)),g:Object.fromEntries(S.players.map(p=>[p.id,{games:p.games,lastEnd:p.lastEnd,lastCourt:p.lastCourt}]))};
+  const snap={at:now,h:JSON.parse(JSON.stringify(S.h)),g:Object.fromEntries(S.players.map(p=>[p.id,{games:p.games,lastEnd:p.lastEnd,lastCourt:p.lastCourt,rest:p.rest?{...p.rest}:null}]))};
   const r=fill(S,now);S.last=r.length?snap:null;return r}
-function floorGames(S){const g=S.players.filter(p=>p.here).map(p=>p.games);return g.length?Math.min(...g):0}
+function floorGames(S){const g=S.players.filter(avail).map(p=>p.games);return g.length?Math.min(...g):0}
 function addPlayer(S,name,now){if(S.players.length>=MAX)return false;let n=name.slice(0,24),k=2;const has=x=>S.players.some(p=>p.name.toLowerCase()===x.toLowerCase());
   const root=n;while(has(n))n=root+" "+k++;
   const started=S.players.some(p=>p.games);S.players.push({id:S.next++,name:n,here:true,games:floorGames(S),lastEnd:started?now:0,lastCourt:-1});return true}
-function setHere(S,p,v){if(v&&!p.here)p.games=Math.max(p.games,floorGames(S));p.here=v;if(v)delete p.gone}
+function setHere(S,p,v){if(v&&!p.here)p.games=Math.max(p.games,floorGames(S));p.here=v;setRest(S,p,0);if(v)delete p.gone}
 </script>
 <script>
 "use strict";
@@ -194,17 +242,22 @@ function tab(t){document.body.dataset.tab=t;document.querySelectorAll(".tabs but
 function toast(msg,canUndo){$("toast").firstElementChild.textContent=msg;$("undo").hidden=!canUndo;$("toast").hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$("toast").hidden=true,canUndo?6000:4000)}
 function act(fn,msg){const before=JSON.stringify(S);const r=fn();undo=before;if(msg)toast(typeof msg==="function"?msg(r):msg,true);save();return r}
 function save(){store(KEY,S);render()}
+const back=p=>p.rest.hold?"Out until you put them back":"Back after "+pl(p.rest.left,"round");
 function render(){
-  const here=S.players.filter(p=>p.here).length,b=busy(S),open=openIdx(S),playing=b.size>0,sz=seats(S),wait=pool(S);
+  const here=S.players.filter(avail).length,lone=stranded(S),resting=S.players.filter(p=>p.here&&p.rest),b=busy(S),open=openIdx(S),playing=b.size>0,sz=seats(S),wait=pool(S);
   $("ph").textContent=S.players.length?pl(here,"player")+" ready":"Who's playing?";
   $("cc").textContent=S.courtCount;$("cm").disabled=S.courtCount<=1;$("cp").disabled=S.courtCount>=25;
   $("singles").checked=S.singles;$("auto").checked=S.auto;$("rs").hidden=!S.players.length;
   $("num").disabled=S.players.length>=MAX;
-  $("roster").replaceChildren(...S.players.map(p=>{const li=el("li",p.here?"":"away"),c=el("input");c.type="checkbox";c.checked=p.here;c.setAttribute("aria-label",p.name+" is playing");
+  $("roster").replaceChildren(...S.players.map(p=>{const li=el("li",p.here?"":"away"),c=el("input");c.type="checkbox";c.checked=p.here;c.setAttribute("aria-label",p.name+" is here");
     c.onchange=()=>{setHere(S,p,c.checked);save();if(!c.checked&&busy(S).has(p.id))toast(p.name+" will sit out after this game.")};
     const x=el("button","x","×");x.setAttribute("aria-label","Remove "+p.name);
-    x.onclick=()=>{if(busy(S).has(p.id)){p.here=false;p.gone=true;save();toast(p.name+" will be removed after this game.")}else act(()=>{S.players=S.players.filter(q=>q!==p)},p.name+" removed.")};
-    li.append(c,el("span","nm",p.name),el("span","g",pl(p.games,"game")),x);return li}));
+    x.onclick=()=>{if(busy(S).has(p.id)){p.here=false;p.gone=true;save();toast(p.name+" will be removed after this game.")}else act(()=>drop(S,q=>q===p),p.name+" removed.")};
+    const n=el("span","nm");n.append(el("b","",p.name),el("span","g",[p.here?p.rest?back(p):pl(p.games,"game"):"Not here",p.mate?"with "+nm(p.mate):""].filter(Boolean).join(", ")));
+    const o=el("button","btn o","Options");o.setAttribute("aria-label","Options for "+p.name);o.onclick=()=>sheet(p.id);
+    li.append(c,n,o,x);return li}));
+  const why=lone?lone.name+" has nobody to team up with because everyone else is paired. Unpair two players to get "+lone.name+" a game.":"";
+  $("lone").hidden=!lone;$("lone").textContent=why;
   const g=$("grid");g.replaceChildren();
   if(here<2&&!playing)g.append(el("p","empty","Add at least 2 players, then tap Randomize to put them on courts."));
   else if(!playing&&!S.players.some(p=>p.games))g.append(el("p","empty",pl(here,"player")+" on "+pl(S.courtCount,"court")+". Tap Randomize to make the first games."));
@@ -212,14 +265,17 @@ function render(){
     if(c){const e=el("span","el");e.dataset.s=c.start;hd.append(e);const f=el("button","btn","Finished");f.setAttribute("aria-label","Court "+(i+1)+" finished");
       f.onclick=()=>{let started=[];act(()=>{finish(S,i,Date.now());if(S.auto){started=fill(S,Date.now());fresh=started}},()=>started.length?"Court "+(i+1)+" mixed. New game is up.":"Court "+(i+1)+" finished.")};hd.append(f);
       const p=el("div","pb"+(c.t[0].length===1?" one":""));p.append(el("span"),el("div","k"),el("span"));
-      c.t.forEach((s,k)=>{const d=el("div","side "+"ab"[k]);s.forEach(id=>{const r=el("div");r.append(el("span","",nm(id)));d.append(r)});p.append(d)});a.append(p)}
+      c.t.forEach((s,k)=>{const d=el("div","side "+"ab"[k]);s.forEach(id=>{const r=el("button");r.onclick=()=>sheet(id);r.append(el("span","",nm(id)));d.append(r)});p.append(d)});a.append(p)}
     else{const o=el("div","open");o.append(el("strong","","Open"));
       o.append(el("span","",sz.length?pl(wait.length,"player")+" ready to mix":"Waiting for more players"));a.append(o)}
     g.append(a)}
   fresh=[];
   const w=$("wait");w.replaceChildren();
-  if(wait.length&&(playing||S.players.some(p=>p.games))){w.append(el("h2","",open.length&&sz.length?"Ready to play":"Sitting out"));const u=el("ul");
-    wait.slice().sort((a,b)=>a.games-b.games||a.lastEnd-b.lastEnd).forEach(p=>u.append(el("li","",p.name)));w.append(u)}
+  const chips=(t,ps,sub)=>{w.append(el("h2","",t));const u=el("ul");ps.forEach(p=>{const li=el("li"),k=el("button","",p.name),x=sub(p);if(x)k.append(el("small","",x));k.onclick=()=>sheet(p.id);li.append(k);u.append(li)});w.append(u)};
+  const going=playing||S.players.some(p=>p.games);
+  if(wait.length&&going)chips(open.length&&sz.length?"Ready to play":"Sitting out",wait.slice().sort((a,b)=>a.games-b.games||a.lastEnd-b.lastEnd),p=>{const m=mateOf(S,p);return m?(b.has(m.id)&&here>=4?"Waiting for ":"With ")+m.name:""});
+  if(lone&&going)w.append(el("p","note",why));
+  if(resting.length)chips("Taking a break",resting,p=>b.has(p.id)?"After this game":back(p));
   const m=playing&&sz.length>0;$("mix").hidden=!m;
   $("mix").textContent="Mix "+pl(sz.length,"open court");
   $("rand").textContent=m?"Randomize all":"Randomize";$("rand").classList.toggle("go",!m);$("rand").disabled=here<2;
@@ -232,11 +288,25 @@ $("num").onclick=()=>act(()=>{for(let k=0;k<4;k++){let i=1;while(S.players.some(
 $("cp").onclick=()=>{S.courtCount++;save()};
 $("cm").onclick=()=>act(()=>{const i=S.courtCount-1,had=!!S.courts[i];if(had)finish(S,i,Date.now());S.courts.length=Math.min(S.courts.length,i);S.courtCount=i;return had},had=>had?"Court removed. Its players are ready to mix.":"Court removed.");
 $("singles").onchange=e=>{S.singles=e.target.checked;save()};$("auto").onchange=e=>{S.auto=e.target.checked;save()};
-$("fresh").onclick=()=>act(()=>{S.courts=[];S.h=blank().h;S.last=null;S.players=S.players.filter(p=>!p.gone);S.players.forEach(p=>{p.games=0;p.lastEnd=0;p.lastCourt=-1})},"Games reset. Names kept.");
+$("fresh").onclick=()=>act(()=>{S.courts=[];S.h=blank().h;S.last=null;drop(S,p=>p.gone);S.players.forEach(p=>{p.rest=null;p.games=0;p.lastEnd=0;p.lastCourt=-1})},"Games reset. Names kept.");
 $("clear").onclick=()=>act(()=>{const o=S;S=blank();S.courtCount=o.courtCount;S.singles=o.singles;S.auto=o.auto},"Everyone removed.");
 $("rand").onclick=()=>{const redo=S.last&&Date.now()-S.last.at<60000;act(()=>fresh=mixAll(S,Date.now()),r=>!r.length?"Not enough players for a game.":redo?"Mixed again. The last mix didn't count as a game.":"New teams on "+pl(r.length,"court")+".");resetT();tab("courts")};
 $("mix").onclick=()=>{act(()=>{S.last=null;return fresh=fill(S,Date.now())},r=>"New game on "+r.map(i=>"court "+(i+1)).join(", ")+".");tab("courts")};
 $("undo").onclick=()=>{if(undo){S=JSON.parse(undo);undo=null;$("toast").hidden=true;save()}};
+// Player options, opened from any name
+let cur=0;
+function sheet(id){const p=by(S,id);if(!p)return;cur=id;const on=busy(S).has(id),out=!p.here||p.rest;
+  $("sn").textContent=p.name;$("ss").textContent=!p.here?"Not here right now.":p.rest?back(p)+".":on?"Finishes this game before sitting out.":"In the mix.";
+  $("r1").hidden=$("r2").hidden=$("r0").hidden=!!out;$("rb").hidden=!out;
+  $("mate").replaceChildren(new Option("Anyone",0),...S.players.filter(q=>q!==p&&!q.gone&&(!q.mate||q.mate===id)).map(q=>new Option(q.name,q.id)));$("mate").value=p.mate||0;
+  $("sheet").showModal()}
+const done=(fn,msg)=>{const p=by(S,cur);$("sheet").close();if(p)act(()=>fn(p),()=>msg(p))};
+$("r1").onclick=()=>done(p=>setRest(S,p,1),p=>p.name+" sits out the next round, then comes back.");
+$("r2").onclick=()=>done(p=>setRest(S,p,2),p=>p.name+" sits out the next 2 rounds, then comes back.");
+$("r0").onclick=()=>done(p=>setRest(S,p,Infinity),p=>p.name+" sits out until you put them back.");
+$("rb").onclick=()=>done(p=>p.here?setRest(S,p,0):setHere(S,p,true),p=>p.name+" is back in the mix.");
+$("mate").onchange=e=>{const id=+e.target.value;done(p=>setMate(S,p,id),p=>p.mate?p.name+" and "+nm(p.mate)+" stay together from the next mix.":p.name+" can team up with anyone.")};
+$("sx").onclick=()=>$("sheet").close();$("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").close()};
 // Timer
 let ac,lock;
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
