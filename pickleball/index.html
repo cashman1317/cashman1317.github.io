@@ -47,6 +47,12 @@ textarea{display:block;width:100%;min-height:96px;margin:6px 0 10px;padding:10px
 .step button{width:46px;height:46px;border:2px solid currentColor;border-radius:6px;font-size:24px;font-weight:700;line-height:1}
 .step output{min-width:48px;text-align:center;font-size:24px;font-weight:700}
 input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
+#cn{padding:4px 0 10px}
+#cn summary{font-weight:700;min-height:44px;display:list-item;align-content:center;cursor:pointer}
+#cn p{font-size:16px;color:#3F5C50}
+#cnl label{display:grid;grid-template-columns:32px 1fr;align-items:center;margin-top:8px}
+#cnl input{width:100%;min-width:0;min-height:46px;padding:8px 10px;border:2px solid #7FA393;border-radius:6px;background:#fff;font-weight:500}
+.court h2{min-width:0}.court h2 button{padding:0;font-weight:700;text-align:left;min-height:44px;overflow-wrap:anywhere}.court header .el,.court header .btn{flex-shrink:0}
 #roster{list-style:none;padding:0;margin-top:8px}
 #roster li{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;min-height:50px;border-top:1px solid #C5D8CE}
 #roster .nm{font-weight:700;overflow-wrap:anywhere}
@@ -118,6 +124,7 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 <section>
 <h2>Courts and rules</h2>
 <div class="set"><strong>Courts</strong><div class="step"><button id="cm" aria-label="One court fewer">−</button><output id="cc"></output><button id="cp" aria-label="One court more">+</button></div></div>
+<details id="cn"><summary>Name the courts</summary><p>Use whatever is on the sign, like Court 7 or North. Leave one blank to keep its number.</p><div id="cnl"></div></details>
 <div class="set"><div><label for="singles">Use singles to fill courts</label><p>With 2 or 3 players left over and a spare court, two of them play singles.</p></div><input type="checkbox" id="singles"></div>
 <div class="set"><div><label for="auto">Mix as soon as a court finishes</label><p>Skips the extra tap. Leave it off to let two finished courts mix together.</p></div><input type="checkbox" id="auto"></div>
 </section>
@@ -171,7 +178,7 @@ function arrange(ps,sizes,idx,h,mates){
     let c=0;for(let i=0;i<sizes.length;i++)c+=cost(o,i);if(c<bc){bc=c;best=o.slice()}}
   return sizes.map((s,i)=>{const g=best.slice(off[i],off[i]+s).map(x=>ps[x].id);return [g.slice(0,s/2),g.slice(s/2)]});
 }
-const blank=()=>({v:1,players:[],courtCount:2,singles:true,auto:false,courts:[],h:{p:{},o:{},c:{},s:{}},last:null,next:1});
+const blank=()=>({v:1,players:[],courtCount:2,names:[],singles:true,auto:false,courts:[],h:{p:{},o:{},c:{},s:{}},last:null,next:1});
 const by=(S,id)=>S.players.find(p=>p.id===id);
 const busy=S=>new Set(S.courts.flatMap(c=>c?c.t.flat():[]));
 const avail=p=>p.here&&!p.rest;
@@ -237,6 +244,7 @@ const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}
 let S=blank();{const s=load(KEY);if(s&&s.v===1)S=Object.assign(S,s)}
 let T=Object.assign({len:12,left:720,end:0,up:false},load(KEY+"-timer"));
 let undo=null,fresh=[],toastT;
+const ct=i=>S.names[i]||"Court "+(i+1);
 const pl=(n,w)=>n+" "+w+(n===1?"":"s"),nm=id=>by(S,id)?.name??"?";
 function tab(t){document.body.dataset.tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));if(matchMedia("(max-width:899px)").matches)scrollTo(0,0)}
 function toast(msg,canUndo){$("toast").firstElementChild.textContent=msg;$("undo").hidden=!canUndo;$("toast").hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$("toast").hidden=true,canUndo?6000:4000)}
@@ -248,6 +256,10 @@ function render(){
   $("ph").textContent=S.players.length?pl(here,"player")+" ready":"Who's playing?";
   $("cc").textContent=S.courtCount;$("cm").disabled=S.courtCount<=1;$("cp").disabled=S.courtCount>=25;
   $("singles").checked=S.singles;$("auto").checked=S.auto;$("rs").hidden=!S.players.length;
+  const L=$("cnl");while(L.children.length>S.courtCount)L.lastChild.remove();
+  while(L.children.length<S.courtCount){const i=L.children.length,l=el("label","",i+1),f=el("input");f.maxLength=20;f.autocomplete="off";f.placeholder="Court "+(i+1);f.setAttribute("aria-label","Name for court "+(i+1));
+    f.oninput=()=>{S.names[i]=f.value.trim();undo=null;$("toast").hidden=true;save()};l.append(f);L.append(l)}
+  L.querySelectorAll("input").forEach((f,i)=>{if(f!==document.activeElement)f.value=S.names[i]||""});
   $("num").disabled=S.players.length>=MAX;
   $("roster").replaceChildren(...S.players.map(p=>{const li=el("li",p.here?"":"away"),c=el("input");c.type="checkbox";c.checked=p.here;c.setAttribute("aria-label",p.name+" is here");
     c.onchange=()=>{setHere(S,p,c.checked);save();if(!c.checked&&busy(S).has(p.id))toast(p.name+" will sit out after this game.")};
@@ -261,9 +273,9 @@ function render(){
   const g=$("grid");g.replaceChildren();
   if(here<2&&!playing)g.append(el("p","empty","Add at least 2 players, then tap Randomize to put them on courts."));
   else if(!playing&&!S.players.some(p=>p.games))g.append(el("p","empty",pl(here,"player")+" on "+pl(S.courtCount,"court")+". Tap Randomize to make the first games."));
-  else for(let i=0;i<S.courtCount;i++){const c=S.courts[i],a=el("article","court"+(fresh.includes(i)?" deal":"")),hd=el("header");hd.append(el("h2","","Court "+(i+1)));a.append(hd);
-    if(c){const e=el("span","el");e.dataset.s=c.start;hd.append(e);const f=el("button","btn","Finished");f.setAttribute("aria-label","Court "+(i+1)+" finished");
-      f.onclick=()=>{let started=[];act(()=>{finish(S,i,Date.now());if(S.auto){started=fill(S,Date.now());fresh=started}},()=>started.length?"Court "+(i+1)+" mixed. New game is up.":"Court "+(i+1)+" finished.")};hd.append(f);
+  else for(let i=0;i<S.courtCount;i++){const c=S.courts[i],a=el("article","court"+(fresh.includes(i)?" deal":"")),hd=el("header");const h=el("h2"),hb=el("button","",ct(i));hb.setAttribute("aria-label","Rename "+ct(i));hb.onclick=()=>{tab("players");$("cn").open=true;const f=$("cnl").querySelectorAll("input")[i];f.focus();f.select();f.scrollIntoView({block:"center"})};h.append(hb);hd.append(h);a.append(hd);
+    if(c){const e=el("span","el");e.dataset.s=c.start;hd.append(e);const f=el("button","btn","Finished");f.setAttribute("aria-label",ct(i)+" finished");
+      f.onclick=()=>{let started=[];act(()=>{finish(S,i,Date.now());if(S.auto){started=fill(S,Date.now());fresh=started}},()=>started.length?ct(i)+" mixed. New game is up.":ct(i)+" finished.")};hd.append(f);
       const p=el("div","pb"+(c.t[0].length===1?" one":""));p.append(el("span"),el("div","k"),el("span"));
       c.t.forEach((s,k)=>{const d=el("div","side "+"ab"[k]);s.forEach(id=>{const r=el("button");r.onclick=()=>sheet(id);r.append(el("span","",nm(id)));d.append(r)});p.append(d)});a.append(p)}
     else{const o=el("div","open");o.append(el("strong","","Open"));
@@ -289,9 +301,9 @@ $("cp").onclick=()=>{S.courtCount++;save()};
 $("cm").onclick=()=>act(()=>{const i=S.courtCount-1,had=!!S.courts[i];if(had)finish(S,i,Date.now());S.courts.length=Math.min(S.courts.length,i);S.courtCount=i;return had},had=>had?"Court removed. Its players are ready to mix.":"Court removed.");
 $("singles").onchange=e=>{S.singles=e.target.checked;save()};$("auto").onchange=e=>{S.auto=e.target.checked;save()};
 $("fresh").onclick=()=>act(()=>{S.courts=[];S.h=blank().h;S.last=null;drop(S,p=>p.gone);S.players.forEach(p=>{p.rest=null;p.games=0;p.lastEnd=0;p.lastCourt=-1})},"Games reset. Names kept.");
-$("clear").onclick=()=>act(()=>{const o=S;S=blank();S.courtCount=o.courtCount;S.singles=o.singles;S.auto=o.auto},"Everyone removed.");
+$("clear").onclick=()=>act(()=>{const o=S;S=blank();S.courtCount=o.courtCount;S.names=o.names;S.singles=o.singles;S.auto=o.auto},"Everyone removed.");
 $("rand").onclick=()=>{const redo=S.last&&Date.now()-S.last.at<60000;act(()=>fresh=mixAll(S,Date.now()),r=>!r.length?"Not enough players for a game.":redo?"Mixed again. The last mix didn't count as a game.":"New teams on "+pl(r.length,"court")+".");resetT();tab("courts")};
-$("mix").onclick=()=>{act(()=>{S.last=null;return fresh=fill(S,Date.now())},r=>"New game on "+r.map(i=>"court "+(i+1)).join(", ")+".");tab("courts")};
+$("mix").onclick=()=>{act(()=>{S.last=null;return fresh=fill(S,Date.now())},r=>"New game on "+r.map(ct).join(", ")+".");tab("courts")};
 $("undo").onclick=()=>{if(undo){S=JSON.parse(undo);undo=null;$("toast").hidden=true;save()}};
 // Player options, opened from any name
 let cur=0;
