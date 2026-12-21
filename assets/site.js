@@ -21,8 +21,6 @@
             <a href="/projects/grand-sabrage/">The Grand Sabrage<small>St. Regis Aspen · 2025</small></a>
             <a href="/projects/#featured">Professional work<small>Engineering &amp; operations</small></a>
             <a href="/projects/#code">Code on GitHub<small>Live from github.com</small></a>
-            <hr>
-            <a href="/projects/highschool/">High School<small>Where it all started · 2014–2018</small></a>
           </div>
         </div>
         <a href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">LinkedIn ↗</a>

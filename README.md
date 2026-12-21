@@ -11,7 +11,6 @@ Personal website of **Connor Ashman**, built with plain HTML, CSS and JavaScript
 | `qualifications/` | Qualifications: summary, experience, education, skills |
 | `projects/` | Projects hub. The GitHub list is pulled live and curated in `projects/projects.json` |
 | `projects/grand-sabrage/` | The St. Regis Aspen Grand Sabrage project |
-| `projects/highschool/` | High school projects, with the original site preserved in `original/` |
 | `mentors/` | Military Mentors demo |
 | `pickleball/` | Court Shuffle: mixes pickleball teams and courts for 2 to 50 players, with a round timer. Standalone, all code in `index.html` |
 | `my_website/` | Redirects from the old URLs to their new pages |

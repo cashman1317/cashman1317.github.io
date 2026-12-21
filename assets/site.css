@@ -183,3 +183,5 @@ a.card:focus-visible{outline-offset:2px;border-radius:var(--radius)}
 }
 .site-header .nav{margin-left:auto}
 .btn{cursor:pointer;font-family:inherit}
+.grid.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:720px){.grid.pair{grid-template-columns:1fr}}
