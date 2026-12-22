@@ -17,7 +17,7 @@
   .controls input,.controls select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}
   .controls input[type=search]{flex:1;min-width:200px}
   label.tog{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px;cursor:pointer}
-  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
   #grid .card.feat{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
   .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
   .card h2{margin:0;font-size:19px}
@@ -152,11 +152,17 @@
   $("#lang").innerHTML += langs.map(l => `<option>${esc(l)}</option>`).join("");
   const own = all.filter(p => !p.fork);
   const last = own.map(p => p.updated).filter(Boolean).sort().pop();
+  const stars = own.reduce((a, p) => a + (p.stars || 0), 0);
+  // Leave out filters that would have nothing to do.
+  $("#lang").hidden = langs.length < 2;
+  $("#forks").closest("label").hidden = own.length === all.length;
+  if (!stars) $('#sort option[value="stars"]').remove();
   $("#stats").innerHTML = [
-    [own.length, "projects"], [langs.length, "languages"],
-    [own.reduce((a, p) => a + (p.stars || 0), 0), "stars"],
-    [last ? ago(last) : "—", "last update"]
-  ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join("");
+    [own.length, own.length === 1 ? "project" : "projects"],
+    langs.length > 1 && [langs.length, "languages"],
+    stars > 0 && [stars, stars === 1 ? "star" : "stars"],
+    last && [ago(last), "last update"]
+  ].filter(Boolean).map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join("");
 
   function render() {
     const q = $("#q").value.trim().toLowerCase(), lang = $("#lang").value, sort = $("#sort").value, forks = $("#forks").checked;

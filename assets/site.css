@@ -2,7 +2,7 @@
 /* Shared styles for cashman.dev */
 :root{
   --bg:#0b0d12; --bg2:#10141b; --panel:#151a23; --panel2:#1b2130; --line:#262e3d;
-  --text:#e8ecf3; --muted:#97a1b3; --dim:#6b7588;
+  --text:#e8ecf3; --muted:#97a1b3; --dim:#7f899c;
   --accent:#5eb0ff; --accent2:#8b7bff; --gold:#e5c07b; --on-accent:#0b0d12;
   --radius:16px; --btn-radius:12px; --max:1120px;
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --font-head:var(--font);
@@ -77,8 +77,9 @@ section{padding:72px 0}
 .btn.primary{background:var(--grad);border-color:transparent;color:var(--on-accent)}
 .btn.primary:hover{filter:brightness(1.08)}
 
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.grid.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+/* Never more than two columns, so four cards make an even 2 by 2. */
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(max(min(100%,320px),calc(50% - 9px)),1fr))}
 .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);
   padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
 a.card{color:var(--text)}
@@ -137,14 +138,14 @@ a.card:focus-visible{outline-offset:2px;border-radius:var(--radius)}
 /* ---------- Light theme ---------- */
 :root[data-theme="light"]{
   --bg:#f7f8fb; --bg2:#ffffff; --panel:#ffffff; --panel2:#f1f4f9; --line:#e2e7ef;
-  --text:#121722; --muted:#4f5a6d; --dim:#737e91; --accent:#1f6fd6; --accent2:#6b4ee6; --gold:#a87412; --on-accent:#fff;
+  --text:#121722; --muted:#4f5a6d; --dim:#667085; --accent:#1f6fd6; --accent2:#6b4ee6; --gold:#946208; --on-accent:#fff;
 }
 :root[data-theme="light"] body::before{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),
   radial-gradient(700px 400px at -10% 10%,color-mix(in srgb,var(--accent2) 8%,transparent),transparent 60%)}
 :root[data-theme="light"] .site-header{background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom-color:var(--line)}
 :root[data-theme="light"] .nav > a:hover,:root[data-theme="light"] .dd > button:hover,
 :root[data-theme="light"] .dd:focus-within > button,:root[data-theme="light"] .dd-menu a:hover{background:#0000000a}
-:root[data-theme="light"] .dd-menu{box-shadow:0 20px 50px #1a223322}
+@media (min-width:721px){:root[data-theme="light"] .dd-menu{box-shadow:0 20px 50px #1a223322}}
 :root[data-theme="light"] .card{background:var(--panel);box-shadow:0 1px 2px #1a22330d}
 :root[data-theme="light"] a.card:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 10px 30px #1a22331a}
 :root[data-theme="light"] .tag{background:color-mix(in srgb,var(--accent) 7%,transparent);color:color-mix(in srgb,var(--accent) 80%,#000);border-color:color-mix(in srgb,var(--accent) 17%,transparent)}
@@ -172,7 +173,12 @@ a.card:focus-visible{outline-offset:2px;border-radius:var(--radius)}
   :root,:root[data-theme]{--bg:#fff;--bg2:#fff;--panel:#fff;--line:#ccc;--text:#000;--muted:#222;--dim:#444;--accent:#0b4fa8;--gold:#6b4a00}
   body{font-size:11pt;line-height:1.45;background:#fff !important}
   section{break-inside:auto}
-  body::before,.site-header,.site-footer,.btns,.skip,.theme-btn,.icon,.no-print{display:none !important}
+  body::before,.site-header .nav,.site-header .mono,.head-right,.site-footer,.btns,.skip,.theme-btn,.icon,.no-print{display:none !important}
+  /* Only the name is kept from the header, so a printed page says whose it is. */
+  .site-header{position:static;background:none !important;border:0;backdrop-filter:none}
+  .site-header .wrap{height:auto}
+  .brand{font-size:20pt;font-weight:800;color:#000}
+  .brand::after{content:"cashman.dev · linkedin.com/in/cashman01";font-size:10pt;font-weight:500;letter-spacing:0}
   section,.page-hero,.hero{padding:10pt 0 !important}
   .reveal{opacity:1 !important;transform:none !important}
   .card{background:#fff !important;box-shadow:none !important;break-inside:avoid;padding:8pt 10pt}

@@ -90,6 +90,8 @@
   const apply = () => {
     const t = fixed ? S.mode : saved() || (media.matches ? "light" : "dark");
     root.dataset.theme = t;
+    const bar = document.querySelector('meta[name="theme-color"]'); // the phone browser's own toolbar
+    if (bar) bar.content = getComputedStyle(root).getPropertyValue("--bg").trim() || bar.content;
     themeBtn.textContent = t === "light" ? "☾" : "☀";
     themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark theme" : "Switch to light theme");
   };

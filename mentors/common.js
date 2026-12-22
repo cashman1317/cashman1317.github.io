@@ -274,7 +274,7 @@ MM.realMap = () => [
     };
     nav.querySelectorAll('a[href="resume.html"]').forEach(a => a.remove());
     menu('Transition tools', [['translator.html', 'Job code translator', 'Military code to civilian jobs'], ['timeline.html', 'Transition timeline', 'Milestones from your separation date'], ['benefits.html', 'Benefits checklist', 'What to file for, and by when'], ['resume.html', 'Resume check', 'Score and fix your resume']]);
-    menu('Website extras', [['budget.html', 'Budget', 'What it costs to run the real site'], ['ideas.html', 'Ideas for the site', 'Features we could add next'], ['changelog.html', 'Change log', 'Everything added, and how to remove it'], ['https://claude.ai/artifact/6hW1hCF2N74p28vHfiK5x2', 'Features document', 'Every feature by role, opens on claude.ai'], ['https://claude.ai/artifact/WiMA7ghHsHcJZT1dQQn3Hq', 'Research brief', 'Opens on claude.ai'], ['https://claude.ai/artifact/RHaMdHWBFFYTfoUuYPArtd', 'Matching proposals', 'Opens on claude.ai']]);
+    menu('Website extras', [['budget.html', 'Budget', 'What it costs to run the real site'], ['ideas.html', 'Ideas for the site', 'Features we could add next'], ['changelog.html', 'Change log', 'Everything added, and how to remove it']]);
     const bar = document.createElement('div'); bar.id = 'vbar'; bar.className = 'vbar'; bar.setAttribute('aria-live', 'polite'); nav.after(bar);
     s.value = MM.role(); document.body.dataset.role = MM.role(); MM.vbar();
     s.onchange = () => MM.setRole(s.value);

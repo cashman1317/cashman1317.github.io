@@ -102,6 +102,7 @@ function draw() {
   if (S.stage >= 2) drawList();
   if (S.stage >= 3) drawReq();
   drawMbox();
+  $('tick').disabled = S.stage < 3 || !!S.match; // nothing to wait for until a request is out
   $('send').disabled = S.stage >= 3; $('go').textContent = S.stage >= 2 ? 'Rebuild my shortlist' : 'Show my shortlist';
   $('crisis').innerHTML = MM.crisis($('note').value) ? MM.crisisHTML : '';
   MM.save('hyb', S);

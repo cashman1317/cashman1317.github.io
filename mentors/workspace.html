@@ -167,7 +167,7 @@ const me = () => MM.role() === 'admin' ? 'staff' : MM.role();
 const fmt = t => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 function draw() {
   const r = me();
-  $('who').textContent = r === 'staff' ? 'You are viewing as Admin. You see every message and can hide one that breaks the rules.' : `You are writing as ${names[r]}.`;
+  $('who').textContent = r === 'staff' ? 'You are viewing as Admin. You see every message and can hide one that breaks the rules.' : `You are writing as ${names[r].replace(/\.$/, '')}.`;
   $('chat').innerHTML = S.chat.map((m, i) => m.hid && r !== 'staff' ? `<div class="msg staff"><span class="meta">A message was hidden by staff.</span></div>` : `<div class="msg ${m.f === r ? 'me' : ''} ${m.f === 'staff' ? 'staff' : ''}"><div class="meta">${esc(names[m.f])} · ${fmt(m.at)}${m.auto ? ' · auto reply' : ''}${m.vac ? (m.vac === 'held' ? ' · held, Sam gets it by email when back' : m.vac === 'emailed' ? ' · emailed to Sam' : ' · Sam notified, on vacation') : ''}${m.flag ? ' · flagged to staff' : ''}${m.hid ? ' · hidden' : ''}</div>${esc(m.t)}${r === 'staff' && m.f !== 'staff' ? `<div><button class="ghost" data-hide="${i}" style="min-height:32px;padding:2px 10px;font-size:14px;margin-top:6px">${m.hid ? 'Show' : 'Hide'}</button></div>` : ''}</div>`).join('');
   $('chat').scrollTop = 1e6;
   drawVac();
