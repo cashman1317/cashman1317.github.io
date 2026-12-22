@@ -87,12 +87,15 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 .open{aspect-ratio:2.2;border:3px dashed var(--soft);display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:12px}
 .wait{margin-top:26px}
 .wait ul+h2,.wait p+h2{margin-top:22px}
-#sheet{margin:auto;width:min(420px,calc(100% - 32px));border:0;border-radius:8px;padding:20px;background:var(--paper);color:var(--ink)}
-#sheet::backdrop{background:#06281dcc}
-#sheet p{margin:6px 0 14px}#sheet :focus-visible{outline-color:var(--court)}
+dialog{margin:auto;width:min(420px,calc(100% - 32px));border:0;border-radius:8px;padding:20px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#06281dcc}
+dialog p{margin:6px 0 14px}dialog :focus-visible{outline-color:var(--court)}
+#several{width:100%;margin-bottom:20px}
+#mc label{display:flex;align-items:center;gap:14px;min-height:54px;border-top:1px solid #C5D8CE;overflow-wrap:anywhere}
+#mc input{flex:none}#multi .acts{margin:16px 0 8px}
 .acts{display:grid;gap:10px;margin-bottom:18px}
-#sheet .btn{color:var(--surround)}#sheet .btn.solid{background:var(--surround);color:#fff;border-color:var(--surround)}
-#sheet select{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding:8px 10px;border:2px solid #7FA393;border-radius:6px;background:#fff}
+dialog .btn{color:var(--surround)}dialog .btn.solid{background:var(--surround);color:#fff;border-color:var(--surround)}
+dialog select{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding:8px 10px;border:2px solid #7FA393;border-radius:6px;background:#fff}
 .wait ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .wait li button{background:var(--surround-deep);border-radius:5px;padding:7px 12px;min-height:44px;font-weight:700;text-align:left}
 .wait li small{display:block;font-size:16px;font-weight:500;color:var(--soft)}
@@ -139,6 +142,7 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 <div class="step"><button id="tm" aria-label="One minute less">−</button><output id="tl"></output><button id="tp" aria-label="One minute more">+</button></div>
 <button class="btn plain" id="ttest">Test buzzer</button></div>
 </section>
+<button class="btn" id="several" hidden>Several courts finished</button>
 <div id="grid"></div><section class="wait" id="wait"></section>
 </div>
 </main>
@@ -147,6 +151,8 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 <div class="acts"><button class="btn" id="r1">Sit out next round</button><button class="btn" id="r2">Sit out next 2 rounds</button><button class="btn" id="r0">Sit out until I put them back</button><button class="btn solid" id="rb">Put back in the mix</button></div>
 <label for="mate">Always team up with</label><select id="mate"></select>
 <button class="btn plain" id="sx">Close</button></dialog>
+<dialog id="multi" aria-labelledby="mh"><h2 id="mh">Which courts finished?</h2><p>Their players mix together, along with anyone waiting. Other games keep going.</p>
+<div id="mc"></div><div class="acts"><button class="btn solid" id="mg"></button></div><button class="btn plain" id="mx">Close</button></dialog>
 <div id="toast" role="status" hidden><span></span><button class="btn" id="undo">Undo</button></div>
 <script id="engine">
 "use strict";
@@ -288,6 +294,7 @@ function render(){
   if(wait.length&&going)chips(open.length&&sz.length?"Ready to play":"Sitting out",wait.slice().sort((a,b)=>a.games-b.games||a.lastEnd-b.lastEnd),p=>{const m=mateOf(S,p);return m?(b.has(m.id)&&here>=4?"Waiting for ":"With ")+m.name:""});
   if(lone&&going)w.append(el("p","note",why));
   if(resting.length)chips("Taking a break",resting,p=>b.has(p.id)?"After this game":back(p));
+  $("several").hidden=S.courts.filter(Boolean).length<2;
   const m=playing&&sz.length>0;$("mix").hidden=!m;
   $("mix").textContent="Mix "+pl(sz.length,"open court");
   $("rand").textContent=m?"Randomize all":"Randomize";$("rand").classList.toggle("go",!m);$("rand").disabled=here<2;
@@ -319,6 +326,12 @@ $("r0").onclick=()=>done(p=>setRest(S,p,Infinity),p=>p.name+" sits out until you
 $("rb").onclick=()=>done(p=>p.here?setRest(S,p,0):setHere(S,p,true),p=>p.name+" is back in the mix.");
 $("mate").onchange=e=>{const id=+e.target.value;done(p=>setMate(S,p,id),p=>p.mate?p.name+" and "+nm(p.mate)+" stay together from the next mix.":p.name+" can team up with anyone.")};
 $("sx").onclick=()=>$("sheet").close();$("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").close()};
+// Finish several courts in one go and mix their players together
+const ticked=()=>[...$("mc").querySelectorAll("input:checked")].map(x=>+x.value);
+function multiBtn(){const n=ticked().length;$("mg").disabled=n<2;$("mg").textContent=n<2?"Pick at least 2 courts":"Mix "+n+" courts together"}
+$("several").onclick=()=>{$("mc").replaceChildren(...S.courts.flatMap((c,i)=>{if(!c)return [];const l=el("label"),x=el("input");x.type="checkbox";x.value=i;x.onchange=multiBtn;l.append(x,el("span","",ct(i)));return [l]}));multiBtn();$("multi").showModal()};
+$("mg").onclick=()=>{const t=ticked();$("multi").close();act(()=>{const now=Date.now();t.forEach(i=>finish(S,i,now));return fresh=fill(S,now)},r=>r.length?"New game on "+r.map(ct).join(", ")+".":"Courts finished. Waiting for more players.")};
+$("mx").onclick=()=>$("multi").close();$("multi").onclick=e=>{if(e.target===$("multi"))$("multi").close()};
 // Timer
 let ac,lock;
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
