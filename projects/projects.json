@@ -1,7 +1,21 @@
 {
-  "_readme": "Curated details for the Projects page. Public repos on github.com/cashman1317 show up automatically; use this file to add a nicer title, summary, tags, a live link, to feature a repo, or to hide one. Private repos only appear if listed here with \"show\": true (their code link is not shown). Optional \"liveLabel\" changes the text of the live-link button.",
+  "_readme": "Curated details for the Projects page. Public repos on github.com/cashman1317 show up automatically; use this file to add a nicer title, summary, tags, a live link, to feature a repo, or to hide one. Private repos only appear if listed here with \"show\": true (their code link is not shown). Optional \"liveLabel\" changes the text of the live-link button. For something without its own repo, set \"standalone\": true and give its \"live\" and \"repo\" links.",
   "user": "cashman1317",
   "projects": {
+    "court-shuffle": {
+      "title": "Court Shuffle",
+      "summary": "Pickleball app that mixes teams and courts for 2 to 50 players, with fair sit-outs and a round timer. Free, no sign-up, works on your phone.",
+      "standalone": true,
+      "live": "/pickleball/",
+      "liveLabel": "Open app",
+      "repo": "https://github.com/cashman1317/cashman1317.github.io/tree/master/pickleball",
+      "lang": "HTML",
+      "tags": [
+        "JavaScript",
+        "Pickleball"
+      ],
+      "featured": true
+    },
     "cashman1317.github.io": {
       "title": "cashman.dev",
       "summary": "This website: my personal site, about page and project hub, built with plain HTML, CSS and JavaScript and served by GitHub Pages at cashman.dev.",

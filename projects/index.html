@@ -132,7 +132,7 @@
   for (const [name, c] of Object.entries(cfg.projects || {})) {
     if (name.startsWith("_")) continue;
     if (c.private && !c.show) { delete byName[name]; continue; }
-    const base = byName[name] || (c.private ? { name, title: name, private: true, tags: [], lang: (c.tags || [])[0] || "" }
+    const base = byName[name] || (c.standalone ? { name, title: name, tags: [], lang: "" } : c.private ? { name, title: name, private: true, tags: [], lang: (c.tags || [])[0] || "" }
       : !liveOk ? { name, title: name, repo: `https://github.com/${user}/${name}`, tags: [], lang: "" } : null);
     if (!base) continue;
     byName[name] = { ...base, ...Object.fromEntries(Object.entries(c).filter(([k, v]) => v !== "" && v != null)), name };
