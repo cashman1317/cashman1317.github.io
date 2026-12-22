@@ -1,19 +1,22 @@
+/* Colors and fonts below are the defaults. The admin page's choices are in theme.css, which loads after this file. */
 /* Shared styles for connorashman.com */
 :root{
   --bg:#0b0d12; --bg2:#10141b; --panel:#151a23; --panel2:#1b2130; --line:#262e3d;
   --text:#e8ecf3; --muted:#97a1b3; --dim:#6b7588;
-  --accent:#5eb0ff; --accent2:#8b7bff; --gold:#e5c07b;
-  --radius:16px; --max:1120px;
+  --accent:#5eb0ff; --accent2:#8b7bff; --gold:#e5c07b; --on-accent:#0b0d12;
+  --radius:16px; --btn-radius:12px; --max:1120px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --font-head:var(--font);
   --grad:linear-gradient(135deg,var(--accent),var(--accent2));
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);
-  font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font:16px/1.65 var(--font);
   -webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(900px 500px at 85% -10%,#5eb0ff1f,transparent 60%),
-             radial-gradient(700px 400px at -10% 10%,#8b7bff1a,transparent 60%)}
+  background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%),
+             radial-gradient(700px 400px at -10% 10%,color-mix(in srgb,var(--accent2) 10%,transparent),transparent 60%)}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 img{max-width:100%;display:block}
@@ -21,12 +24,12 @@ img{max-width:100%;display:block}
 
 /* ---------- Header / nav ---------- */
 .site-header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(14px);
-  background:#0b0d12cc;border-bottom:1px solid #ffffff0d}
+  background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid #ffffff0d}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;letter-spacing:-.01em}
 .brand:hover{text-decoration:none}
 .mono{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;
-  font-size:14px;font-weight:800;color:#0b0d12}
+  font-size:14px;font-weight:800;color:var(--on-accent)}
 .nav{display:flex;align-items:center;gap:4px}
 .nav > a, .dd > button{color:var(--muted);font:inherit;font-size:15px;padding:8px 12px;border-radius:10px;
   background:none;border:0;cursor:pointer}
@@ -57,7 +60,7 @@ img{max-width:100%;display:block}
 
 /* ---------- Type & layout ---------- */
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em}
+h1,h2,h3{font-family:var(--font-head);line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em}
 h1{font-size:clamp(36px,6vw,64px);font-weight:800}
 h2{font-size:clamp(26px,3.4vw,36px);font-weight:750}
 h3{font-size:19px;font-weight:650}
@@ -68,10 +71,10 @@ section{padding:72px 0}
 .page-hero{padding:80px 0 32px}
 .hero{padding:110px 0 70px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:var(--btn-radius);font-weight:600;font-size:15px;
   border:1px solid var(--line);color:var(--text);background:var(--panel)}
 .btn:hover{text-decoration:none;border-color:var(--accent)}
-.btn.primary{background:var(--grad);border-color:transparent;color:#0b0d12}
+.btn.primary{background:var(--grad);border-color:transparent;color:var(--on-accent)}
 .btn.primary:hover{filter:brightness(1.08)}
 
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -79,13 +82,13 @@ section{padding:72px 0}
 .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);
   padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
 a.card{color:var(--text)}
-a.card:hover{text-decoration:none;border-color:#5eb0ff66;transform:translateY(-2px)}
+a.card:hover{text-decoration:none;border-color:color-mix(in srgb,var(--accent) 40%,transparent);transform:translateY(-2px)}
 .card p{margin:0;color:var(--muted);font-size:15px}
 .card .more{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:600;font-size:14px}
 .card.feature{grid-column:1/-1;padding:36px;
   background:radial-gradient(600px 300px at 100% 0,#e5c07b22,transparent 70%),linear-gradient(180deg,var(--panel),var(--bg2))}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:12px;font-weight:500;background:#5eb0ff14;color:#a9d3ff;border:1px solid #5eb0ff26;border-radius:999px;padding:3px 10px}
+.tag{font-size:12px;font-weight:500;background:color-mix(in srgb,var(--accent) 8%,transparent);color:color-mix(in srgb,var(--accent) 55%,#fff);border:1px solid color-mix(in srgb,var(--accent) 15%,transparent);border-radius:999px;padding:3px 10px}
 .tag.gold{background:#e5c07b14;color:var(--gold);border-color:#e5c07b33}
 .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#ffffff0a;border:1px solid var(--line)}
 
@@ -118,7 +121,7 @@ a.card:hover{text-decoration:none;border-color:#5eb0ff66;transform:translateY(-2
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* ---------- Accessibility ---------- */
-.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent);color:#0b0d12;font-weight:700;
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent);color:var(--on-accent);font-weight:700;
   padding:10px 14px;border-radius:10px;transition:top .15s}
 .skip:focus{top:12px;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
@@ -134,21 +137,19 @@ a.card:focus-visible{outline-offset:2px;border-radius:var(--radius)}
 /* ---------- Light theme ---------- */
 :root[data-theme="light"]{
   --bg:#f7f8fb; --bg2:#ffffff; --panel:#ffffff; --panel2:#f1f4f9; --line:#e2e7ef;
-  --text:#121722; --muted:#4f5a6d; --dim:#737e91; --accent:#1f6fd6; --accent2:#6b4ee6; --gold:#a87412;
+  --text:#121722; --muted:#4f5a6d; --dim:#737e91; --accent:#1f6fd6; --accent2:#6b4ee6; --gold:#a87412; --on-accent:#fff;
 }
-:root[data-theme="light"] body::before{background:radial-gradient(900px 500px at 85% -10%,#1f6fd61a,transparent 60%),
-  radial-gradient(700px 400px at -10% 10%,#6b4ee614,transparent 60%)}
-:root[data-theme="light"] .site-header{background:#f7f8fbd9;border-bottom-color:var(--line)}
+:root[data-theme="light"] body::before{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),
+  radial-gradient(700px 400px at -10% 10%,color-mix(in srgb,var(--accent2) 8%,transparent),transparent 60%)}
+:root[data-theme="light"] .site-header{background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom-color:var(--line)}
 :root[data-theme="light"] .nav > a:hover,:root[data-theme="light"] .dd > button:hover,
 :root[data-theme="light"] .dd:focus-within > button,:root[data-theme="light"] .dd-menu a:hover{background:#0000000a}
 :root[data-theme="light"] .dd-menu{box-shadow:0 20px 50px #1a223322}
 :root[data-theme="light"] .card{background:var(--panel);box-shadow:0 1px 2px #1a22330d}
-:root[data-theme="light"] a.card:hover{border-color:#1f6fd666;box-shadow:0 10px 30px #1a22331a}
-:root[data-theme="light"] .tag{background:#1f6fd612;color:#1a5bb0;border-color:#1f6fd62b}
+:root[data-theme="light"] a.card:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 10px 30px #1a22331a}
+:root[data-theme="light"] .tag{background:color-mix(in srgb,var(--accent) 7%,transparent);color:color-mix(in srgb,var(--accent) 80%,#000);border-color:color-mix(in srgb,var(--accent) 17%,transparent)}
 :root[data-theme="light"] .tag.gold{background:#a8741214;color:var(--gold);border-color:#a8741233}
 :root[data-theme="light"] .icon{background:var(--panel2)}
-:root[data-theme="light"] .btn.primary{color:#fff}
-:root[data-theme="light"] .mono{color:#fff}
 :root[data-theme="light"] .site-footer{border-top-color:var(--line)}
 
 /* ---------- Phones ---------- */
@@ -185,3 +186,4 @@ a.card:focus-visible{outline-offset:2px;border-radius:var(--radius)}
 .btn{cursor:pointer;font-family:inherit}
 .grid.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:720px){.grid.pair{grid-template-columns:1fr}}
+:is(.lead,.muted,.card,.tl-item) strong{color:var(--text)}

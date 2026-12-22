@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/assets/settings.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Connor Ashman</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/theme.css">
 <meta name="theme-color" content="#0b0d12">
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var m=(window.SITE_SETTINGS||{}).mode,t=(m==="dark"||m==="light"?m:localStorage.getItem("theme"))||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <main id="main">

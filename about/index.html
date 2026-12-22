@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/assets/settings.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Connor Ashman</title>
 <meta name="description" content="About Connor Ashman: experience, education and skills.">
@@ -10,8 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/theme.css">
 <meta name="theme-color" content="#0b0d12">
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var m=(window.SITE_SETTINGS||{}).mode,t=(m==="dark"||m==="light"?m:localStorage.getItem("theme"))||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Connor Ashman">
 <meta property="og:title" content="About Me · Connor Ashman">
@@ -23,40 +25,40 @@
 </head>
 <body>
 <main id="main">
-  <section class="page-hero">
+  <section data-show="sec1" class="page-hero">
     <div class="wrap split">
       <div>
-        <span class="eyebrow">About me</span>
-        <h1>Connor Ashman</h1>
-        <p class="lead">Maintenance and facilities professional skilled in project management, group management,
+        <span data-edit="sec1.label1" class="eyebrow">About me</span>
+        <h1 data-edit="sec1.heading1">Connor Ashman</h1>
+        <p data-edit="sec1.text1" class="lead">Maintenance and facilities professional skilled in project management, group management,
           and coordinating and overseeing events. Based in San Diego and open to on-site, hybrid or remote roles.</p>
         <div class="btns">
-          <a class="btn primary" href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-          <a class="btn" href="/qualifications/">My qualifications</a>
+          <a data-edit="sec1.button1" class="btn primary" href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+          <a data-edit="sec1.button2" class="btn" href="/qualifications/">My qualifications</a>
         </div>
       </div>
-      <div class="card">
-        <h3>At a glance</h3>
-        <p>📍 San Diego, California</p>
-        <p>🏨 Former Assistant Chief Engineer, St. Regis Aspen</p>
-        <p>🎓 San Diego State University, B.A. Communication</p>
-        <p>⛵ Former sailing instructor for service members</p>
-        <p>🟢 Open to work</p>
+      <div data-show="sec1.card1" class="card">
+        <h3 data-edit="sec1.card1.heading1">At a glance</h3>
+        <p data-edit="sec1.card1.text1">📍 San Diego, California</p>
+        <p data-edit="sec1.card1.text2">🏨 Former Assistant Chief Engineer, St. Regis Aspen</p>
+        <p data-edit="sec1.card1.text3">🎓 San Diego State University, B.A. Communication</p>
+        <p data-edit="sec1.card1.text4">⛵ Former sailing instructor for service members</p>
+        <p data-edit="sec1.card1.text5">🟢 Open to work</p>
       </div>
     </div>
   </section>
 
-  <section class="reveal" style="padding-top:24px">
+  <section data-show="sec2" class="reveal" style="padding-top:24px">
     <div class="wrap">
-      <span class="eyebrow">My story</span>
-      <h2>From the job site to the resort floor</h2>
+      <span data-edit="sec2.label1" class="eyebrow">My story</span>
+      <h2 data-edit="sec2.heading1">From the job site to the resort floor</h2>
       <div style="max-width:760px" class="muted">
-        <p>I grew up in Coronado, California, and spent close to a decade at Ashman Construction working on home remodels: pre-construction planning, reading blueprints, and learning my way around a wood shop.
+        <p data-edit="sec2.text1">I grew up in Coronado, California, and spent close to a decade at Ashman Construction working on home remodels: pre-construction planning, reading blueprints, and learning my way around a wood shop.
           That hands-on start is still how I approach every problem.</p>
-        <p>In high school I took engineering for three years and ran with the 3D printing club, then studied Computer Engineering
+        <p data-edit="sec2.text2">In high school I took engineering for three years and ran with the 3D printing club, then studied Computer Engineering
           at San Diego State before finishing my degree in Communication. The combination stuck: I like understanding how
           things work <em>and</em> getting a room full of different people aligned around them.</p>
-        <p>Most recently I was Assistant Chief Engineer at The St. Regis Aspen Resort, where I supervised technicians,
+        <p data-edit="sec2.text3">Most recently I was Assistant Chief Engineer at The St. Regis Aspen Resort, where I supervised technicians,
           managed contractors, led a resort-wide security camera installation, and built the champagne rigs for
           <a href="/projects/grand-sabrage/">The Grand Sabrage</a>, the hotel's 120th-anniversary kickoff to the FOOD &amp; WINE Classic.
           Today I'm back in San Diego in a customer-facing role at Tradeline Supply Company.</p>
@@ -64,28 +66,28 @@
     </div>
   </section>
 
-  <section class="reveal">
+  <section data-show="sec3" class="reveal">
     <div class="wrap">
-      <span class="eyebrow">Beyond work</span>
-      <h2>A few more things about me</h2>
+      <span data-edit="sec3.label1" class="eyebrow">Beyond work</span>
+      <h2 data-edit="sec3.heading1">A few more things about me</h2>
       <div class="grid" style="margin-top:24px">
-        <div class="card"><div class="icon">⛵</div><h3>Sailing</h3>
-          <p>For two years I taught military service members to sail at Fiddler's Cove and helped them qualify for their sailing licenses.</p></div>
-        <div class="card"><div class="icon">🪚</div><h3>Building things</h3>
-          <p>Years in the wood shop on remodels taught me to love fabrication. It's how I ended up building the rigs for a 120-bottle champagne sabering.</p></div>
-        <div class="card"><div class="icon">🏔️</div><h3>Aspen to San Diego</h3>
-          <p>I spent a year in the mountains at The St. Regis Aspen Resort before coming home to San Diego.</p></div>
+        <div data-show="sec3.card1" class="card"><div data-edit="sec3.card1.icon1" class="icon">⛵</div><h3 data-edit="sec3.card1.heading1">Sailing</h3>
+          <p data-edit="sec3.card1.text1">For two years I taught military service members to sail at Fiddler's Cove and helped them qualify for their sailing licenses.</p></div>
+        <div data-show="sec3.card2" class="card"><div data-edit="sec3.card2.icon1" class="icon">🪚</div><h3 data-edit="sec3.card2.heading1">Building things</h3>
+          <p data-edit="sec3.card2.text1">Years in the wood shop on remodels taught me to love fabrication. It's how I ended up building the rigs for a 120-bottle champagne sabering.</p></div>
+        <div data-show="sec3.card3" class="card"><div data-edit="sec3.card3.icon1" class="icon">🏔️</div><h3 data-edit="sec3.card3.heading1">Aspen to San Diego</h3>
+          <p data-edit="sec3.card3.text1">I spent a year in the mountains at The St. Regis Aspen Resort before coming home to San Diego.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="reveal">
+  <section data-show="sec4" class="reveal">
     <div class="wrap">
-      <a class="card" href="/qualifications/" style="flex-direction:row;align-items:center;gap:18px">
-        <div class="icon">📄</div>
-        <div><h3 style="margin:0">Looking for my experience and skills?</h3>
-          <p>See my full work history, education and skills on the Qualifications page.</p></div>
-        <span class="more" style="margin:0 0 0 auto;padding:0">Qualifications →</span>
+      <a data-show="sec4.card1" class="card" href="/qualifications/" style="flex-direction:row;align-items:center;gap:18px">
+        <div data-edit="sec4.card1.icon1" class="icon">📄</div>
+        <div><h3 data-edit="sec4.card1.heading1" style="margin:0">Looking for my experience and skills?</h3>
+          <p data-edit="sec4.card1.text1">See my full work history, education and skills on the Qualifications page.</p></div>
+        <span data-edit="sec4.card1.link1" class="more" style="margin:0 0 0 auto;padding:0">Qualifications →</span>
       </a>
     </div>
   </section>

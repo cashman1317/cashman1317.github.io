@@ -20,6 +20,13 @@ Personal website of **Connor Ashman**, built with plain HTML, CSS and JavaScript
 
 ## Editing
 
+Most changes don't need code: use **Edit website** at private.cashman.dev/admin/, which commits to this repository.
+
+- `assets/theme.css` and `assets/settings.js` are written by that page. Change them there, not by hand.
+- `data-edit="…"` marks text the page can change, and `data-show="…"` marks a part it can hide or copy. Keep each value unique within its file,
+  and keep them when editing HTML. New HTML becomes editable by adding them.
+- Hidden parts are still in this public repository and in the page's source. Anything truly private belongs behind the login.
+
 - **Menu, header or footer:** edit `assets/site.js` once and every page updates.
 - **Colors and fonts:** the variables at the top of `assets/site.css` (dark theme), and the `[data-theme="light"]` block for light mode.
 - **Link preview image:** `assets/og-image.png` (1200×630) is what LinkedIn, iMessage and others show when the site is shared.

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/assets/settings.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connor Ashman · Engineering, Operations & Events</title>
 <meta name="description" content="Connor Ashman: facilities engineering, project management and event execution. Former Assistant Chief Engineer at The St. Regis Aspen Resort, based in San Diego.">
@@ -12,8 +13,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/theme.css">
 <meta name="theme-color" content="#0b0d12">
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var m=(window.SITE_SETTINGS||{}).mode,t=(m==="dark"||m==="light"?m:localStorage.getItem("theme"))||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Connor Ashman">
 <meta property="og:url" content="https://cashman.dev/">
@@ -24,66 +26,66 @@
 </head>
 <body>
 <main id="main">
-  <section class="hero">
+  <section data-show="sec1" class="hero">
     <div class="wrap">
-      <span class="eyebrow">San Diego, California</span>
-      <h1>Hi, I'm Connor.<br><span class="grad">I make big things run smoothly.</span></h1>
-      <p class="lead">I'm a hands-on engineer and project lead with a background in facilities engineering,
+      <span data-edit="sec1.label1" class="eyebrow">San Diego, California</span>
+      <h1 data-edit="sec1.heading1">Hi, I'm Connor.<br><span class="grad">I make big things run smoothly.</span></h1>
+      <p data-edit="sec1.text1" class="lead">I'm a hands-on engineer and project lead with a background in facilities engineering,
         team supervision and event execution, most recently as Assistant Chief Engineer at
         The St. Regis Aspen Resort.</p>
       <div class="btns">
-        <a class="btn primary" href="/projects/grand-sabrage/">See the Grand Sabrage →</a>
-        <a class="btn" href="/about/">About me</a>
-        <a class="btn" href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a data-edit="sec1.button1" class="btn primary" href="/projects/grand-sabrage/">See the Grand Sabrage →</a>
+        <a data-edit="sec1.button2" class="btn" href="/about/">About me</a>
+        <a data-edit="sec1.button3" class="btn" href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>120</b><span>bottles sabered in under 50 seconds</span></div>
-        <div class="stat"><b>6</b><span>technicians led on a resort-wide security rollout</span></div>
-        <div class="stat"><b>9+ yrs</b><span>in construction and remodeling</span></div>
-        <div class="stat"><b>SDSU</b><span>B.A. Communication, with an engineering background</span></div>
+        <div data-show="sec1.stat1" class="stat"><b data-edit="sec1.stat1.number1">120</b><span data-edit="sec1.stat1.caption1">bottles sabered in under 50 seconds</span></div>
+        <div data-show="sec1.stat2" class="stat"><b data-edit="sec1.stat2.number1">6</b><span data-edit="sec1.stat2.caption1">technicians led on a resort-wide security rollout</span></div>
+        <div data-show="sec1.stat3" class="stat"><b data-edit="sec1.stat3.number1">9+ yrs</b><span data-edit="sec1.stat3.caption1">in construction and remodeling</span></div>
+        <div data-show="sec1.stat4" class="stat"><b data-edit="sec1.stat4.number1">SDSU</b><span data-edit="sec1.stat4.caption1">B.A. Communication, with an engineering background</span></div>
       </div>
     </div>
   </section>
 
-  <section class="reveal">
+  <section data-show="sec2" class="reveal">
     <div class="wrap">
-      <span class="eyebrow">Selected work</span>
-      <h2>Projects</h2>
+      <span data-edit="sec2.label1" class="eyebrow">Selected work</span>
+      <h2 data-edit="sec2.heading1">Projects</h2>
       <div class="grid pair" style="margin-top:24px">
-        <a class="card feature" href="/projects/grand-sabrage/">
-          <div class="tags"><span class="tag gold">Featured</span><span class="tag">Event build</span><span class="tag">St. Regis Aspen</span></div>
-          <h3 style="font-size:26px;margin-top:6px">The Grand Sabrage: 120 bottles, 120 seconds</h3>
-          <p style="max-width:720px">For the St. Regis brand's 120th anniversary, The St. Regis Aspen Resort opened the
+        <a data-show="sec2.card1" class="card feature" href="/projects/grand-sabrage/">
+          <div data-edit="sec2.card1.tags1" class="tags"><span class="tag gold">Featured</span><span class="tag">Event build</span><span class="tag">St. Regis Aspen</span></div>
+          <h3 data-edit="sec2.card1.heading1" style="font-size:26px;margin-top:6px">The Grand Sabrage: 120 bottles, 120 seconds</h3>
+          <p data-edit="sec2.card1.text1" style="max-width:720px">For the St. Regis brand's 120th anniversary, The St. Regis Aspen Resort opened the
             2025 FOOD &amp; WINE Classic by sabering 120 bottles of champagne at once. I designed and built the
             10 trough-style champagne holders that made it possible, working with marketing, events and F&amp;B.</p>
-          <span class="more">Read the story and press coverage →</span>
+          <span data-edit="sec2.card1.link1" class="more">Read the story and press coverage →</span>
         </a>
-        <a class="card" href="/projects/#featured">
-          <div class="icon">📹</div>
-          <h3>Security infrastructure rollout</h3>
-          <p>Led a 6-person technical team installing a new hardwired security camera network across the resort, zone by zone, without disrupting guests.</p>
-          <span class="more">Details →</span>
+        <a data-show="sec2.card2" class="card" href="/projects/#featured">
+          <div data-edit="sec2.card2.icon1" class="icon">📹</div>
+          <h3 data-edit="sec2.card2.heading1">Security infrastructure rollout</h3>
+          <p data-edit="sec2.card2.text1">Led a 6-person technical team installing a new hardwired security camera network across the resort, zone by zone, without disrupting guests.</p>
+          <span data-edit="sec2.card2.link1" class="more">Details →</span>
         </a>
-        <a class="card" href="/projects/#code">
-          <div class="icon">💻</div>
-          <h3>Code &amp; side projects</h3>
-          <p>This website, a mentor-matching prototype for transitioning service members, and more, pulled live from GitHub.</p>
-          <span class="more">Browse code →</span>
+        <a data-show="sec2.card3" class="card" href="/projects/#code">
+          <div data-edit="sec2.card3.icon1" class="icon">💻</div>
+          <h3 data-edit="sec2.card3.heading1">Code &amp; side projects</h3>
+          <p data-edit="sec2.card3.text1">This website, a mentor-matching prototype for transitioning service members, and more, pulled live from GitHub.</p>
+          <span data-edit="sec2.card3.link1" class="more">Browse code →</span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="reveal">
+  <section data-show="sec3" class="reveal">
     <div class="wrap split">
       <div>
-        <span class="eyebrow">What I bring</span>
-        <h2>Engineering mindset, people-first execution</h2>
-        <p class="muted">From blueprint reading and contractor coordination to de-escalating a tough customer call,
+        <span data-edit="sec3.label1" class="eyebrow">What I bring</span>
+        <h2 data-edit="sec3.heading1">Engineering mindset, people-first execution</h2>
+        <p data-edit="sec3.text1" class="muted">From blueprint reading and contractor coordination to de-escalating a tough customer call,
           I like work where the details matter and the team needs someone who can keep every moving part on track.</p>
-        <div class="btns"><a class="btn" href="/about/">Read my story →</a></div>
+        <div class="btns"><a data-edit="sec3.button1" class="btn" href="/about/">Read my story →</a></div>
       </div>
-      <div class="tags" style="align-content:start">
+      <div data-edit="sec3.tags1" class="tags" style="align-content:start">
         <span class="tag">Project management</span><span class="tag">Facilities engineering</span>
         <span class="tag">Team leadership</span><span class="tag">Contractor management</span>
         <span class="tag">Event production</span><span class="tag">Blueprint reading</span>
@@ -92,16 +94,16 @@
       </div>
     </div>
   </section>
-  <section class="reveal">
+  <section data-show="sec4" class="reveal">
     <div class="wrap">
-      <div class="card feature" style="text-align:center;align-items:center;padding:48px 28px">
-        <span class="eyebrow">Open to work</span>
-        <h2 style="margin:6px 0 4px">Let's build something together</h2>
-        <p style="max-width:560px">I'm looking for on-site, hybrid or remote roles in facilities, operations, project
+      <div data-show="sec4.card1" class="card feature" style="text-align:center;align-items:center;padding:48px 28px">
+        <span data-edit="sec4.card1.label1" class="eyebrow">Open to work</span>
+        <h2 data-edit="sec4.card1.heading1" style="margin:6px 0 4px">Let's build something together</h2>
+        <p data-edit="sec4.card1.text1" style="max-width:560px">I'm looking for on-site, hybrid or remote roles in facilities, operations, project
           coordination and events in San Diego and beyond. The fastest way to reach me is LinkedIn.</p>
         <div class="btns" style="justify-content:center;margin-top:18px">
-          <a class="btn primary" href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
-          <a class="btn" href="/qualifications/">View my qualifications</a>
+          <a data-edit="sec4.card1.button1" class="btn primary" href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+          <a data-edit="sec4.card1.button2" class="btn" href="/qualifications/">View my qualifications</a>
         </div>
       </div>
     </div>

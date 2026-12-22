@@ -1,29 +1,36 @@
 // Shared header, footer and small effects for connorashman.com.
 // Edit the menu here once and every page picks it up.
 (function () {
-  const path = location.pathname.replace(/index\.html$/, "");
+  const here = new URL(document.baseURI); // the page's own address, also inside the admin preview
+  const path = here.pathname.replace(/index\.html$/, "");
   const is = p => path === p;
   const under = p => path.startsWith(p);
+  // What the admin page has chosen (assets/settings.js). Anything missing keeps its default.
+  const S = Object.assign({ name: "Connor Ashman", initials: "CA", place: "San Diego, CA", mode: "visitor", signIn: false, hiddenPages: [] }, window.SITE_SETTINGS);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const shown = p => !S.hiddenPages.includes(p);
+  const link = (p, html) => shown(p) ? html : "";
   const cur = on => on ? 'class="on" aria-current="page"' : "";
 
   const header = `
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/"><span class="mono">CA</span><span>Connor Ashman</span></a>
+      <a class="brand" href="/"><span class="mono">${esc(S.initials)}</span><span>${esc(S.name)}</span></a>
       <nav class="nav" aria-label="Main">
         <a href="/" ${cur(is("/"))}>Home</a>
-        <a href="/about/" ${cur(under("/about"))}>About Me</a>
-        <a href="/qualifications/" ${cur(under("/qualifications"))}>Qualifications</a>
-        <div class="dd ${under("/projects") ? "on" : ""}">
+        ${link("/about/", `<a href="/about/" ${cur(under("/about"))}>About Me</a>`)}
+        ${link("/qualifications/", `<a href="/qualifications/" ${cur(under("/qualifications"))}>Qualifications</a>`)}
+        ${link("/projects/", `<div class="dd ${under("/projects") ? "on" : ""}">
           <button aria-haspopup="true" aria-expanded="false">Projects</button>
           <div class="dd-menu">
-            <a href="/projects/grand-sabrage/">The Grand Sabrage<small>St. Regis Aspen · 2025</small></a>
+            ${link("/projects/grand-sabrage/", `<a href="/projects/grand-sabrage/">The Grand Sabrage<small>St. Regis Aspen · 2025</small></a>`)}
             <a href="/projects/#featured">Professional work<small>Engineering &amp; operations</small></a>
             <a href="/projects/#code">Code on GitHub<small>Live from github.com</small></a>
           </div>
-        </div>
+        </div>`)}
         <a href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">LinkedIn ↗</a>
+        ${S.signIn ? `<a href="https://private.cashman.dev/">Sign in</a>` : ""}
       </nav>
       <div class="head-right">
         <button class="theme-btn" type="button" aria-label="Switch light or dark theme" title="Switch theme"></button>
@@ -35,7 +42,7 @@
   const footer = `
   <footer class="site-footer">
     <div class="wrap">
-      <span>© ${new Date().getFullYear()} Connor Ashman · San Diego, CA</span>
+      <span>© ${new Date().getFullYear()} ${esc(S.name)} · ${esc(S.place)}</span>
       <span><a href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">LinkedIn</a> ·
         <a href="https://github.com/cashman1317" target="_blank" rel="noopener">GitHub</a></span>
     </div>
@@ -44,12 +51,26 @@
   document.body.insertAdjacentHTML("afterbegin", header);
   document.body.insertAdjacentHTML("beforeend", footer);
 
+  // Pages switched off on the admin page: show a short notice, and drop links to them elsewhere.
+  const main = document.querySelector("main");
+  if (main.hidden) {
+    main.insertAdjacentHTML("afterend", `<section class="hero"><div class="wrap"><h1>This page isn't available.</h1>
+      <div class="btns"><a class="btn primary" href="/">Go to the home page</a></div></div></section>`);
+    document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">');
+  }
+  for (const a of main.querySelectorAll("a[href]")) {
+    const u = new URL(a.href);
+    if (u.host !== here.host || shown(u.pathname)) continue;
+    if (a.matches(".card, .btn")) a.hidden = true; else a.replaceWith(...a.childNodes);
+  }
+
   const btn = document.querySelector(".menu-btn"), nav = document.querySelector(".nav");
   btn.addEventListener("click", () => {
     const open = nav.classList.toggle("open");
     btn.setAttribute("aria-expanded", open);
   });
-  const dd = document.querySelector(".dd"), ddBtn = dd.querySelector("button");
+  const dd = document.querySelector(".dd") || document.createElement("div"); // absent when Projects is switched off
+  const ddBtn = dd.querySelector("button") || document.createElement("button");
   const setDd = open => { dd.classList.toggle("open", open); ddBtn.setAttribute("aria-expanded", open); };
   ddBtn.addEventListener("click", () => setDd(!dd.classList.contains("open")));
   document.addEventListener("click", e => { if (!dd.contains(e.target)) setDd(false); });
@@ -63,8 +84,10 @@
   const root = document.documentElement, themeBtn = document.querySelector(".theme-btn");
   const media = window.matchMedia("(prefers-color-scheme: light)");
   const saved = () => { try { return localStorage.getItem("theme"); } catch (e) { return null; } };
+  const fixed = S.mode === "light" || S.mode === "dark"; // one look for everyone, so no switch
+  themeBtn.hidden = fixed;
   const apply = () => {
-    const t = saved() || (media.matches ? "light" : "dark");
+    const t = fixed ? S.mode : saved() || (media.matches ? "light" : "dark");
     root.dataset.theme = t;
     themeBtn.textContent = t === "light" ? "☾" : "☀";
     themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark theme" : "Switch to light theme");

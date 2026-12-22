@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/assets/settings.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qualifications · Connor Ashman</title>
 <meta name="description" content="Qualifications of Connor Ashman: summary, experience, education and skills.">
@@ -10,8 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/theme.css">
 <meta name="theme-color" content="#0b0d12">
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var m=(window.SITE_SETTINGS||{}).mode,t=(m==="dark"||m==="light"?m:localStorage.getItem("theme"))||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Connor Ashman">
 <meta property="og:title" content="Qualifications · Connor Ashman">
@@ -23,113 +25,113 @@
 </head>
 <body>
 <main id="main">
-  <section class="page-hero">
+  <section data-show="sec1" class="page-hero">
     <div class="wrap">
-      <span class="eyebrow">Qualifications</span>
-      <h1>Experience &amp; skills</h1>
-      <p class="lead">Facilities engineering, project and team management, event execution and customer experience,
+      <span data-edit="sec1.label1" class="eyebrow">Qualifications</span>
+      <h1 data-edit="sec1.heading1">Experience &amp; skills</h1>
+      <p data-edit="sec1.text1" class="lead">Facilities engineering, project and team management, event execution and customer experience,
         built over a decade of hands-on work.</p>
       <div class="btns">
-        <a class="btn primary" href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">Full profile on LinkedIn ↗</a>
-        <a class="btn" href="/about/">About me</a>
-        <button class="btn" type="button" onclick="window.print()">Print / save as PDF</button>
+        <a data-edit="sec1.button1" class="btn primary" href="https://www.linkedin.com/in/cashman01" target="_blank" rel="noopener">Full profile on LinkedIn ↗</a>
+        <a data-edit="sec1.button2" class="btn" href="/about/">About me</a>
+        <button data-edit="sec1.button3" class="btn" type="button" onclick="window.print()">Print / save as PDF</button>
       </div>
     </div>
   </section>
 
-  <section class="reveal" style="padding-top:16px">
+  <section data-show="sec2" class="reveal" style="padding-top:16px">
     <div class="wrap">
-      <span class="eyebrow">Summary of qualifications</span>
-      <h2>What I bring to a team</h2>
+      <span data-edit="sec2.label1" class="eyebrow">Summary of qualifications</span>
+      <h2 data-edit="sec2.heading1">What I bring to a team</h2>
       <div class="grid two" style="margin-top:24px">
-        <div class="card"><div class="icon">🛠️</div><h3>Facilities &amp; engineering</h3>
-          <p>Assistant Chief Engineer at a luxury mountain resort; reads blueprints and security schematics; trained on machine tools and woodworking; background in Computer Engineering.</p></div>
-        <div class="card"><div class="icon">📋</div><h3>Project &amp; team leadership</h3>
-          <p>Led a 6-person technician team on a resort-wide security camera rollout; delegates and prioritizes work orders; manages contractors and coordinates across departments.</p></div>
-        <div class="card"><div class="icon">🥂</div><h3>Event execution</h3>
-          <p>Designed and built the champagne rigs for <a href="/projects/grand-sabrage/">The Grand Sabrage</a>, 120 bottles sabered in under 50 seconds in front of hundreds of guests.</p></div>
-        <div class="card"><div class="icon">🤝</div><h3>Customer experience</h3>
-          <p>Primary client contact handling product questions, escalations, claims, refunds and CRM records; turns frustrated callers into satisfied customers.</p></div>
+        <div data-show="sec2.card1" class="card"><div data-edit="sec2.card1.icon1" class="icon">🛠️</div><h3 data-edit="sec2.card1.heading1">Facilities &amp; engineering</h3>
+          <p data-edit="sec2.card1.text1">Assistant Chief Engineer at a luxury mountain resort; reads blueprints and security schematics; trained on machine tools and woodworking; background in Computer Engineering.</p></div>
+        <div data-show="sec2.card2" class="card"><div data-edit="sec2.card2.icon1" class="icon">📋</div><h3 data-edit="sec2.card2.heading1">Project &amp; team leadership</h3>
+          <p data-edit="sec2.card2.text1">Led a 6-person technician team on a resort-wide security camera rollout; delegates and prioritizes work orders; manages contractors and coordinates across departments.</p></div>
+        <div data-show="sec2.card3" class="card"><div data-edit="sec2.card3.icon1" class="icon">🥂</div><h3 data-edit="sec2.card3.heading1">Event execution</h3>
+          <p data-edit="sec2.card3.text1">Designed and built the champagne rigs for <a href="/projects/grand-sabrage/">The Grand Sabrage</a>, 120 bottles sabered in under 50 seconds in front of hundreds of guests.</p></div>
+        <div data-show="sec2.card4" class="card"><div data-edit="sec2.card4.icon1" class="icon">🤝</div><h3 data-edit="sec2.card4.heading1">Customer experience</h3>
+          <p data-edit="sec2.card4.text1">Primary client contact handling product questions, escalations, claims, refunds and CRM records; turns frustrated callers into satisfied customers.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="reveal">
+  <section data-show="sec3" class="reveal">
     <div class="wrap">
-      <span class="eyebrow">Experience</span>
-      <h2>Where I've worked</h2>
+      <span data-edit="sec3.label1" class="eyebrow">Experience</span>
+      <h2 data-edit="sec3.heading1">Where I've worked</h2>
       <div class="timeline" style="margin-top:28px">
-        <div class="tl-item">
-          <div class="when">Aug 2025 – Present · San Diego, CA</div>
-          <h3>Customer Service Representative</h3>
-          <div class="org">Tradeline Supply Company, LLC</div>
-          <ul>
+        <div data-show="sec3.job1" class="tl-item">
+          <div data-edit="sec3.job1.dates1" class="when">Aug 2025 – Present · San Diego, CA</div>
+          <h3 data-edit="sec3.job1.heading1">Customer Service Representative</h3>
+          <div data-edit="sec3.job1.place1" class="org">Tradeline Supply Company, LLC</div>
+          <ul data-edit="sec3.job1.list1">
             <li>Primary point of contact for clients on product specs, website navigation, orders and billing.</li>
             <li>De-escalate difficult conversations and resolve faulty-product claims, refunds and returns.</li>
             <li>Track recurring product issues and relay feedback to Sales, Operations and Product.</li>
           </ul>
         </div>
-        <div class="tl-item">
-          <div class="when">Jul 2024 – Jul 2025 · Aspen, CO</div>
-          <h3>Assistant Chief Engineer</h3>
-          <div class="org">The St. Regis Aspen Resort · St. Regis Hotels &amp; Resorts</div>
-          <ul>
+        <div data-show="sec3.job2" class="tl-item">
+          <div data-edit="sec3.job2.dates1" class="when">Jul 2024 – Jul 2025 · Aspen, CO</div>
+          <h3 data-edit="sec3.job2.heading1">Assistant Chief Engineer</h3>
+          <div data-edit="sec3.job2.place1" class="org">The St. Regis Aspen Resort · St. Regis Hotels &amp; Resorts</div>
+          <ul data-edit="sec3.job2.list1">
             <li>Supported project management and team supervision for the engineering department.</li>
             <li>Led installation of new cabling for an upgraded, hardwired security camera system.</li>
             <li>Prioritized and delegated work orders to keep a luxury property running smoothly.</li>
             <li>Designed and built the champagne holders for <a href="/projects/grand-sabrage/">The Grand Sabrage</a>.</li>
           </ul>
         </div>
-        <div class="tl-item">
-          <div class="when">Jan 2013 – Jul 2022 · Coronado, CA</div>
-          <h3>Home Remodeling Lead Assistant</h3>
-          <div class="org">Ashman Construction</div>
-          <p>Pre-construction preparation and planning; trained in woodworking, machine tools and blueprint reading.</p>
+        <div data-show="sec3.job3" class="tl-item">
+          <div data-edit="sec3.job3.dates1" class="when">Jan 2013 – Jul 2022 · Coronado, CA</div>
+          <h3 data-edit="sec3.job3.heading1">Home Remodeling Lead Assistant</h3>
+          <div data-edit="sec3.job3.place1" class="org">Ashman Construction</div>
+          <p data-edit="sec3.job3.text1">Pre-construction preparation and planning; trained in woodworking, machine tools and blueprint reading.</p>
         </div>
-        <div class="tl-item">
-          <div class="when">May 2018 – Apr 2020 · Fiddler's Cove, San Diego</div>
-          <h3>Sailing Instructor</h3>
-          <div class="org">MWR</div>
-          <p>Taught military service members how to sail and helped them qualify for their sailing license.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="wrap">
-      <span class="eyebrow">Education</span>
-      <h2>Where I studied</h2>
-      <div class="grid two" style="margin-top:24px">
-        <div class="card">
-          <div class="icon">🎓</div>
-          <h3>San Diego State University</h3>
-          <p><strong style="color:var(--text)">Bachelor's Degree, Communication</strong></p>
-          <p>Previously studied Computer Engineering (2018–2023), building a strong engineering foundation in AutoCAD and Java.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🏫</div>
-          <h3>Coronado High School</h3>
-          <p><strong style="color:var(--text)">2014 – 2018</strong></p>
-          <p>Three years of engineering and the 3D printing club.</p>
+        <div data-show="sec3.job4" class="tl-item">
+          <div data-edit="sec3.job4.dates1" class="when">May 2018 – Apr 2020 · Fiddler's Cove, San Diego</div>
+          <h3 data-edit="sec3.job4.heading1">Sailing Instructor</h3>
+          <div data-edit="sec3.job4.place1" class="org">MWR</div>
+          <p data-edit="sec3.job4.text1">Taught military service members how to sail and helped them qualify for their sailing license.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="reveal">
+  <section data-show="sec4" class="reveal">
     <div class="wrap">
-      <span class="eyebrow">Skills</span>
-      <h2>Skills</h2>
+      <span data-edit="sec4.label1" class="eyebrow">Education</span>
+      <h2 data-edit="sec4.heading1">Where I studied</h2>
       <div class="grid two" style="margin-top:24px">
-        <div class="card"><h3>Engineering &amp; facilities</h3>
-          <div class="tags"><span class="tag">Facilities engineering</span><span class="tag">Building Automation Systems (BAS)</span><span class="tag">Property management</span><span class="tag">Security operations</span><span class="tag">Blueprint reading</span><span class="tag">Machine tools</span><span class="tag">Woodworking</span><span class="tag">AutoCAD</span></div></div>
-        <div class="card"><h3>Leadership &amp; projects</h3>
-          <div class="tags"><span class="tag">Project management</span><span class="tag">Team leadership</span><span class="tag">Group management</span><span class="tag">Delegation</span><span class="tag">Workload prioritization</span><span class="tag">Inter-departmental coordination</span><span class="tag">Event management</span><span class="tag">Conflict resolution</span></div></div>
-        <div class="card"><h3>Customer &amp; sales</h3>
-          <div class="tags"><span class="tag">Customer support</span><span class="tag">Customer experience</span><span class="tag">Inbound sales</span><span class="tag">Outbound sales</span><span class="tag">Lines of credit</span><span class="tag">CRM</span></div></div>
-        <div class="card"><h3>Tools &amp; technology</h3>
-          <div class="tags"><span class="tag">HubSpot</span><span class="tag">Freshdesk</span><span class="tag">Microsoft Excel</span><span class="tag">Microsoft Office</span><span class="tag">Java</span><span class="tag">GxP</span></div></div>
+        <div data-show="sec4.card1" class="card">
+          <div data-edit="sec4.card1.icon1" class="icon">🎓</div>
+          <h3 data-edit="sec4.card1.heading1">San Diego State University</h3>
+          <p data-edit="sec4.card1.text1"><strong>Bachelor's Degree, Communication</strong></p>
+          <p data-edit="sec4.card1.text2">Previously studied Computer Engineering (2018–2023), building a strong engineering foundation in AutoCAD and Java.</p>
+        </div>
+        <div data-show="sec4.card2" class="card">
+          <div data-edit="sec4.card2.icon1" class="icon">🏫</div>
+          <h3 data-edit="sec4.card2.heading1">Coronado High School</h3>
+          <p data-edit="sec4.card2.text1"><strong>2014 – 2018</strong></p>
+          <p data-edit="sec4.card2.text2">Three years of engineering and the 3D printing club.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-show="sec5" class="reveal">
+    <div class="wrap">
+      <span data-edit="sec5.label1" class="eyebrow">Skills</span>
+      <h2 data-edit="sec5.heading1">Skills</h2>
+      <div class="grid two" style="margin-top:24px">
+        <div data-show="sec5.card1" class="card"><h3 data-edit="sec5.card1.heading1">Engineering &amp; facilities</h3>
+          <div data-edit="sec5.card1.tags1" class="tags"><span class="tag">Facilities engineering</span><span class="tag">Building Automation Systems (BAS)</span><span class="tag">Property management</span><span class="tag">Security operations</span><span class="tag">Blueprint reading</span><span class="tag">Machine tools</span><span class="tag">Woodworking</span><span class="tag">AutoCAD</span></div></div>
+        <div data-show="sec5.card2" class="card"><h3 data-edit="sec5.card2.heading1">Leadership &amp; projects</h3>
+          <div data-edit="sec5.card2.tags1" class="tags"><span class="tag">Project management</span><span class="tag">Team leadership</span><span class="tag">Group management</span><span class="tag">Delegation</span><span class="tag">Workload prioritization</span><span class="tag">Inter-departmental coordination</span><span class="tag">Event management</span><span class="tag">Conflict resolution</span></div></div>
+        <div data-show="sec5.card3" class="card"><h3 data-edit="sec5.card3.heading1">Customer &amp; sales</h3>
+          <div data-edit="sec5.card3.tags1" class="tags"><span class="tag">Customer support</span><span class="tag">Customer experience</span><span class="tag">Inbound sales</span><span class="tag">Outbound sales</span><span class="tag">Lines of credit</span><span class="tag">CRM</span></div></div>
+        <div data-show="sec5.card4" class="card"><h3 data-edit="sec5.card4.heading1">Tools &amp; technology</h3>
+          <div data-edit="sec5.card4.tags1" class="tags"><span class="tag">HubSpot</span><span class="tag">Freshdesk</span><span class="tag">Microsoft Excel</span><span class="tag">Microsoft Office</span><span class="tag">Java</span><span class="tag">GxP</span></div></div>
       </div>
     </div>
   </section>
