@@ -16,6 +16,7 @@ Personal website of **Connor Ashman**, built with plain HTML, CSS and JavaScript
 | `pickleball/` | Court Shuffle: mixes pickleball teams and courts for 2 to 50 players, with a round timer. Standalone, all code in `index.html` |
 | `my_website/` | Redirects from the old URLs to their new pages |
 | `assets/` | Shared styles (`site.css`), header/footer/menu (`site.js`) and icon |
+| `assets/3d/` | The 3D scenes: `gears.js` (home), `sabrage.js` (Grand Sabrage), `building.js` (Building Security), and `stage.js`, which they share |
 | `404.html` | Page-not-found page |
 | `sitemap.xml`, `robots.txt` | Help search engines find every page |
 
@@ -34,6 +35,13 @@ Most changes don't need code: use **Edit website** at private.cashman.dev/admin/
 - **New page:** also add it to `sitemap.xml`.
 - **Projects list:** add titles, summaries, tags or live links in `projects/projects.json`.
 - **New page:** copy any page's `<head>`, keep the `<script src="/assets/site.js">` line at the end of `<body>`.
+
+- **3D scenes:** `<figure class="scene" data-scene="gears">` loads `assets/3d/gears.js`. They take their colors from the site's theme, load after the rest
+  of the page, stop when off screen, hold still for visitors who ask for less motion, and close up where 3D can't run.
+  Hide one or change its caption in Edit website.
+- **`assets/3d/vendor/three.module.min.js`** is three.js 0.188.0 cut down to the parts the scenes use. If a scene needs another `THREE.Something`, rebuild it:
+  make `entry.js` with `export { every, name, used } from "three";` and run
+  `npx esbuild entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=three.module.min.js`.
 
 ## Preview locally
 

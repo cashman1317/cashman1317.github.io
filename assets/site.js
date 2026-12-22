@@ -110,4 +110,22 @@
     }), { threshold: 0.12 });
     els.forEach(el => io.observe(el));
   } else els.forEach(el => el.classList.add("in"));
+
+  // 3D scenes: loaded only on pages that have one, after everything else, and just before they scroll into view.
+  // If one can't run (no WebGL, data saver on), its space closes up and the page reads as before.
+  const scenes = [...document.querySelectorAll("main:not([hidden]) .scene[data-scene]")];
+  const drop = f => { f.hidden = true; };
+  const load = async f => {
+    try {
+      const at = p => import(new URL("/assets/3d/" + p, document.baseURI).href);
+      const [{ mount }, scene] = await Promise.all([at("stage.js"), at(f.dataset.scene + ".js")]);
+      mount(f, scene.default);
+    } catch (e) { console.warn("3D scene skipped:", e); drop(f); }
+  };
+  if (navigator.connection && navigator.connection.saveData || !("IntersectionObserver" in window)) scenes.forEach(drop);
+  else if (scenes.length) {
+    const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); load(e.target); } }), { rootMargin: "300px" });
+    const start = () => scenes.forEach(f => near.observe(f));
+    if (document.readyState === "complete") start(); else addEventListener("load", start);
+  }
 })();
