@@ -5,43 +5,19 @@
 <script src="/assets/settings.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building Security &amp; Fire Safety · Connor Ashman</title>
-<meta name="description" content="How wired building security and fire safety systems work: cameras, cabling, access control, fire safety software, CO and CO₂ monitors, room-by-room alarms and troubleshooting.">
+<meta name="description" content="How Connor Ashman helped maintain the security and fire safety systems at The St. Regis Aspen Resort as Assistant Chief Engineer.">
 <link rel="canonical" href="https://cashman.dev/projects/building-security/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/theme.css">
-<style>
-  main section{scroll-margin-top:64px}
-  main section:not(.page-hero){padding:48px 0}
-  h3.sub{margin:36px 0 12px;font-size:21px}
-  .steps,.checks{margin:0;padding-left:22px;color:var(--muted)}
-  .steps li,.checks li{margin:0 0 8px}
-  .steps strong,.checks strong,.guide strong{color:var(--text)}
-  .guide{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .guide th,.guide td{text-align:left;vertical-align:top;padding:12px 16px;border-top:1px solid var(--line)}
-  .guide thead th{border-top:0;color:var(--muted);font-size:13px;font-weight:600}
-  .guide tbody th{font-weight:650;width:21%}
-  .guide td{color:var(--muted)}
-  .alert{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:var(--radius);padding:18px 22px;margin-top:24px}
-  .alert p{margin:0}
-  @media (max-width:720px){
-    .guide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-    .guide tr{display:block;padding:14px 16px;border-top:1px solid var(--line)}
-    .guide tbody tr:first-child{border-top:0}
-    .guide tbody th,.guide td{display:block;width:auto;padding:0;border:0}
-    .guide tbody th{font-size:17px;margin-bottom:6px}
-    .guide td{margin-top:6px}
-    .guide td::before{content:attr(data-label) ": ";color:var(--text);font-weight:600}
-  }
-</style>
 <meta name="theme-color" content="#0b0d12">
 <script>try{var m=(window.SITE_SETTINGS||{}).mode,t=(m==="dark"||m==="light"?m:localStorage.getItem("theme"))||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Connor Ashman">
 <meta property="og:title" content="Building Security &amp; Fire Safety · Connor Ashman">
-<meta property="og:description" content="How wired building security and fire safety systems work: cameras, cabling, access control, fire safety software, CO and CO₂ monitors, room-by-room alarms and troubleshooting.">
+<meta property="og:description" content="How Connor Ashman helped maintain the security and fire safety systems at The St. Regis Aspen Resort as Assistant Chief Engineer.">
 <meta property="og:url" content="https://cashman.dev/projects/building-security/">
 <meta property="og:image" content="https://cashman.dev/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -52,299 +28,74 @@
   <section data-show="sec1" class="page-hero">
     <div class="wrap">
       <a href="/projects/" class="muted" style="font-size:14px">← All projects</a>
-      <div style="margin-top:18px"><span data-edit="sec1.label1" class="eyebrow">Building systems</span></div>
+      <div style="margin-top:18px"><span data-edit="sec1.label1" class="eyebrow">St. Regis Aspen · Jul 2024 – Jul 2025</span></div>
       <h1 data-edit="sec1.heading1">Building Security &amp; Fire Safety</h1>
-      <p data-edit="sec1.text1" class="lead">A resort-wide camera installation I helped lead, followed by a practical guide to running wired security and fire safety systems in a building.</p>
-      <div class="btns">
-        <a class="btn" href="#security"><span data-edit="sec1.link1">Wired security</span></a>
-        <a class="btn" href="#fire"><span data-edit="sec1.link2">Fire safety</span></a>
-        <a class="btn" href="#software"><span data-edit="sec1.link3">Fire software</span></a>
-        <a class="btn" href="#rooms"><span data-edit="sec1.link4">Room by room</span></a>
-        <a class="btn" href="#troubleshooting"><span data-edit="sec1.link5">Troubleshooting</span></a>
+      <p data-edit="sec1.text1" class="lead">As Assistant Chief Engineer at The St. Regis Aspen Resort, I helped maintain the systems that keep guests and
+        staff safe, from the wired security cameras to the fire alarms in each room.</p>
+      <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <div data-show="sec1.stat1" class="stat"><b data-edit="sec1.stat1.number1">6</b><span data-edit="sec1.stat1.caption1">technicians I managed on the camera installation</span></div>
+        <div data-show="sec1.stat2" class="stat"><b data-edit="sec1.stat2.number1">Resort-wide</b><span data-edit="sec1.stat2.caption1">new hardwired security camera network</span></div>
+        <div data-show="sec1.stat3" class="stat"><b data-edit="sec1.stat3.number1">Room by room</b><span data-edit="sec1.stat3.caption1">fire alarm and CO₂ monitor troubleshooting</span></div>
       </div>
     </div>
   </section>
 
-  <section data-show="sec2" id="project">
+  <section data-show="sec2" class="reveal">
     <div class="wrap">
-      <span data-edit="sec2.label1" class="eyebrow">St. Regis Aspen · Feb 2025</span>
-      <h2 data-edit="sec2.heading1">The camera installation</h2>
-      <p data-edit="sec2.text1" class="lead">As Project Assistant Lead, I helped run the installation of a new hardwired security camera network across the resort.</p>
-      <ul data-edit="sec2.list1" class="checks"><li>Managed a team of 6 technicians and their shift schedule.</li>
-<li>Split the property into priority zones so the work could roll out in phases.</li>
-<li>Read security schematics and architectural plans to work out camera placement.</li>
-<li>Kept the installation on deadline without disrupting guests.</li></ul>
+      <span data-edit="sec2.label1" class="eyebrow">Wired security</span>
+      <h2 data-edit="sec2.heading1">Upgrading the camera system</h2>
+      <p data-edit="sec2.text1" class="lead">In February 2025 I was Project Assistant Lead on a new hardwired camera network for the whole resort.</p>
+      <div class="grid pair" style="margin-top:24px">
+        <div data-show="sec2.card1" class="card">
+          <h3 data-edit="sec2.card1.heading1">Led the crew</h3>
+          <p data-edit="sec2.card1.text1">I managed a team of 6 technicians and set their shift schedule.</p>
+        </div>
+        <div data-show="sec2.card2" class="card">
+          <h3 data-edit="sec2.card2.heading1">Planned the rollout</h3>
+          <p data-edit="sec2.card2.text1">I split the property into priority zones, so we could finish one area at a time.</p>
+        </div>
+        <div data-show="sec2.card3" class="card">
+          <h3 data-edit="sec2.card3.heading1">Placed the cameras</h3>
+          <p data-edit="sec2.card3.text1">I read the security schematics and architectural plans to work out where each camera should go.</p>
+        </div>
+        <div data-show="sec2.card4" class="card">
+          <h3 data-edit="sec2.card4.heading1">Ran the new cabling</h3>
+          <p data-edit="sec2.card4.text1">I led the cabling work for the upgraded system. We met the deadline without disrupting guests.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section data-show="sec3" id="security">
+  <section data-show="sec3" class="reveal">
     <div class="wrap">
-      <span data-edit="sec3.label1" class="eyebrow">Wired security</span>
-      <h2 data-edit="sec3.heading1">What a wired system needs</h2>
-      <p data-edit="sec3.text1" class="lead">A wired system runs data, and often power, over cable to every device. It avoids the radio interference and device batteries that come with wireless, but it takes more planning before anything goes on a wall.</p>
+      <span data-edit="sec3.label1" class="eyebrow">Fire safety</span>
+      <h2 data-edit="sec3.heading1">Keeping the fire systems working</h2>
+      <p data-edit="sec3.text1" class="lead">Part of my job was helping to maintain the building's fire safety systems and track down problems when they came up.</p>
       <div class="grid" style="margin-top:24px">
         <div data-show="sec3.card1" class="card">
-          <h3 data-edit="sec3.card1.heading1">Cameras and recording</h3>
-          <p data-edit="sec3.card1.text1">Cameras at entrances, corridors, loading docks, parking and cash-handling areas. A network video recorder (NVR) or server stores the footage and lets staff search it.</p>
+          <h3 data-edit="sec3.card1.heading1">Fire safety software</h3>
+          <p data-edit="sec3.card1.text1">I used the building's fire safety software as part of looking after the system.</p>
         </div>
         <div data-show="sec3.card2" class="card">
-          <h3 data-edit="sec3.card2.heading1">Access control</h3>
-          <p data-edit="sec3.card2.text1">Card readers, electric locks, door position switches and exit devices, wired to a door controller. The controller keeps a log of who opened what, and when.</p>
+          <h3 data-edit="sec3.card2.heading1">Fire alarms in each room</h3>
+          <p data-edit="sec3.card2.text1">I troubleshot the fire alarms room by room.</p>
         </div>
         <div data-show="sec3.card3" class="card">
-          <h3 data-edit="sec3.card3.heading1">Intrusion detection</h3>
-          <p data-edit="sec3.card3.text1">Door contacts, motion sensors and glass-break sensors wired back to an alarm panel. Supervised circuits let the panel tell a cut wire from a closed door.</p>
-        </div>
-        <div data-show="sec3.card4" class="card">
-          <h3 data-edit="sec3.card4.heading1">Cabling</h3>
-          <p data-edit="sec3.card4.text1">Cat 6 for cameras and readers on the network, and fiber for longer runs or between buildings. Copper Ethernet is limited to 100 meters (328 feet) per run, patch cables included.</p>
-        </div>
-        <div data-show="sec3.card5" class="card">
-          <h3 data-edit="sec3.card5.heading1">Network and power</h3>
-          <p data-edit="sec3.card5.text1">PoE switches in locked closets, a separate network (VLAN) for security devices, and battery backup (UPS) for the switches, recorder and door controllers.</p>
-        </div>
-        <div data-show="sec3.card6" class="card">
-          <h3 data-edit="sec3.card6.heading1">People and records</h3>
-          <p data-edit="sec3.card6.text1">As-built drawings, a label on every cable, a device list with locations, an owner for each system, and a written policy for who may view or export footage.</p>
+          <h3 data-edit="sec3.card3.heading1">CO₂ monitors</h3>
+          <p data-edit="sec3.card3.text1">I used the CO₂ monitors to help troubleshoot the fire systems around the building.</p>
         </div>
       </div>
-      <h3 data-edit="sec3.heading2" class="sub">Power over Ethernet (PoE) by type</h3>
-      <p data-edit="sec3.text2" class="muted">PoE sends power down the same cable as the data. Some power is lost in the cable, so the device receives less than the switch port supplies.</p>
-      <table class="guide">
-        <thead><tr><th scope="col">Standard</th><th scope="col">Switch port supplies</th><th scope="col">Device can use</th><th scope="col">Typical use</th></tr></thead>
-        <tbody>
-          <tr data-show="sec3.row1"><th scope="row" data-edit="sec3.row1.heading1">802.3af (PoE)</th><td data-label="Switch port supplies" data-edit="sec3.row1.text1">15.4 W</td><td data-label="Device can use" data-edit="sec3.row1.text2">12.95 W</td><td data-label="Typical use" data-edit="sec3.row1.text3">Fixed cameras, many card readers</td></tr>
-          <tr data-show="sec3.row2"><th scope="row" data-edit="sec3.row2.heading1">802.3at (PoE+)</th><td data-label="Switch port supplies" data-edit="sec3.row2.text1">30 W</td><td data-label="Device can use" data-edit="sec3.row2.text2">25.5 W</td><td data-label="Typical use" data-edit="sec3.row2.text3">Cameras with heaters or strong infrared, small motorized cameras</td></tr>
-          <tr data-show="sec3.row3"><th scope="row" data-edit="sec3.row3.heading1">802.3bt Type 3</th><td data-label="Switch port supplies" data-edit="sec3.row3.text1">60 W</td><td data-label="Device can use" data-edit="sec3.row3.text2">51 W</td><td data-label="Typical use" data-edit="sec3.row3.text3">Large pan-tilt-zoom cameras, multi-sensor cameras</td></tr>
-          <tr data-show="sec3.row4"><th scope="row" data-edit="sec3.row4.heading1">802.3bt Type 4</th><td data-label="Switch port supplies" data-edit="sec3.row4.text1">90 W</td><td data-label="Device can use" data-edit="sec3.row4.text2">71 W</td><td data-label="Typical use" data-edit="sec3.row4.text3">Displays and other high-power equipment</td></tr>
-        </tbody>
-      </table>
-      <h3 data-edit="sec3.heading3" class="sub">Two sums to do before buying</h3>
-      <ul data-edit="sec3.list1" class="checks"><li><strong>Switch power:</strong> add up every port, then leave room to grow. For example, 24 cameras on 802.3af ports can need 24 × 15.4 W, about 370 W. A switch can have 24 PoE ports and still not have the power to fill them all.</li>
-<li><strong>Video storage:</strong> megabits per second × 10.8 gives gigabytes per day. A camera streaming at 4 Mbps uses about 43 GB a day, or 1.3 TB for 30 days of continuous recording.</li></ul>
-      <h3 data-edit="sec3.heading4" class="sub">Installation, in order</h3>
-      <ol data-edit="sec3.list2" class="steps"><li><strong>Walk the site</strong> with the floor plans. Mark entrances, blind spots, lighting and what each camera must be able to show.</li>
-<li><strong>Choose cable routes and closets.</strong> Measure real cable paths, not straight lines, and keep each run under 100 meters.</li>
-<li><strong>Check permits and cable ratings.</strong> Cable in air-handling (plenum) spaces and between floors needs the right fire rating, and holes through fire-rated walls must be firestopped.</li>
-<li><strong>Split the building into zones</strong> and schedule each one around guests or staff.</li>
-<li><strong>Pull, label and test every cable</strong> before mounting devices.</li>
-<li><strong>Mount and aim devices,</strong> then check the picture in daylight and at night.</li>
-<li><strong>Secure the network.</strong> Change default passwords, update firmware and keep cameras off the public internet.</li>
-<li><strong>Hand over</strong> the drawings, device list, passwords and staff training.</li></ol>
-      <h3 data-edit="sec3.heading5" class="sub">Keeping it running</h3>
-      <ul data-edit="sec3.list3" class="checks"><li><strong>Every day:</strong> check that all cameras are online and recording.</li>
-<li><strong>Every month:</strong> play back a clip from each recorder, clean dirty lenses, and test door-forced and door-held alarms.</li>
-<li><strong>Every quarter:</strong> remove access for people who have left, and install firmware updates.</li>
-<li><strong>Every year:</strong> load-test UPS batteries, walk every device against the drawings, and review camera coverage.</li></ul>
-      <p data-edit="sec3.text3" class="muted">These intervals are a sensible starting point, not a code requirement. Adjust them to the building.</p>
-      <h3 data-edit="sec3.heading6" class="sub">When a security device stops working</h3>
-      <table class="guide">
-        <thead><tr><th scope="col">Problem</th><th scope="col">Likely causes</th><th scope="col">Check first</th></tr></thead>
-        <tbody>
-          <tr data-show="sec3.row5"><th scope="row" data-edit="sec3.row5.heading1">One camera offline</th><td data-label="Likely causes" data-edit="sec3.row5.text1">Loose or damaged cable, failed port, failed camera</td><td data-label="Check first" data-edit="sec3.row5.text2">Look at the switch port light, then swap in a known-good patch cable and port. If the camera works on a short cable at the switch, the building cable is the fault.</td></tr>
-          <tr data-show="sec3.row6"><th scope="row" data-edit="sec3.row6.heading1">Several cameras offline</th><td data-label="Likely causes" data-edit="sec3.row6.text1">Switch lost power, switch over its PoE budget, uplink down</td><td data-label="Check first" data-edit="sec3.row6.text2">Find what they share. Check the closet's power, the switch's PoE usage and its uplink.</td></tr>
-          <tr data-show="sec3.row7"><th scope="row" data-edit="sec3.row7.heading1">Camera drops at night</th><td data-label="Likely causes" data-edit="sec3.row7.text1">Infrared lights or a heater push power use up after dark</td><td data-label="Check first" data-edit="sec3.row7.text2">Compare the camera's maximum power with what the port supplies.</td></tr>
-          <tr data-show="sec3.row8"><th scope="row" data-edit="sec3.row8.heading1">Gaps in the recording</th><td data-label="Likely causes" data-edit="sec3.row8.text1">Full or failing disk, wrong schedule, wrong clock</td><td data-label="Check first" data-edit="sec3.row8.text2">Check disk health, the recording schedule and the time setting on the camera and recorder.</td></tr>
-          <tr data-show="sec3.row9"><th scope="row" data-edit="sec3.row9.heading1">Door won't lock or unlock</th><td data-label="Likely causes" data-edit="sec3.row9.text1">Lock power supply, worn latch, misaligned strike</td><td data-label="Check first" data-edit="sec3.row9.text2">Check for voltage at the lock, then check whether the door closes and lines up.</td></tr>
-          <tr data-show="sec3.row10"><th scope="row" data-edit="sec3.row10.heading1">Card reader rejects everyone</th><td data-label="Likely causes" data-edit="sec3.row10.text1">Controller offline, reader wiring, expired schedule</td><td data-label="Check first" data-edit="sec3.row10.text2">Check that the controller is online, then read the event log for the reason.</td></tr>
-        </tbody>
-      </table>
-      <div data-show="sec3.note1" class="alert"><p data-edit="sec3.note1.text1"><strong>Security must never trap people.</strong> Locks on exit routes have to let people out. Magnetic locks must release when power is lost, and sensor-release doors must also unlock when the fire alarm or sprinklers activate. Stair and fire doors have their own rules, so have the fire authority approve the door plan.</p></div>
     </div>
   </section>
 
-  <section data-show="sec4" id="fire">
+  <section data-show="sec4" class="reveal">
     <div class="wrap">
-      <span data-edit="sec4.label1" class="eyebrow">Fire safety</span>
-      <h2 data-edit="sec4.heading1">How a building fire alarm works</h2>
-      <p data-edit="sec4.text1" class="lead">Detectors and pull stations report to a fire alarm control panel. The panel decides what is happening, sounds the alarms, triggers other systems and calls a monitoring station.</p>
-      <div class="grid" style="margin-top:24px">
-        <div data-show="sec4.card1" class="card">
-          <h3 data-edit="sec4.card1.heading1">Inputs</h3>
-          <p data-edit="sec4.card1.text1">Smoke and heat detectors, duct detectors, manual pull stations, sprinkler waterflow switches and carbon monoxide detectors.</p>
-        </div>
-        <div data-show="sec4.card2" class="card">
-          <h3 data-edit="sec4.card2.heading1">Control panel</h3>
-          <p data-edit="sec4.card2.text1">Watches every circuit, shows the location of an event, keeps a history log, and runs on batteries when the power fails.</p>
-        </div>
-        <div data-show="sec4.card3" class="card">
-          <h3 data-edit="sec4.card3.heading1">Outputs</h3>
-          <p data-edit="sec4.card3.text1">Horns, strobes and voice messages, elevator recall, door release, fan shutdown and the signal to the monitoring station.</p>
-        </div>
-      </div>
-      <h3 data-edit="sec4.heading2" class="sub">The three signals to know</h3>
-      <table class="guide">
-        <thead><tr><th scope="col">Signal</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
-        <tbody>
-          <tr data-show="sec4.row1"><th scope="row" data-edit="sec4.row1.heading1">Alarm</th><td data-label="What it means" data-edit="sec4.row1.text1">A detector, pull station or waterflow switch has found a possible fire.</td><td data-label="What to do" data-edit="sec4.row1.text2">Evacuate and call 911. Treat it as real until the fire department says otherwise.</td></tr>
-          <tr data-show="sec4.row2"><th scope="row" data-edit="sec4.row2.heading1">Supervisory</th><td data-label="What it means" data-edit="sec4.row2.text1">Something the fire system depends on is not in its normal state, such as a closed sprinkler valve.</td><td data-label="What to do" data-edit="sec4.row2.text2">Find out why right away. The sprinklers may not work until it is fixed.</td></tr>
-          <tr data-show="sec4.row3"><th scope="row" data-edit="sec4.row3.heading1">Trouble</th><td data-label="What it means" data-edit="sec4.row3.text1">The fire alarm system has a fault, such as a broken wire, a ground fault or a weak battery.</td><td data-label="What to do" data-edit="sec4.row3.text2">Read the panel, log it and call the service company. Part of the building may be unprotected.</td></tr>
-        </tbody>
-      </table>
-      <h3 data-edit="sec4.heading3" class="sub">Testing schedule</h3>
-      <p data-edit="sec4.text2" class="muted">Common intervals under NFPA 72, the US fire alarm code. The edition your area has adopted, the fire authority or the manufacturer may require more.</p>
-      <table class="guide">
-        <thead><tr><th scope="col">Equipment</th><th scope="col">How often</th><th scope="col">Notes</th></tr></thead>
-        <tbody>
-          <tr data-show="sec4.row4"><th scope="row" data-edit="sec4.row4.heading1">Control panel</th><td data-label="How often" data-edit="sec4.row4.text1">Every year</td><td data-label="Notes" data-edit="sec4.row4.text2">Tested with its alarm, supervisory and trouble signals.</td></tr>
-          <tr data-show="sec4.row5"><th scope="row" data-edit="sec4.row5.heading1">Smoke detectors</th><td data-label="How often" data-edit="sec4.row5.text1">Every year</td><td data-label="Notes" data-edit="sec4.row5.text2">Sensitivity is also checked within the first year, then every other year. It can stretch to 5 years if results stay in range.</td></tr>
-          <tr data-show="sec4.row6"><th scope="row" data-edit="sec4.row6.heading1">Pull stations, horns and strobes</th><td data-label="How often" data-edit="sec4.row6.text1">Every year</td><td data-label="Notes" data-edit="sec4.row6.text2">Tell occupants and the monitoring station first.</td></tr>
-          <tr data-show="sec4.row7"><th scope="row" data-edit="sec4.row7.heading1">Heat detectors (resettable)</th><td data-label="How often" data-edit="sec4.row7.text1">Every year, in rotation</td><td data-label="Notes" data-edit="sec4.row7.text2">At least two per circuit each year, so all are tested within 5 years.</td></tr>
-          <tr data-show="sec4.row8"><th scope="row" data-edit="sec4.row8.heading1">Batteries</th><td data-label="How often" data-edit="sec4.row8.text1">Twice a year and yearly</td><td data-label="Notes" data-edit="sec4.row8.text2">Depends on the battery type.</td></tr>
-          <tr data-show="sec4.row9"><th scope="row" data-edit="sec4.row9.heading1">Waterflow and valve switches</th><td data-label="How often" data-edit="sec4.row9.text1">Twice a year</td><td data-label="Notes" data-edit="sec4.row9.text2">Coordinate with the sprinkler contractor.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section data-show="sec5" id="software">
-    <div class="wrap">
-      <span data-edit="sec5.label1" class="eyebrow">Fire safety software</span>
-      <h2 data-edit="sec5.heading1">Software for fire systems</h2>
-      <p data-edit="sec5.text1" class="lead">The panel must detect a fire and sound the alarm on its own, even with the network down. Software sits on top of it, so faults are found sooner and inspections are easier to prove.</p>
-      <div class="grid" style="margin-top:24px">
-        <div data-show="sec5.card1" class="card">
-          <h3 data-edit="sec5.card1.heading1">Remote monitoring and diagnostics</h3>
-          <p data-edit="sec5.card1.text1">Shows panel events on a phone or computer, so a technician can see the fault before driving out. Examples: <a href="https://buildings.honeywell.com/us/en/solutions/fire/clss.html" target="_blank" rel="noopener">Honeywell CLSS</a> and <a href="https://www.siemens.com/en-us/products/building-x/applications/fire-manager/" target="_blank" rel="noopener">Siemens Building X Fire Manager</a>.</p>
-        </div>
-        <div data-show="sec5.card2" class="card">
-          <h3 data-edit="sec5.card2.heading1">Inspection and compliance</h3>
-          <p data-edit="sec5.card2.text1">Technicians scan a barcode on each device, record pass or fail, and produce the report the fire authority asks for. Examples: <a href="https://buildingreports.com/" target="_blank" rel="noopener">BuildingReports</a> and <a href="https://www.inspectpoint.com/" target="_blank" rel="noopener">Inspect Point</a>.</p>
-        </div>
-        <div data-show="sec5.card3" class="card">
-          <h3 data-edit="sec5.card3.heading1">Panel programming</h3>
-          <p data-edit="sec5.card3.text1">The manufacturer's own tool for naming devices and setting what each one triggers. Only trained, authorized technicians should use it, and changes need retesting.</p>
-        </div>
-        <div data-show="sec5.card4" class="card">
-          <h3 data-edit="sec5.card4.heading1">Maintenance management</h3>
-          <p data-edit="sec5.card4.text1">A work order system (CMMS) turns each trouble signal into a job with an owner, a due date and a history for that device.</p>
-        </div>
-        <div data-show="sec5.card5" class="card">
-          <h3 data-edit="sec5.card5.heading1">Building automation</h3>
-          <p data-edit="sec5.card5.text1">Lets the building management system see fire events and trend CO₂ levels. It should read from the fire panel, not control it.</p>
-        </div>
-        <div data-show="sec5.card6" class="card">
-          <h3 data-edit="sec5.card6.heading1">Air quality monitoring</h3>
-          <p data-edit="sec5.card6.text1">Dashboards for CO₂ and temperature by room. They help with ventilation, but they do not replace smoke, heat or carbon monoxide detection.</p>
-        </div>
-      </div>
-      <h3 data-edit="sec5.heading2" class="sub">What to look for when choosing</h3>
-      <ul data-edit="sec5.list1" class="checks"><li>Works with the panel already in the building. Many tools support only one manufacturer.</li>
-<li>Names devices by room, such as “Room 214 smoke detector”, not just by address number.</li>
-<li>Sends alarm, supervisory and trouble alerts to different people, with a backup if nobody responds.</li>
-<li>Keeps a full history, and exports reports the local fire authority accepts.</li>
-<li>Has individual logins, two-step sign-in and view-only access for most users.</li>
-<li>Leaves the panel and its monitoring link working if the internet or the software goes down.</li></ul>
-    </div>
-  </section>
-
-  <section data-show="sec6" id="co">
-    <div class="wrap">
-      <span data-edit="sec6.label1" class="eyebrow">Gas monitoring</span>
-      <h2 data-edit="sec6.heading1">CO and CO₂ are not the same</h2>
-      <p data-edit="sec6.text1" class="lead">Carbon monoxide (CO) is a poison made by burning fuel. Carbon dioxide (CO₂) is what people breathe out, and it is also stored in tanks for drinks. Each needs its own sensor, and neither one replaces a smoke alarm.</p>
-      <div style="margin-top:24px"></div>
-      <table class="guide">
-        <thead><tr><th scope="col"></th><th scope="col">Carbon monoxide (CO)</th><th scope="col">Carbon dioxide (CO₂)</th></tr></thead>
-        <tbody>
-          <tr data-show="sec6.row1"><th scope="row" data-edit="sec6.row1.heading1">Where it comes from</th><td data-label="Carbon monoxide (CO)" data-edit="sec6.row1.text1">Boilers, furnaces, water heaters, gas appliances, fireplaces, generators and vehicles</td><td data-label="Carbon dioxide (CO₂)" data-edit="sec6.row1.text2">People in a room, beverage gas tanks, dry ice and some fire suppression systems</td></tr>
-          <tr data-show="sec6.row2"><th scope="row" data-edit="sec6.row2.heading1">Why it matters</th><td data-label="Carbon monoxide (CO)" data-edit="sec6.row2.text1">Poisonous at low levels, with no smell or color</td><td data-label="Carbon dioxide (CO₂)" data-edit="sec6.row2.text2">High levels mean poor ventilation. A large leak can be deadly.</td></tr>
-          <tr data-show="sec6.row3"><th scope="row" data-edit="sec6.row3.heading1">Levels to know</th><td data-label="Carbon monoxide (CO)" data-edit="sec6.row3.text1">Home-type alarms sound after about 1 to 4 hours at 70 ppm, 10 to 50 minutes at 150 ppm, and 4 to 15 minutes at 400 ppm</td><td data-label="Carbon dioxide (CO₂)" data-edit="sec6.row3.text2">Outdoor air is about 400 ppm. Above 1,100 ppm, improve ventilation. The workplace limit is 5,000 ppm over a shift, and 40,000 ppm is immediately dangerous.</td></tr>
-          <tr data-show="sec6.row4"><th scope="row" data-edit="sec6.row4.heading1">Where monitors go</th><td data-label="Carbon monoxide (CO)" data-edit="sec6.row4.text1">Near sleeping areas on every level, and where fuel-burning equipment or vehicles are</td><td data-label="Carbon dioxide (CO₂)" data-edit="sec6.row4.text2">Busy rooms for air quality. Separate leak alarms where CO₂ tanks are kept, because the gas is heavier than air and collects low down.</td></tr>
-          <tr data-show="sec6.row5"><th scope="row" data-edit="sec6.row5.heading1">If it goes off</th><td data-label="Carbon monoxide (CO)" data-edit="sec6.row5.text1">Get everyone outside to fresh air, call 911 and stay out</td><td data-label="Carbon dioxide (CO₂)" data-edit="sec6.row5.text2">For high readings in a busy room, bring in more fresh air. For a leak alarm, leave, keep others out and call 911.</td></tr>
-        </tbody>
-      </table>
-      <div data-show="sec6.note1" class="alert"><p data-edit="sec6.note1.text1"><strong>Learn the sounds.</strong> Three beeps and a pause means smoke. Four beeps and a pause means carbon monoxide. A single chirp about once a minute usually means a low battery. Patterns vary, so check the label on the device.</p></div>
-    </div>
-  </section>
-
-  <section data-show="sec7" id="rooms">
-    <div class="wrap">
-      <span data-edit="sec7.label1" class="eyebrow">Room by room</span>
-      <h2 data-edit="sec7.heading1">Alarms and monitors for each room</h2>
-      <p data-edit="sec7.text1" class="lead">The right detector depends on what normally happens in the room. Steam, dust and cooking set off smoke detectors, so a badly placed one causes false alarms until people stop trusting it.</p>
-      <div style="margin-top:24px"></div>
-      <table class="guide">
-        <thead><tr><th scope="col">Room</th><th scope="col">What usually goes there</th><th scope="col">Common problem</th><th scope="col">What to check</th></tr></thead>
-        <tbody>
-          <tr data-show="sec7.row1"><th scope="row" data-edit="sec7.row1.heading1">Bedrooms and guest rooms</th><td data-label="What usually goes there" data-edit="sec7.row1.text1">Smoke alarm inside, with CO detection in or near the room where fuel is burned</td><td data-label="Common problem" data-edit="sec7.row1.text2">Shower steam, a covered or removed alarm, low battery</td><td data-label="What to check" data-edit="sec7.row1.text3">Test button, replacement date, nothing covering it, distance from the bathroom door</td></tr>
-          <tr data-show="sec7.row2"><th scope="row" data-edit="sec7.row2.heading1">Hallways</th><td data-label="What usually goes there" data-edit="sec7.row2.text1">Smoke detectors, horns, strobes and pull stations</td><td data-label="Common problem" data-edit="sec7.row2.text2">Dust, or a detector too close to an air vent</td><td data-label="What to check" data-edit="sec7.row2.text3">Clear pull stations, visible strobes, clean detectors</td></tr>
-          <tr data-show="sec7.row3"><th scope="row" data-edit="sec7.row3.heading1">Kitchens</th><td data-label="What usually goes there" data-edit="sec7.row3.text1">Heat detector, plus the hood suppression system</td><td data-label="Common problem" data-edit="sec7.row3.text2">Smoke detector fitted where a heat detector belongs</td><td data-label="What to check" data-edit="sec7.row3.text3">Detector type, hood system service tag, link to the fire panel</td></tr>
-          <tr data-show="sec7.row4"><th scope="row" data-edit="sec7.row4.heading1">Boiler and mechanical rooms</th><td data-label="What usually goes there" data-edit="sec7.row4.text1">CO detector, with heat or smoke detection to suit the room</td><td data-label="Common problem" data-edit="sec7.row4.text2">Poor venting, blocked air intake, sensor past its end date</td><td data-label="What to check" data-edit="sec7.row4.text3">CO reading with the equipment running, flue condition, sensor date</td></tr>
-          <tr data-show="sec7.row5"><th scope="row" data-edit="sec7.row5.heading1">Garages and loading docks</th><td data-label="What usually goes there" data-edit="sec7.row5.text1">CO sensors tied to exhaust fans, plus heat detection or sprinklers</td><td data-label="Common problem" data-edit="sec7.row5.text2">Failed fan, dirty sensor, engine left idling</td><td data-label="What to check" data-edit="sec7.row5.text3">Fans start when CO rises, sensor calibration date</td></tr>
-          <tr data-show="sec7.row6"><th scope="row" data-edit="sec7.row6.heading1">Meeting rooms and ballrooms</th><td data-label="What usually goes there" data-edit="sec7.row6.text1">Smoke detection, strobes, voice messages and a CO₂ monitor for ventilation</td><td data-label="Common problem" data-edit="sec7.row6.text2">Fog machines, stage dust, high CO₂ when full</td><td data-label="What to check" data-edit="sec7.row6.text3">CO₂ reading after an hour at full occupancy, fresh air supply</td></tr>
-          <tr data-show="sec7.row7"><th scope="row" data-edit="sec7.row7.heading1">Bars and beverage storage</th><td data-label="What usually goes there" data-edit="sec7.row7.text1">CO₂ leak alarm where tanks or lines are kept</td><td data-label="Common problem" data-edit="sec7.row7.text2">Loose fitting, alarm unplugged or muted</td><td data-label="What to check" data-edit="sec7.row7.text3">Alarm has power, warning signs, tank and line connections</td></tr>
-          <tr data-show="sec7.row8"><th scope="row" data-edit="sec7.row8.heading1">Electrical and IT rooms</th><td data-label="What usually goes there" data-edit="sec7.row8.text1">Smoke detection, sometimes with a clean-agent system</td><td data-label="Common problem" data-edit="sec7.row8.text2">Dust from building work, blocked airflow</td><td data-label="What to check" data-edit="sec7.row8.text3">Detector cleanliness, suppression system status</td></tr>
-          <tr data-show="sec7.row9"><th scope="row" data-edit="sec7.row9.heading1">Laundry rooms</th><td data-label="What usually goes there" data-edit="sec7.row9.text1">Heat detector, plus CO detection with gas dryers</td><td data-label="Common problem" data-edit="sec7.row9.text2">Lint and steam</td><td data-label="What to check" data-edit="sec7.row9.text3">Lint buildup, dryer venting, CO sensor date</td></tr>
-          <tr data-show="sec7.row10"><th scope="row" data-edit="sec7.row10.heading1">Elevator lobbies</th><td data-label="What usually goes there" data-edit="sec7.row10.text1">Smoke detectors that send elevators to a safe floor</td><td data-label="Common problem" data-edit="sec7.row10.text2">Dirty detector recalls the elevators</td><td data-label="What to check" data-edit="sec7.row10.text3">Recall test result, detector sensitivity</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section data-show="sec8" id="troubleshooting">
-    <div class="wrap">
-      <span data-edit="sec8.label1" class="eyebrow">Troubleshooting</span>
-      <h2 data-edit="sec8.heading1">Finding the fault</h2>
-      <p data-edit="sec8.text1" class="lead">If an alarm is sounding, evacuate first. These steps are for trouble signals, false alarms and monitors that are misbehaving after the building is confirmed safe.</p>
-      <ol data-edit="sec8.list1" class="steps"><li><strong>Read the panel.</strong> Write down the exact message, device, room and time before pressing anything.</li>
-<li><strong>Go to the room.</strong> Look for smoke, heat, steam, dust, water, damage or recent work. For a CO alarm, stay out until the fire department clears it.</li>
-<li><strong>Look for a pattern.</strong> Check the history log for the same device, time of day or weather.</li>
-<li><strong>Tell people before testing.</strong> Call the monitoring station to put the system on test, and warn occupants.</li>
-<li><strong>Isolate the fault.</strong> A qualified technician separates circuits until the fault clears, then narrows it down to one device or length of wire.</li>
-<li><strong>Fix, retest and restore.</strong> Test the repaired device, clear the panel, take the system off test and log the work.</li></ol>
-      <h3 data-edit="sec8.heading2" class="sub">Fire alarm panel and detectors</h3>
-      <table class="guide">
-        <thead><tr><th scope="col">What you see</th><th scope="col">Likely causes</th><th scope="col">What to do</th></tr></thead>
-        <tbody>
-          <tr data-show="sec8.row1"><th scope="row" data-edit="sec8.row1.heading1">Ground fault</th><td data-label="Likely causes" data-edit="sec8.row1.text1">Bare or pinched wire touching metal, or water in a box or conduit</td><td data-label="What to do" data-edit="sec8.row1.text2">Ask about recent work and leaks. A technician disconnects one circuit at a time and measures its resistance to ground.</td></tr>
-          <tr data-show="sec8.row2"><th scope="row" data-edit="sec8.row2.heading1">Open circuit</th><td data-label="Likely causes" data-edit="sec8.row2.text1">Broken wire, loose terminal, removed device, missing end-of-line resistor</td><td data-label="What to do" data-edit="sec8.row2.text2">Check the last device worked on, then the terminals and the resistor.</td></tr>
-          <tr data-show="sec8.row3"><th scope="row" data-edit="sec8.row3.heading1">Battery trouble</th><td data-label="Likely causes" data-edit="sec8.row3.text1">Old battery, loose lead, charger fault</td><td data-label="What to do" data-edit="sec8.row3.text2">Check the battery date and voltage. If new batteries fail too, test the charger.</td></tr>
-          <tr data-show="sec8.row4"><th scope="row" data-edit="sec8.row4.heading1">Device not responding</th><td data-label="Likely causes" data-edit="sec8.row4.text1">Detector removed, dirty or failed, or set to the wrong address</td><td data-label="What to do" data-edit="sec8.row4.text2">Confirm it is seated in its base. Clean or replace it, then test it from the room to the panel.</td></tr>
-          <tr data-show="sec8.row5"><th scope="row" data-edit="sec8.row5.heading1">Communication failure</th><td data-label="Likely causes" data-edit="sec8.row5.text1">Phone, internet or cellular path to the monitoring station is down</td><td data-label="What to do" data-edit="sec8.row5.text2">Call the monitoring station and start a fire watch if needed. Then check the communicator and its network.</td></tr>
-          <tr data-show="sec8.row6"><th scope="row" data-edit="sec8.row6.heading1">Supervisory signal</th><td data-label="Likely causes" data-edit="sec8.row6.text1">Sprinkler valve closed, low air pressure, low room temperature</td><td data-label="What to do" data-edit="sec8.row6.text2">Find the valve or sensor and learn why it changed before resetting it.</td></tr>
-          <tr data-show="sec8.row7"><th scope="row" data-edit="sec8.row7.heading1">Repeated false alarms in one room</th><td data-label="Likely causes" data-edit="sec8.row7.text1">Steam, cooking, dust, insects, or the wrong detector type</td><td data-label="What to do" data-edit="sec8.row7.text2">Fix the source, clean the detector and test its sensitivity. Move it or change its type if the room calls for it.</td></tr>
-        </tbody>
-      </table>
-      <h3 data-edit="sec8.heading3" class="sub">CO and CO₂ monitors</h3>
-      <table class="guide">
-        <thead><tr><th scope="col">What you see</th><th scope="col">Likely causes</th><th scope="col">What to do</th></tr></thead>
-        <tbody>
-          <tr data-show="sec8.row8"><th scope="row" data-edit="sec8.row8.heading1">CO alarm sounding</th><td data-label="Likely causes" data-edit="sec8.row8.text1">Real carbon monoxide, until proven otherwise</td><td data-label="What to do" data-edit="sec8.row8.text2">Evacuate and call 911. Have a qualified technician inspect all fuel-burning equipment before restarting it.</td></tr>
-          <tr data-show="sec8.row9"><th scope="row" data-edit="sec8.row9.heading1">CO alarm chirping</th><td data-label="Likely causes" data-edit="sec8.row9.text1">Low battery or end of life</td><td data-label="What to do" data-edit="sec8.row9.text2">Replace the battery. If it still chirps, check the date and replace the unit. Most last 5 to 7 years.</td></tr>
-          <tr data-show="sec8.row10"><th scope="row" data-edit="sec8.row10.heading1">CO alarm keeps returning</th><td data-label="Likely causes" data-edit="sec8.row10.text1">Blocked flue, poor combustion, air pulled back down the vent, vehicle exhaust</td><td data-label="What to do" data-edit="sec8.row10.text2">Compare alarm times with when the boiler, dryer or dock is in use.</td></tr>
-          <tr data-show="sec8.row11"><th scope="row" data-edit="sec8.row11.heading1">CO₂ high in one room</th><td data-label="Likely causes" data-edit="sec8.row11.text1">Too many people, closed damper, failed fan</td><td data-label="What to do" data-edit="sec8.row11.text2">Check the room's airflow and damper, then the occupancy.</td></tr>
-          <tr data-show="sec8.row12"><th scope="row" data-edit="sec8.row12.heading1">CO₂ high everywhere</th><td data-label="Likely causes" data-edit="sec8.row12.text1">Outside air intake shut or blocked, or a schedule set wrong</td><td data-label="What to do" data-edit="sec8.row12.text2">Check the air handler's outside air damper and operating hours.</td></tr>
-          <tr data-show="sec8.row13"><th scope="row" data-edit="sec8.row13.heading1">CO₂ reading looks wrong</th><td data-label="Likely causes" data-edit="sec8.row13.text1">Sensor has drifted or sits by a vent or a door</td><td data-label="What to do" data-edit="sec8.row13.text2">Take it outside. It should read close to 400 ppm. If not, recalibrate or replace it.</td></tr>
-          <tr data-show="sec8.row14"><th scope="row" data-edit="sec8.row14.heading1">Monitor missing from the software</th><td data-label="Likely causes" data-edit="sec8.row14.text1">Lost power, Wi-Fi or gateway</td><td data-label="What to do" data-edit="sec8.row14.text2">Check its power and network. Until it is back, check the room in person.</td></tr>
-        </tbody>
-      </table>
-      <div data-show="sec8.note1" class="alert"><p data-edit="sec8.note1.text1"><strong>When the fire alarm is down:</strong> tell the fire department and the monitoring station, and start a fire watch, with trained people patrolling the affected areas and keeping a log. National standards commonly require this once a fire alarm is out for more than 4 hours, or sprinklers for more than 10 hours, in a 24-hour period. Some cities require it immediately.</p></div>
-    </div>
-  </section>
-
-  <section data-show="sec9" id="sources">
-    <div class="wrap">
-      <span data-edit="sec9.label1" class="eyebrow">References</span>
-      <h2 data-edit="sec9.heading1">Sources and limits</h2>
-      <p data-edit="sec9.text1" class="lead">This is a general guide, not a design or a code ruling. Fire alarm work must be done by licensed or qualified people, and the local fire authority has the final say.</p>
-      <ul data-edit="sec9.list1" class="checks"><li><a href="https://developerhelp.microchip.com/xwiki/bin/view/applications/ethernet/poe/standards/" target="_blank" rel="noopener">Microchip: PoE standards and power levels</a></li>
-<li><a href="https://www.netgear.com/hub/business/av/poe-cable-length-standards/" target="_blank" rel="noopener">NETGEAR: PoE cable types and maximum length</a></li>
-<li><a href="https://idighardware.com/2012/07/fail-safe-vs-fail-secure-when-and-where/" target="_blank" rel="noopener">iDigHardware: fail safe and fail secure locks</a></li>
-<li><a href="https://dps.mn.gov/divisions/sfm/fire-code/fire-code-information-topic/sensor-release-electrically-locked-egress-doors" target="_blank" rel="noopener">Minnesota State Fire Marshal: sensor-release exit doors</a></li>
-<li><a href="https://www.inspectpoint.com/resources/articles/fire-alarm-inspection-requirements" target="_blank" rel="noopener">Inspect Point: fire alarm inspection requirements</a></li>
-<li><a href="https://www.villageofpennyan.gov/uploads/1/2/3/8/123892065/nfpa-fire-alarm-basics-fact-sheet.pdf" target="_blank" rel="noopener">NFPA: fire alarm basics (PDF)</a></li>
-<li><a href="https://www.ecmag.com/magazine/articles/article-detail/where-s-the-fault-ground-fault-testing-troubleshooting-and-correcting" target="_blank" rel="noopener">Electrical Contractor: finding ground faults</a></li>
-<li><a href="https://orrprotection.com/mcfp/recurring-fire-system-trouble-signals" target="_blank" rel="noopener">ORR Protection: recurring trouble signals</a></li>
-<li><a href="https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/" target="_blank" rel="noopener">US Fire Administration: smoke alarms</a></li>
-<li><a href="https://www.oregon.gov/osfm/education/Pages/carbon-monoxide.aspx" target="_blank" rel="noopener">Oregon State Fire Marshal: carbon monoxide</a></li>
-<li><a href="https://kidde.com/home-safety/en/us/support/help-center/browse-articles/articles/what-are-the-carbon-monoxide-levels-that-will-sound-the-alarm.html" target="_blank" rel="noopener">Kidde: CO levels that sound the alarm</a></li>
-<li><a href="https://www.firstalert.com/us/en/safetycorner/what-does-the-beep-mean/" target="_blank" rel="noopener">First Alert: what CO alarm beeps mean</a></li>
-<li><a href="https://www.cdc.gov/niosh/npg/npgd0103.html" target="_blank" rel="noopener">NIOSH: carbon dioxide exposure limits</a></li>
-<li><a href="https://wcec.ucdavis.edu/classroomco2" target="_blank" rel="noopener">UC Davis: understanding CO₂ readings</a></li>
-<li><a href="https://www.iccsafe.org/building-safety-journal/bsj-technical/co2-standards-do-you-know-the-dangers-of-carbon-dioxide/" target="_blank" rel="noopener">International Code Council: CO₂ storage and leak alarms</a></li>
-<li><a href="https://www.jointcommission.org/standards/standard-faqs/ambulatory/life-safety-ls/000001304/" target="_blank" rel="noopener">Joint Commission: fire watch timing</a></li>
-<li><a href="https://www.seattle.gov/documents/Departments/Fire/Business/CAM5991-FireWatch.pdf" target="_blank" rel="noopener">Seattle Fire Department: fire watch rules (PDF)</a></li></ul>
+      <span data-edit="sec4.label1" class="eyebrow">Day to day</span>
+      <h2 data-edit="sec4.heading1">How I helped run the department</h2>
+      <p data-edit="sec4.text1" class="muted" style="max-width:760px">I helped supervise the engineering team, prioritized and delegated work orders, and managed
+        outside contractors. I also worked with other departments, so repairs and projects fit around a busy luxury hotel.</p>
+      <div data-edit="sec4.tags1" class="tags" style="margin-top:18px"><span class="tag">Hardwired cameras</span><span class="tag">Fire safety systems</span><span class="tag">Troubleshooting</span><span class="tag">Building Automation Systems (BAS)</span><span class="tag">Team leadership</span><span class="tag">Contractor management</span></div>
+      <div class="btns"><a data-edit="sec4.button1" class="btn" href="/qualifications/">See my full qualifications</a></div>
     </div>
   </section>
 </main>
