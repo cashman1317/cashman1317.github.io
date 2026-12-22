@@ -1,4 +1,4 @@
-// Shared header, footer and small effects for cashman.dev.
+// Shared header, footer and small effects for connorashman.com.
 // Edit the menu here once and every page picks it up.
 (function () {
   const path = location.pathname.replace(/index\.html$/, "");
