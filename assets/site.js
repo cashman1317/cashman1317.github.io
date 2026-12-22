@@ -25,6 +25,7 @@
           <button aria-haspopup="true" aria-expanded="false">Projects</button>
           <div class="dd-menu">
             ${link("/projects/grand-sabrage/", `<a href="/projects/grand-sabrage/">The Grand Sabrage<small>St. Regis Aspen · 2025</small></a>`)}
+            ${link("/projects/building-security/", `<a href="/projects/building-security/">Building Security &amp; Fire Safety<small>Camera project &amp; guide</small></a>`)}
             <a href="/projects/#featured">Professional work<small>Engineering &amp; operations</small></a>
             <a href="/projects/#code">Code on GitHub<small>Live from github.com</small></a>
           </div>
