@@ -1,5 +1,5 @@
 /* Colors and fonts below are the defaults. The admin page's choices are in theme.css, which loads after this file. */
-/* Shared styles for connorashman.com */
+/* Shared styles for cashman.dev */
 :root{
   --bg:#0b0d12; --bg2:#10141b; --panel:#151a23; --panel2:#1b2130; --line:#262e3d;
   --text:#e8ecf3; --muted:#97a1b3; --dim:#6b7588;

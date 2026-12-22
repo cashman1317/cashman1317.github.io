@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Connor Ashman</title>
 <meta name="description" content="Projects by Connor Ashman: event builds, engineering work and code.">
-<link rel="canonical" href="https://connorashman.com/projects/">
+<link rel="canonical" href="https://cashman.dev/projects/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -135,7 +135,7 @@
   for (const [name, c] of Object.entries(cfg.projects || {})) {
     if (name.startsWith("_")) continue;
     if (c.private && !c.show) { delete byName[name]; continue; }
-    const base = byName[name] || (c.private ? { name, title: name, private: true, tags: [], lang: (c.tags || [])[0] || "" }
+    const base = byName[name] || (c.standalone ? { name, title: name, tags: [], lang: "" } : c.private ? { name, title: name, private: true, tags: [], lang: (c.tags || [])[0] || "" }
       : !liveOk ? { name, title: name, repo: `https://github.com/${user}/${name}`, tags: [], lang: "" } : null);
     if (!base) continue;
     byName[name] = { ...base, ...Object.fromEntries(Object.entries(c).filter(([k, v]) => v !== "" && v != null)), name };
@@ -170,7 +170,7 @@
       const live = safeUrl(p.live), repo = safeUrl(p.repo);
       return `<article class="card${p.featured ? " feat" : ""}">
         <div class="top"><h2>${esc(p.title)}</h2>
-          ${p.featured ? '<span class="badge f">Featured</span>' : isLocked(p) ? '<span class="badge">🔒 Sign-in needed</span>' : p.private && !p.card ? '<span class="badge">Private</span>' : p.fork ? '<span class="badge">Fork</span>' : ""}</div>
+          ${p.featured ? '<span class="badge f">Featured</span>' : isLocked(p) ? '<span class="badge">🔒 Sign-in needed</span>' : p.private ? '<span class="badge">Private</span>' : p.fork ? '<span class="badge">Fork</span>' : ""}</div>
         <p>${esc(p.summary) || "<em>No description yet.</em>"}</p>
         ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
         <div class="meta">${p.updated ? `<span>Updated ${ago(p.updated)}</span>` : ""}${p.stars ? `<span>★ ${p.stars}</span>` : ""}</div>
