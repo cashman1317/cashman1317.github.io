@@ -138,7 +138,7 @@ dialog select{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding
 <section>
 <h2>Courts and rules</h2>
 <div class="set"><strong>Courts</strong><div class="step"><button id="cm" aria-label="One court fewer">−</button><output id="cc"></output><button id="cp" aria-label="One court more">+</button></div></div>
-<details id="cn"><summary>Name the courts</summary><p>Use whatever is on the sign, like Court 7 or North. Leave one blank to keep its number.</p><div id="cnl"></div></details>
+<details id="cn"><summary>Name the courts</summary><p>Use whatever is on the sign, like Court 7 or North. Leave one blank to keep its number.</p><p id="cnu" style="margin-top:6px"></p><div id="cnl"></div></details>
 <div class="set"><div><label for="singles">Use singles to fill courts</label><p>With 2 or 3 players left over and a spare court, two of them play singles.</p></div><input type="checkbox" id="singles"></div>
 <div class="set"><div><label for="auto">Mix as soon as a court finishes</label><p>Skips the extra tap. Leave it off to let two finished courts mix together.</p></div><input type="checkbox" id="auto"></div>
 </section>
@@ -290,8 +290,9 @@ function render(){
   $("cc").textContent=S.courtCount;$("cm").disabled=S.courtCount<=1;$("cp").disabled=S.courtCount>=25;
   $("singles").checked=S.singles;$("auto").checked=S.auto;$("rs").hidden=!S.players.length;
   $("ishare").hidden=!S.ideas.length;$("ideas").replaceChildren(...S.ideas.map((t,i)=>{const li=el("li"),x=el("button","x","×");x.setAttribute("aria-label","Delete suggestion "+(i+1));x.onclick=()=>act(()=>S.ideas.splice(i,1),"Suggestion deleted.");li.append(el("span","",t),x);return li}));
-  const L=$("cnl");while(L.children.length>S.courtCount)L.lastChild.remove();
-  while(L.children.length<S.courtCount){const i=L.children.length,l=el("label","",i+1),f=el("input");f.maxLength=20;f.autocomplete="off";f.placeholder="Court "+(i+1);f.setAttribute("aria-label","Name for court "+(i+1));
+  const L=$("cnl"),boxes=Math.max(8,S.courtCount);while(L.children.length>boxes)L.lastChild.remove();
+  $("cnu").textContent=S.courtCount<boxes?"Games use "+(S.courtCount===1?"only the first court":"the first "+S.courtCount+" courts")+" right now. Tap + above to use more.":"";
+  while(L.children.length<boxes){const i=L.children.length,l=el("label","",i+1),f=el("input");f.maxLength=20;f.autocomplete="off";f.placeholder="Court "+(i+1);f.setAttribute("aria-label","Name for court "+(i+1));
     f.oninput=()=>{S.names[i]=f.value.trim();undo=null;$("toast").hidden=true;save()};l.append(f);L.append(l)}
   L.querySelectorAll("input").forEach((f,i)=>{if(f!==document.activeElement)f.value=S.names[i]||""});
   $("num").disabled=S.players.length>=MAX;
