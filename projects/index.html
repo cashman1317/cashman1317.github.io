@@ -110,6 +110,7 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = u => /^(https?:\/\/|\/(?!\/))/i.test(u || "") ? u : "";
   const isLocked = p => /^https:\/\/private\.cashman\.dev\//.test(p.live || ""); // opens only for people Connor invited
+  const isHere = u => /^https:\/\/(cashman\.dev|cashman1317\.github\.io)\/?$/.test(u || ""); // this website: no link to itself
   const ago = d => {
     const s = (Date.now() - new Date(d)) / 1000;
     for (const [n, u] of [[31536000,"year"],[2592000,"month"],[86400,"day"],[3600,"hour"],[60,"minute"]])
@@ -177,7 +178,7 @@
     }[sort]);
     $("#grid").innerHTML = list.length ? list.map(p => {
       const tags = [...new Set([...(p.tags || []), ...(p.lang && !(p.tags || []).includes(p.lang) ? [p.lang] : [])])];
-      const live = safeUrl(p.live), repo = safeUrl(p.repo);
+      const live = isHere(p.live) ? "" : safeUrl(p.live), repo = safeUrl(p.repo);
       return `<article class="card${p.featured ? " feat" : ""}">
         <div class="top"><h2>${esc(p.title)}</h2>
           ${p.featured ? '<span class="badge f">Featured</span>' : isLocked(p) ? '<span class="badge">🔒 Sign-in needed</span>' : p.private ? '<span class="badge">Private</span>' : p.fork ? '<span class="badge">Fork</span>' : ""}</div>
