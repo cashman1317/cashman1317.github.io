@@ -78,7 +78,7 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 .clock span{display:inline-block;width:.54em;text-align:center}
 .clock .c{width:.27em}
 #timer .row{justify-content:center}
-#tmsg{text-align:center;min-height:1.35em}
+#tmsg{text-align:center}#tmsg:empty{display:none}
 #timer.up{background:var(--ball);color:var(--ink);border-radius:8px;padding:18px 12px;margin-bottom:20px}
 #timer.up .btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
 #grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
@@ -96,8 +96,6 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--surround)}
 .pb:before{left:0}.pb:after{right:0}
 .pb.one:before,.pb.one:after{opacity:.35}
 .open{aspect-ratio:2.2;border:3px dashed var(--soft);display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:12px}
-.wait{margin-top:26px}
-.wait ul+h2,.wait p+h2{margin-top:22px}
 dialog{margin:auto;width:min(420px,calc(100% - 32px));border:0;border-radius:8px;padding:20px;background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:#06281dcc}
 dialog p{margin:6px 0 14px}dialog :focus-visible{outline-color:var(--court)}
@@ -107,9 +105,21 @@ dialog p{margin:6px 0 14px}dialog :focus-visible{outline-color:var(--court)}
 .acts{display:grid;gap:10px;margin:14px 0 18px}
 dialog .btn{color:var(--surround)}dialog .btn.solid{background:var(--surround);color:#fff;border-color:var(--surround)}
 dialog select{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding:8px 10px;border:2px solid #7FA393;border-radius:6px;background:#fff}
-.wait ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.wait li button{background:var(--surround-deep);border-radius:5px;padding:7px 12px;min-height:44px;font-weight:700;text-align:left}
-.wait li small{display:block;font-size:16px;font-weight:500;color:var(--soft)}
+/* The bench: each 92px row is a seat, a back rail and two legs, so it repeats as names wrap */
+.wait{margin-bottom:22px}
+.wait ul{--w:#C88A4A;--d:#8F5A29;list-style:none;margin:8px 0 0;padding:0 26px;display:flex;flex-wrap:wrap;column-gap:8px;min-height:92px;max-height:322px;overflow-y:auto;
+  background:
+  linear-gradient(transparent 56px,#DDA462 56px 64px,var(--d) 64px 73px,transparent 73px) 0 0/100% 92px repeat-y local,
+  linear-gradient(transparent 12px,var(--w) 12px 30px,var(--d) 30px 32px,transparent 32px) 50% 0/calc(100% - 28px) 92px repeat-y local,
+  linear-gradient(transparent 32px,#5E3A19 32px 56px,transparent 56px 73px,#5E3A19 73px 90px,transparent 90px) 28px 0/12px 92px repeat-y local,
+  linear-gradient(transparent 32px,#5E3A19 32px 56px,transparent 56px 73px,#5E3A19 73px 90px,transparent 90px) calc(100% - 28px) 0/12px 92px repeat-y local}
+.wait li{height:92px;padding-bottom:32px;display:flex;align-items:flex-end;min-width:0;max-width:100%}
+.wait li button{background:#fff;color:var(--ink);border-radius:6px 6px 0 0;padding:4px 12px;min-height:44px;max-width:170px;font-size:20px;line-height:1.15;font-weight:700;text-align:left}
+.wait li button :focus-visible{outline-offset:-3px}
+.wait li span,.wait li small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wait li small{font-size:15px;font-weight:500;color:#3F5C50}
+.wait li.none{color:#fff;font-weight:700;width:100%;justify-content:center;padding-bottom:62px}
+.wait li.none span{color:var(--ink);font-size:16px;line-height:18px;overflow:visible}
 .empty{padding:28px 0;font-size:20px;max-width:34em}
 #bar{position:fixed;inset:auto 0 0;background:var(--surround-deep);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
 #bar .wrap{display:flex;gap:10px;justify-content:center}
@@ -121,7 +131,7 @@ dialog select{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding
 #toast .btn{color:var(--surround);flex:none}
 @media(max-width:899px){body[data-tab=courts] #players,body[data-tab=players] #play{display:none}}
 @media(min-width:900px){.tabs{display:none}.cols{grid-template-columns:360px 1fr;gap:36px;align-items:start}.wrap{padding-inline:28px}}
-@media(prefers-reduced-motion:no-preference){.deal .side button{animation:deal .35s both}.deal .side button:last-child{animation-delay:.08s}@keyframes deal{from{transform:rotateX(90deg)}to{transform:none}}}
+@media(prefers-reduced-motion:no-preference){.sit button{animation:sit .45s cubic-bezier(.3,1.5,.6,1) both}@keyframes sit{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}.deal .side button{animation:deal .35s both}.deal .side button:last-child{animation-delay:.08s}@keyframes deal{from{transform:rotateX(90deg)}to{transform:none}}}
 </style>
 </head>
 <body data-tab="players">
@@ -157,8 +167,9 @@ dialog select{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding
 <div class="step"><button id="tm" aria-label="One minute less">−</button><output id="tl"></output><button id="tp" aria-label="One minute more">+</button></div>
 <button class="btn plain" id="ttest">Test buzzer</button></div>
 </section>
+<section class="wait" id="wait"></section>
 <button class="btn" id="several" hidden>Several courts finished</button>
-<div id="grid"></div><section class="wait" id="wait"></section>
+<div id="grid"></div>
 </div>
 </main>
 <div id="bar"><div class="wrap"><button class="btn" id="rand">Randomize</button><button class="btn go" id="mix" hidden></button></div></div>
@@ -276,7 +287,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let S=blank();{const s=load(KEY);if(s&&s.v===1)S=Object.assign(S,s)}
 let T=Object.assign({len:12,left:720,end:0,up:false},load(KEY+"-timer"));
-let undo=null,fresh=[],toastT;
+let undo=null,fresh=[],toastT,seated=new Set();
 const ct=i=>S.names[i]||"Court "+(i+1);
 const pl=(n,w)=>n+" "+w+(n===1?"":"s"),nm=id=>by(S,id)?.name??"?";
 function tab(t){document.body.dataset.tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));if(matchMedia("(max-width:899px)").matches)scrollTo(0,0)}
@@ -316,13 +327,19 @@ function render(){
     else{const o=el("div","open");o.append(el("strong","","Open"));
       o.append(el("span","",sz.length?pl(wait.length,"player")+" ready to mix":"Waiting for more players"));a.append(o)}
     g.append(a)}
-  fresh=[];
+  const mixed=fresh.length>0;fresh=[];
   const w=$("wait");w.replaceChildren();
-  const chips=(t,ps,sub)=>{w.append(el("h2","",t));const u=el("ul");ps.forEach(p=>{const li=el("li"),k=el("button","",p.name),x=sub(p);if(x)k.append(el("small","",x));k.onclick=()=>sheet(p.id);li.append(k);u.append(li)});w.append(u)};
-  const going=playing||S.players.some(p=>p.games);
-  if(wait.length&&going)chips(open.length&&sz.length?"Ready to play":"Sitting out",wait.slice().sort((a,b)=>a.games-b.games||a.lastEnd-b.lastEnd),p=>{const m=mateOf(S,p);return m?(b.has(m.id)&&here>=4?"Waiting for ":"With ")+m.name:""});
-  if(lone&&going)w.append(el("p","note",why));
-  if(resting.length)chips("Taking a break",resting,p=>b.has(p.id)?"After this game":back(p));
+  const going=playing||S.players.some(p=>p.games),off=resting.filter(p=>!b.has(p.id)),leaving=resting.filter(p=>b.has(p.id));
+  const now=[...wait.slice().sort((a,b)=>a.games-b.games||a.lastEnd-b.lastEnd),...off];
+  if(going){w.append(el("h2","",now.length?"Bench ("+now.length+")":"Bench"));const u=el("ul");
+    let k=0;for(const p of now){const m=mateOf(S,p),sub=p.rest?(p.rest.hold?"Out for now":back(p)):m?(b.has(m.id)&&here>=4?"Waiting for ":"With ")+m.name:"";
+      const li=el("li"),x=el("button");x.append(el("span","",p.name));if(sub)x.append(el("small","",sub));x.onclick=()=>sheet(p.id);
+      if(mixed||!seated.has(p.id)){li.className="sit";x.style.animationDelay=Math.min(k++*60,600)+"ms"}li.append(x);u.append(li)}
+    if(!now.length){const li=el("li","none");li.append(el("span","","Everyone is playing"));u.append(li)}
+    w.append(u);
+    if(leaving.length)w.append(el("p","note","Heading to the bench after this game: "+leaving.map(p=>p.name).join(", ")+"."));
+    if(lone)w.append(el("p","note",why))}
+  seated=new Set(now.map(p=>p.id));
   $("several").hidden=S.courts.filter(Boolean).length<2;
   const m=playing&&sz.length>0;$("mix").hidden=!m;
   $("mix").textContent="Mix "+pl(sz.length,"open court");
